@@ -83,13 +83,17 @@ def save(im, name):
     dst = os.path.join(CAND, f"{name}_fix.jpg")
     out.save(dst, "JPEG", quality=82, optimize=True)
     med, sat = ring_stats(out)
-    # 背景-only 剖面：左右外 20% 列（避开宽主体抬行中位的假信号）
+    # 背景-only 剖面：左右外 20% 列像素拼成窄图再取行中位（不能留黑底，否则中位恒 0 假过）
     w, h = out.size
-    bg = Image.new("L", (w, h))
     g = out.convert("L")
-    bg.paste(g.crop((0, 0, int(w * 0.2), h)), (0, 0))
-    bg.paste(g.crop((int(w * 0.8), 0, w, h)), (int(w * 0.8), 0))
-    print(f"FIX {name} ring_L={med} ring_sat={sat} profile_full={profile_range(out)} profile_bg={profile_range(bg)} bytes={os.path.getsize(dst)}")
+    lc = g.crop((0, 0, int(w * 0.2), h))
+    rc = g.crop((int(w * 0.8), 0, w, h))
+    bg = Image.new("L", (lc.width + rc.width, h))
+    bg.paste(lc, (0, 0))
+    bg.paste(rc, (lc.width, 0))
+    pb = profile_range(bg)
+    ok = med >= 235 and sat <= 0.08 and pb <= 6
+    print(f"FIX {name} ring_L={med} ring_sat={sat} profile_full={profile_range(out)} profile_bg={pb} GATE={'PASS' if ok else 'FAIL'} bytes={os.path.getsize(dst)}")
 
 
 # ---- organizer：raw 主体 y1..2226、下方留白 173 → 提亮整图 + 大画布 pad（顶/侧留白）----
@@ -101,14 +105,19 @@ canvas = Image.new("RGB", (S, S), border_color(crop))
 canvas.paste(crop, ((S - 1600) // 2, (S - 2300) // 2))
 save(canvas, "organizer")
 
-# ---- pens：紧裁主体+余量 → 提亮 → pad 居中（构图沉底偏右修复）----
+# ---- pens v5：v3 窗 (214,752,1363,1901)（占高 65%，vision 60~70 区间）+ 全局单调曲线 ----
+# lead 窗 (284,1222,1292,2230) 实测背景列 y2122 暗反射带 196 vs 228（极差 32）B 关不可修，
+# 证据见 r5 送核消息；v3 窗极差 11 → 曲线后 4 全关过。笔杆/绿筒暗部 <180 逐值不变；不 pad
 im = Image.open(os.path.join(RAW, "pens.jpg")).convert("RGB")
-crop = im.crop((560, 876, 1018, 1510))
-crop, f = lift(crop)
-S = int(max(crop.size) * 1.3)
-canvas = Image.new("RGB", (S, S), border_color(crop))
-canvas.paste(crop, ((S - crop.width) // 2, (S - crop.height) // 2))
-save(canvas, "pens")
+crop = im.crop((214, 752, 1363, 1901))
+crop = curve(crop, [(0, 0), (180, 180), (215, 240), (235, 246), (255, 255)])
+save(crop, "pens")
+
+# ---- keyboard_f：5185151 原白底 ring239 但光渐变极差 20 → 全局单调曲线压带 225..245→240..246 ----
+# 键帽缝隙暗部 <180 不变；无牌空白/字符键帽待 vision F/G 关；不做乘性提亮避免 clip
+im = Image.open(os.path.join(CAND, "keyboard_f.jpg")).convert("RGB")
+im = curve(im, [(0, 0), (180, 180), (215, 240), (245, 246), (255, 255)])
+save(im, "keyboard_f")
 
 # ---- earphone_d：全局单调曲线压背景渐变带（200..232→240..246）+ 原中心裁 ----
 # 主体暗部 <180 不变；同一映射作用全图（C 关单调映射检验）；不发明像素

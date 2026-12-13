@@ -2,8 +2,8 @@
 
 > 记录人：dev-3 ｜ 任务单：`docs/tasks/阶段二_任务单_dev-3_前端工程化与后台.md`
 > 依据：阶段二接口契约 v1.0（字段级）、架构 v1.2 §7.1、布局 §3.2/P11/P12
-> 状态：**进行中**（api/store/后台两页已落地，待 dev-2 视图齐后统一 build + DQ 自测）
-> 最后更新：2026-12-13
+> 状态：**tester 静态验收通过（缺陷 0）**，待联合 DQ 动态抽测；DQ-0008 已办结释放、基线恢复
+> 最后更新：2026-12-13（tester 静态验收结论落痕）
 
 ## 1. 交付清单进度（任务单 §1）
 
@@ -17,7 +17,7 @@
 | 6 | ProductManage（P12） | ✅ | 筛选（关键词≤50/分类/状态）+查询/重置；表格缩略图 48px（加载失败灰占位）/名/分类/价格右对齐两位小数/库存/Switch/创建时间/操作；Switch PUT status 幂等、失败不写值自动回滚；编辑回显走 GET /admin/products/{id}（含下架+description）；删除二次确认+订单引用拦截文案；分页 size=10 |
 | 7 | AdminLayout 真实化 | ✅ | 菜单激活随路由（既有）；面包屑当前页真实标题+首项可点回 /admin；昵称读 store（/me 恢复后自动更新）；退出清 token 跳登录 |
 | 8 | Dashboard/OrderManage/UserManage 占位保留 | ✅ | 未动（阶段四） |
-| 9 | 素材入位 | 🔄 | **cup.jpg 全流程闭环（1/8）**：入位+designer MD5 复核+lead 裁定 A 口径（实名暂不可得+证据链即闭环，补署名作加分项）；README 留痕已同步；**powerbank/se-book/coffee 三张 lead 裁如实报缺转灰占位**（兜底已覆盖，不阻塞）；r4 批次 organizer/pens/earphone_d/keyboard_d 四张 vision-2 核验中，合格后逐张正式指令入位 |
+| 9 | 素材入位 | 🔄 | **已入位并闭环 3/8：cup（lead 裁定 A 口径）+ organizer + earphone**（designer 正式指令+独立 MD5 复核通过：organizer DCAA5C67…7D9 / earphone A43E3B90…CB5E，字节数吻合；台账 §2 齐全，README 留痕口径获认可）；earphone 灰占位撤销闭环（零代码改动）；排版观察项 lead 裁定不加描边保持摄影原样；pens/keyboard 等 r5 逐张正式指令；powerbank/se-book/coffee 灰占位并行 |
 
 ## 2. 已执行自测（免申请项）
 
@@ -91,6 +91,18 @@
 - [x] DQ-0008 浏览器自测 18 项全过 + 清理 + 释放办结
 - [ ] 素材入位（cup 已闭环 1/8；r4 四张等正式指令；三张灰占位 lead 已裁）
 - [ ] 交 tester 抄送 lead
+
+## 3.4 后端 jar 更新知会（dev-1，12:23:52 重打包）
+
+- 新 jar 29,582,546 字节，含 CR-07（keyword 通配符 %/_ 转义字面量）+ O-03 定稿（除 health/db-check 外业务接口 500 统一「服务器繁忙，请稍后重试」，取代其早期 §4.1 分路径口径）；55/55 测试全绿、JaCoCo 95.39%。
+- 前端影响：**零改动**——http.js 原样展示后端 msg，O-03 文案变化自动生效；CR-07 属后端行为。DQ-0008 结果仍有效（后台 CRUD 正常路径行为不变）；后续复测（如需）用新 jar，tester 联合窗口亦用此 jar。
+
+## 3.5 tester 静态验收（已通过，缺陷 0）
+
+- 证据：`docs/test/reports/阶段二前端dev3静态验收记录.md`。
+- 范围：清单 1~8 逐项核对；ST-07 核心核验（normalizeRole 仅 setUser 内调用、isAdmin 字符串判断、store 外数值 role 判断零残留）；两管理页走查（Switch 回滚/编辑回显/全量 payload/灰占位/价格右对齐）；独立 build ✓6.55s；纪律 grep 0 命中；基线独立复核证实 S17R；DQ-0008 18+4 项采信。
+- 观察项 O-05（非缺陷，不动代码）：store 初始化直读 localStorage 快照，/me 成功前遗留数值 role 暂不归一化——tester 动态抽测覆盖「遗留数值 role→刷新恢复」场景确认收敛。
+- 后续：tester 联合窗口脚本编写中（后端 API 抽测+JWT 自签+前端 CDP 真实链路），就绪申请 DQ，dev-3 待命配合。
 
 ## 4. 备注
 
