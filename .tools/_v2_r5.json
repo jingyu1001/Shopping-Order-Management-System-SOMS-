@@ -1,0 +1,599 @@
+{
+ "pens_fix": {
+  "sha": "e6debcde",
+  "chain": "_raw/pens.jpg crop(214,752,1363,1901) + LUT(0,0)(180,180)(215,240)(235,246)(255,255) + resize800 + jpeg82, no pad",
+  "gates": {
+   "label": "pens_fix",
+   "size": [
+    800,
+    800
+   ],
+   "A_ring": {
+    "L_med": 243.7,
+    "L_p10": 237.0,
+    "L_p90": 244.0,
+    "sat_med": 0.004,
+    "sat_p90": 0.021,
+    "sat_max": 0.1,
+    "real_sat_max": 1.0,
+    "pct_L_lt235": 9.7,
+    "bg_hex": "#F3F4F4"
+   },
+   "blocks": {
+    "TL": {
+     "hex": "#F4F4F4",
+     "L": 244.0,
+     "sat": 0.0,
+     "hue": 240,
+     "stdev": 0.0
+    },
+    "TR": {
+     "hex": "#F4F4F4",
+     "L": 244.0,
+     "sat": 0.0,
+     "hue": 240,
+     "stdev": 0.0
+    },
+    "BL": {
+     "hex": "#F2F3F3",
+     "L": 243.0,
+     "sat": 0.005,
+     "hue": 150,
+     "stdev": 0.0
+    },
+    "BR": {
+     "hex": "#EFF1F1",
+     "L": 240.7,
+     "sat": 0.006,
+     "hue": 176,
+     "stdev": 0.7
+    },
+    "TopMid": {
+     "hex": "#F4F4F4",
+     "L": 244.0,
+     "sat": 0.0,
+     "hue": 240,
+     "stdev": 0.1
+    },
+    "BotMid": {
+     "hex": "#91BAAE",
+     "L": 168.8,
+     "sat": 0.222,
+     "hue": 163,
+     "stdev": 44.5
+    },
+    "LeftMid": {
+     "hex": "#F4F4F4",
+     "L": 244.0,
+     "sat": 0.0,
+     "hue": 240,
+     "stdev": 0.0
+    },
+    "RightMid": {
+     "hex": "#F3F4F3",
+     "L": 243.8,
+     "sat": 0.002,
+     "hue": 150,
+     "stdev": 0.4
+    }
+   },
+   "B_profile": {
+    "bg_range": 3.5,
+    "bg_min": 240.5,
+    "bg_max": 244.0,
+    "full_row_range": 17.67,
+    "bg_row_step100": [
+     244.0,
+     244.0,
+     244.0,
+     244.0,
+     244.0,
+     243.5,
+     242.5,
+     241.0
+    ],
+    "bg_uniq_levels": 37
+   },
+   "census": {
+    "flat_pct": 87.5,
+    "chromatic_blocks": 19,
+    "chromatic_pct": 0.11
+   },
+   "E_contact": {
+    "TOP": 0.0,
+    "BOTTOM": 20.0,
+    "LEFT": 0.0,
+    "RIGHT": 0.0
+   },
+   "E_bbox": {
+    "x": [
+     277,
+     765
+    ],
+    "y": [
+     404,
+     799
+    ],
+    "w": 489,
+    "h": 396,
+    "margins": {
+     "left": 277,
+     "right": 34,
+     "top": 404,
+     "bottom": 0
+    },
+    "fill_w": 61.1,
+    "fill_h": 49.5,
+    "dx": 121,
+    "dy": 202,
+    "area_pct": 12.01
+   },
+   "F_glyph": {
+    "dark_pct": 4.1,
+    "bright_px": 11896
+   },
+   "H_read": {
+    "dL": 101.0,
+    "subject_L": 143.0,
+    "bg_L": 244.0,
+    "boundary_grad": 2.04,
+    "card288_dL": 101.0,
+    "grad_p95": 3.83
+   }
+  },
+  "cgate": {
+   "mean": 0.606,
+   "p50": 0.33,
+   "p99": 5.0,
+   "max": 31.33,
+   "pct_gt3": 2.214,
+   "pct_gt8": 0.3425,
+   "top5": [
+    [
+     5.08,
+     10,
+     7
+    ],
+    [
+     4.57,
+     13,
+     8
+    ],
+    [
+     4.24,
+     12,
+     11
+    ],
+    [
+     4.22,
+     13,
+     10
+    ],
+    [
+     4.2,
+     12,
+     8
+    ]
+   ],
+   "top5_conc_pct": 9.2
+  }
+ },
+ "keyboard_f_fix": {
+  "sha": "a90482a5",
+  "chain": "_cand/keyboard_f.jpg + LUT(0,0)(180,180)(215,240)(245,246)(255,255) + jpeg82",
+  "gates": {
+   "label": "keyboard_f_fix",
+   "size": [
+    800,
+    800
+   ],
+   "A_ring": {
+    "L_med": 245.0,
+    "L_p10": 244.0,
+    "L_p90": 245.3,
+    "sat_med": 0.0,
+    "sat_p90": 0.012,
+    "sat_max": 0.035,
+    "real_sat_max": 0.379,
+    "pct_L_lt235": 0.3,
+    "bg_hex": "#F4F5F5"
+   },
+   "blocks": {
+    "TL": {
+     "hex": "#F2F4F3",
+     "L": 243.6,
+     "sat": 0.008,
+     "hue": 150,
+     "stdev": 0.5
+    },
+    "TR": {
+     "hex": "#F5F5F5",
+     "L": 245.0,
+     "sat": 0.0,
+     "hue": 240,
+     "stdev": 0.0
+    },
+    "BL": {
+     "hex": "#F3F4F6",
+     "L": 245.3,
+     "sat": 0.012,
+     "hue": 220,
+     "stdev": 0.1
+    },
+    "BR": {
+     "hex": "#F4F4F4",
+     "L": 244.0,
+     "sat": 0.0,
+     "hue": 240,
+     "stdev": 0.0
+    },
+    "TopMid": {
+     "hex": "#F4F5F4",
+     "L": 244.7,
+     "sat": 0.005,
+     "hue": 150,
+     "stdev": 0.5
+    },
+    "BotMid": {
+     "hex": "#F5F5F5",
+     "L": 245.0,
+     "sat": 0.0,
+     "hue": 240,
+     "stdev": 0.0
+    },
+    "LeftMid": {
+     "hex": "#DEE0E2",
+     "L": 224.6,
+     "sat": 0.017,
+     "hue": 201,
+     "stdev": 46.5
+    },
+    "RightMid": {
+     "hex": "#F5F5F5",
+     "L": 245.1,
+     "sat": 0.0,
+     "hue": 150,
+     "stdev": 0.3
+    }
+   },
+   "B_profile": {
+    "bg_range": 4.5,
+    "bg_min": 241.3,
+    "bg_max": 245.8,
+    "full_row_range": 1.0,
+    "bg_row_step100": [
+     244.0,
+     245.0,
+     245.0,
+     245.0,
+     245.0,
+     245.0,
+     245.3,
+     245.3
+    ],
+    "bg_uniq_levels": 238
+   },
+   "census": {
+    "flat_pct": 91.0,
+    "chromatic_blocks": 0,
+    "chromatic_pct": 0.0
+   },
+   "E_contact": {
+    "TOP": 0.0,
+    "BOTTOM": 0.0,
+    "LEFT": 0.0,
+    "RIGHT": 0.0
+   },
+   "E_bbox": {
+    "x": [
+     7,
+     655
+    ],
+    "y": [
+     115,
+     456
+    ],
+    "w": 649,
+    "h": 342,
+    "margins": {
+     "left": 7,
+     "right": 144,
+     "top": 115,
+     "bottom": 343
+    },
+    "fill_w": 81.1,
+    "fill_h": 42.8,
+    "dx": -69,
+    "dy": -114,
+    "area_pct": 4.56
+   },
+   "F_glyph": {
+    "dark_pct": 0.6,
+    "bright_px": 0
+   },
+   "H_read": {
+    "dL": 2.0,
+    "subject_L": 243.0,
+    "bg_L": 245.0,
+    "boundary_grad": 8.92,
+    "card288_dL": 3.7,
+    "grad_p95": 2.83
+   }
+  },
+  "cgate": {
+   "mean": 0.501,
+   "p50": 0.33,
+   "p99": 3.67,
+   "max": 17.33,
+   "pct_gt3": 1.566,
+   "pct_gt8": 0.0686,
+   "top5": [
+    [
+     2.7,
+     4,
+     16
+    ],
+    [
+     1.74,
+     4,
+     1
+    ],
+    [
+     1.73,
+     6,
+     6
+    ],
+    [
+     1.68,
+     6,
+     0
+    ],
+    [
+     1.64,
+     4,
+     0
+    ]
+   ],
+   "top5_conc_pct": 4.7
+  }
+ },
+ "kb_chain_check": {
+  "raw_size": [
+   1600,
+   1067
+  ],
+  "center_crop_side": 1067,
+  "crop_x0": 266,
+  "cand_vs_rawcrop_meandiff": 0.41,
+  "cand_vs_rawcrop_p99": 4.67,
+  "note": "meandiff 小 → cand 确为 raw 中心方裁；大 → cand 另有构图"
+ },
+ "kb_raw_subject": {
+  "size": [
+   1600,
+   1067
+  ],
+  "bg_L": 240.3,
+  "bbox": [
+   0,
+   1599,
+   0,
+   1066
+  ],
+  "margins": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  },
+  "contact": {
+   "TOP": 12.5,
+   "BOTTOM": 3.0,
+   "LEFT": 13.5,
+   "RIGHT": 17.2
+  },
+  "center_crop_x_range": [
+   266,
+   1333
+  ],
+  "subject_outside_crop": true
+ },
+ "pens_window_compare": [
+  {
+   "tag": "v3 窗（artist 采用，占高 65%）",
+   "box": [
+    214,
+    752,
+    1363,
+    1901
+   ],
+   "pre_range": 16.0,
+   "pre_min": 213.3,
+   "pre_max": 229.3,
+   "post_range": 4.33,
+   "post_min": 240.0,
+   "post_max": 244.3,
+   "pre_step": [
+    229.3,
+    229.3,
+    229.3,
+    229.3,
+    228.3,
+    228.3,
+    227.3,
+    226.3,
+    225.3,
+    223.3,
+    218.3
+   ],
+   "dark_band_rows": 0
+  },
+  {
+   "tag": "lead 窗（我 r4 推荐，占高 74.1%）",
+   "box": [
+    284,
+    1222,
+    1292,
+    2230
+   ],
+   "pre_range": 221.33,
+   "pre_min": 7.0,
+   "pre_max": 228.3,
+   "post_range": 237.33,
+   "post_min": 7.0,
+   "post_max": 244.3,
+   "pre_step": [
+    228.3,
+    227.3,
+    226.3,
+    225.3,
+    223.3,
+    217.2,
+    217.3,
+    217.3,
+    28.3,
+    199.0
+   ],
+   "dark_band_rows": 201
+  },
+  {
+   "tag": "r4 错映窗（对照）",
+   "box": [
+    560,
+    876,
+    1018,
+    1510
+   ],
+   "pre_range": 7.0,
+   "pre_min": 223.3,
+   "pre_max": 230.3,
+   "post_range": 1.83,
+   "post_min": 242.5,
+   "post_max": 244.3,
+   "pre_step": [
+    229.3,
+    229.3,
+    229.3,
+    229.3,
+    228.3,
+    225.3
+   ],
+   "dark_band_rows": 0
+  }
+ ],
+ "lut_props": {
+  "pens": {
+   "monotonic": true,
+   "segments": [
+    {
+     "in_": "0..180",
+     "out": "0..180",
+     "slope": 1.0
+    },
+    {
+     "in_": "180..215",
+     "out": "180..240",
+     "slope": 1.714
+    },
+    {
+     "in_": "215..235",
+     "out": "240..246",
+     "slope": 0.3
+    },
+    {
+     "in_": "235..255",
+     "out": "246..255",
+     "slope": 0.45
+    }
+   ],
+   "probes": {
+    "100": 100,
+    "180": 180,
+    "200": 214,
+    "215": 240,
+    "230": 244,
+    "240": 248,
+    "245": 250,
+    "250": 253,
+    "255": 255
+   }
+  },
+  "keyboard_f": {
+   "monotonic": true,
+   "segments": [
+    {
+     "in_": "0..180",
+     "out": "0..180",
+     "slope": 1.0
+    },
+    {
+     "in_": "180..215",
+     "out": "180..240",
+     "slope": 1.714
+    },
+    {
+     "in_": "215..245",
+     "out": "240..246",
+     "slope": 0.2
+    },
+    {
+     "in_": "245..255",
+     "out": "246..255",
+     "slope": 0.9
+    }
+   ],
+   "probes": {
+    "100": 100,
+    "180": 180,
+    "200": 214,
+    "215": 240,
+    "230": 243,
+    "240": 245,
+    "245": 246,
+    "250": 250,
+    "255": 255
+   }
+  }
+ },
+ "keyboard_e_census": {
+  "sha": "d1fc6026",
+  "A_ring": {
+   "L_med": 210.0,
+   "L_p10": 166.3,
+   "L_p90": 219.0,
+   "sat_med": 0.055,
+   "sat_p90": 0.069,
+   "sat_max": 0.079,
+   "real_sat_max": 0.484,
+   "pct_L_lt235": 100.0,
+   "bg_hex": "#CCD0DA"
+  },
+  "B": {
+   "bg_range": 76.83,
+   "bg_min": 137.2,
+   "bg_max": 214.0,
+   "full_row_range": 52.67,
+   "bg_row_step100": [
+    213.0,
+    173.0,
+    145.0,
+    167.8,
+    205.0,
+    206.7,
+    207.0,
+    211.0
+   ],
+   "bg_uniq_levels": 241
+  },
+  "E": {
+   "TOP": 33.3,
+   "BOTTOM": 0.0,
+   "LEFT": 41.0,
+   "RIGHT": 31.2
+  },
+  "F": {
+   "dark_pct": 8.0,
+   "bright_px": 43382
+  }
+ }
+}

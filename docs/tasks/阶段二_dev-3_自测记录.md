@@ -17,7 +17,7 @@
 | 6 | ProductManage（P12） | ✅ | 筛选（关键词≤50/分类/状态）+查询/重置；表格缩略图 48px（加载失败灰占位）/名/分类/价格右对齐两位小数/库存/Switch/创建时间/操作；Switch PUT status 幂等、失败不写值自动回滚；编辑回显走 GET /admin/products/{id}（含下架+description）；删除二次确认+订单引用拦截文案；分页 size=10 |
 | 7 | AdminLayout 真实化 | ✅ | 菜单激活随路由（既有）；面包屑当前页真实标题+首项可点回 /admin；昵称读 store（/me 恢复后自动更新）；退出清 token 跳登录 |
 | 8 | Dashboard/OrderManage/UserManage 占位保留 | ✅ | 未动（阶段四） |
-| 9 | 素材入位 | 🔄 | **已入位并闭环 3/8：cup（lead 裁定 A 口径）+ organizer + earphone**（designer 正式指令+独立 MD5 复核通过：organizer DCAA5C67…7D9 / earphone A43E3B90…CB5E，字节数吻合；台账 §2 齐全，README 留痕口径获认可）；earphone 灰占位撤销闭环（零代码改动）；排版观察项 lead 裁定不加描边保持摄影原样；pens/keyboard 等 r5 逐张正式指令；powerbank/se-book/coffee 灰占位并行 |
+| 9 | 素材入位 | 🔄 | **已入位并闭环 3/8：cup（lead 裁定 A 口径）+ organizer + earphone**（designer 正式指令+独立 MD5 复核通过：organizer DCAA5C67…7D9 / earphone A43E3B90…CB5E，字节数吻合；台账 §2 齐全，README 留痕口径获认可）；earphone 灰占位撤销闭环（零代码改动）；排版观察项 lead 裁定不加描边保持摄影原样；**pens 已入位并全流程闭环（4/8，designer 独立 MD5 复核通过 B7961C22…41CE/20089B，本批素材设计侧全部闭环）**：台账 §2 齐全，README 留痕已追加（含后期备案与构图裁定）；**缺 4 类 keyboard/powerbank/se-book/coffee 灰占位并行**（lead 裁定报缺不阻塞；keyboard 转灰占位兜底覆盖零改动；artist 网络恢复再试缺项） |
 
 ## 2. 已执行自测（免申请项）
 

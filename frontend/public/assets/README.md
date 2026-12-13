@@ -19,7 +19,7 @@
 | A1 Logo（`brand/logo.svg` / `logo.png`） | ✅ 已入位（artist 自绘原创，designer 核验通过，lead 批准）；AdminLayout 侧栏已引用，`index.html` 无关 |
 | A2 favicon（`brand/favicon.png` 32×32 / `favicon-16.png` 16×16） | ✅ 已入位；`index.html` 已指向，开发占位 favicon.svg 已删除 |
 | A5 默认头像（`brand/avatar-default.svg`） | ✅ 已入位（designer 核验 PASS，lead 批准，2026-12-13）；个人中心/顶栏引用属 dev-2 边界，已知会 |
-| A3 商品图 ×8（`products/`） | 🔄 **已入位 3/8：cup / organizer / earphone**（均 designer 正式指令+台账 §2 齐全；cup 为 lead 裁定 A 口径闭环）；pens/keyboard 等 r5 返工换源；**powerbank/se-book/coffee 三张 lead 裁如实报缺转灰占位**（不阻塞）；文件名不得改 |
+| A3 商品图 ×8（`products/`） | 🔄 **已入位 4/8：cup / organizer / earphone / pens**（均 designer 正式指令+台账 §2 齐全；cup 为 lead 裁定 A 口径闭环）；**缺 4 类 keyboard/powerbank/se-book/coffee 灰占位并行**（lead 裁定报缺不阻塞阶段二；artist 网络恢复再试缺项）；文件名不得改 |
 | A4 空态插画 ×3（`empty/cart.svg`、`order.svg`、`search.svg`） | ✅ 已入位（designer 核验 PASS，lead 批准，2026-12-13）；EmptyState 经 image prop 引用：空购物车=/assets/empty/cart.svg、无订单=/assets/empty/order.svg、无搜索结果=/assets/empty/search.svg |
 | 来源与许可留痕 | ✅ artist 台账已落盘（2026-12-13），本 README 下方已复制留痕；权威台账以仓库根 `assets/来源与许可.md` 为准 |
 
@@ -54,6 +54,7 @@
 | products/cup.jpg | https://images.unsplash.com/photo-1602143407151-7111542de6e8 （Unsplash CDN 直链，实测 200；页面 slug **暂不可得**） | **暂不可得**（artist 一手渠道穷尽；台账 §2「不可得+证据链」如实记录） | Unsplash License（免费可商用，许可明确） | 2026-12-13 | 首页卡片 / 商品详情 / 购物车 / 订单快照；商品名按 CR-04「简约运动水壶 750ml」 |
 | products/organizer.jpg | https://www.pexels.com/photo/white-boxes-on-a-white-surface-4464920/ （Pexels 4464920） | kaboompics（Karolina Grabowska） | Pexels License（免费可商用） | 2026-12-13 | 首页卡片 / 商品详情 / 购物车 / 订单快照；桌面收纳盒（lead 裁白盒形态语义可接受） |
 | products/earphone.jpg | https://www.pexels.com/photo/apple-pomme-technologie-blanc-3945697/ （Pexels 3945697） | cottonbro studio | Pexels License（免费可商用） | 2026-12-13 | 首页卡片 / 商品详情 / 购物车 / 订单快照；无线蓝牙耳机（本体无包装）；灰占位已撤销 |
+| products/pens.jpg | https://www.pexels.com/photo/pens-in-a-cup-on-a-table-5726041/ （Pexels 5726041） | kaboompics（Karolina Grabowska） | Pexels License（免费可商用） | 2026-12-13 | 首页卡片 / 商品详情 / 购物车 / 订单快照；中性笔（四支黑杆金夹笔+磨砂绿筒，绿筒=商品本体自然色 lead 裁定允许）；后期 v3 窗+全局 LUT（artist 备案，lead 追认）；构图保持摄影原样（designer 裁定不收窗不动像素） |
 
 > ✅ 闭环口径：**lead 已裁定 A 口径闭环（2026-12-13）**——cup.jpg「实名暂不可得+证据链」即闭环，Unsplash License 不强制署名，许可合规不受影响，入位有效（designer 复核 MD5 一致）；阶段二网络恢复后补署名为加分项、不作门槛。
 > 其余 7 张进展：**powerbank / se-book / coffee 三张 lead 已裁「如实报缺转灰占位」**（全站灰占位兜底覆盖，阶段二不阻塞）；r4 批次四张（organizer / pens / earphone_d 返工 / keyboard_d 换源）vision-2 r4 核验中，合格后逐张走「台账 §2 登记+designer 正式指令」入位流程，届时本表追加。拒收留档见台账 §3（r3 四拒：keyboard_b/powerbank/se-book/coffee_b）。
