@@ -5,6 +5,9 @@
 // 用法：node 阶段三_后端API测试.mjs --dq DQ-xxxxxxxx-xxxx [--base http://127.0.0.1:8080] [--out 结果.json]
 // 数据纪律：SOMSTEST_ 用户 / SOMSTEST- 商品分类；订单按 SOMSTEST_ 用户归属清理（lead 已批）；
 //           库存断言只读 SELECT 前后对照；并发 ≥3 轮；结束级联清理+基线断言（含种子库存原值）。
+// ⚠ 基线常量口径警示（2026-12-13 14:38 基线更新）：本脚本 '2,4,8,1,0,0,0'/hash=2 为 DQ-0015 窗口时点口径；
+//   主人账号 id=284（user/大鲸鱼，CUSTOMER）注册后新基线为 3/4/8/1/0/0/0、hash=3、CUSTOMER=2。
+//   复跑/阶段四复用本模板时须改为动态基线（窗口初 SELECT COUNT 取数），并严禁对 id=284 任何写操作。
 // ============================================================
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'

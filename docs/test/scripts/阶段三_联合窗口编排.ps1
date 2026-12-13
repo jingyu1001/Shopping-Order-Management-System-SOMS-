@@ -10,6 +10,9 @@
 #   预检占用即安全中止；Stop-All 仅停本编排自启的 PID，绝不按名批量杀。
 # 数据纪律：SOMSTEST_ / SOMSTEST- 前缀；订单按 SOMSTEST_ 用户归属级联清理（lead 已批）；
 #           不动种子（admin 只读登录）；失败也兜底清理。
+# ⚠ 基线常量口径警示（2026-12-13 14:38 基线更新）：'2,4,8,1,0,0,0'/hash=2 为 DQ-0015 时点口径；
+#   主人账号 id=284（user/大鲸鱼）注册后新基线 3/4/8/1/0/0/0、hash=3。复跑/阶段四复用须改动态基线
+#   （窗口初 SELECT COUNT 取数），清理只匹配 SOMSTEST 前缀，严禁对 id=284 任何写操作。
 # ============================================================
 param([Parameter(Mandatory = $true)][string]$DqId)
 $ErrorActionPreference = 'Stop'
