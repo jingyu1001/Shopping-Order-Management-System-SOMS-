@@ -1,0 +1,4117 @@
+{
+ "cand/keyboard_b.jpg": {
+  "file": "keyboard_b.jpg",
+  "path": "_cand\\keyboard_b.jpg",
+  "size": [
+   800,
+   800
+  ],
+  "mode": "RGB",
+  "bytes": 61318,
+  "blocks": {
+   "TL": {
+    "hex": "#FAFAFA",
+    "L": 250.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "TR": {
+    "hex": "#FAFAFA",
+    "L": 250.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "BL": {
+    "hex": "#FBFBFB",
+    "L": 251.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "BR": {
+    "hex": "#FAFAFA",
+    "L": 250.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "TopMid": {
+    "hex": "#FAFAFA",
+    "L": 250.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "BotMid": {
+    "hex": "#323033",
+    "L": 49.8,
+    "sat": 0.048,
+    "hue": 285,
+    "stdev": 24.1,
+    "spread": 158.3,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#18181B",
+    "L": 25.2,
+    "sat": 0.093,
+    "hue": 237,
+    "stdev": 14.8,
+    "spread": 51.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#F9F9F9",
+    "L": 249.4,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.9,
+    "spread": 3.0,
+    "flat": true
+   }
+  },
+  "ring": {
+   "width": 8,
+   "L_med": 250.0,
+   "L_p10": 239.0,
+   "L_p90": 251.0,
+   "sat_med": 0.0,
+   "sat_p90": 0.0,
+   "sat_max": 0.037,
+   "pct_L_lt235": 9.3,
+   "pct_L_lt245": 12.0,
+   "bg_hex": "#FAFAFA"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 9677,
+   "flat_pct": 54.7,
+   "chromatic_flat_blocks": 412,
+   "chromatic_pct_of_flat": 4.26,
+   "hue_families": {
+    "blue": 394,
+    "yellow": 4,
+    "purple": 12,
+    "cyan": 2
+   },
+   "top_chromatic": [
+    "#000001",
+    "#000002",
+    "#010103",
+    "#101115",
+    "#28272C",
+    "#080B0E"
+   ]
+  },
+  "contact": {
+   "TOP": 0.0,
+   "BOTTOM": 21.4,
+   "LEFT": 32.2,
+   "RIGHT": 0.0
+  },
+  "contact_raw": {
+   "TOP": 0.0,
+   "BOTTOM": 18.2,
+   "LEFT": 50.4,
+   "RIGHT": 0.0
+  },
+  "subject_bbox": {
+   "x": [
+    1,
+    785
+   ],
+   "y": [
+    99,
+    799
+   ],
+   "w": 785,
+   "h": 701,
+   "margins": {
+    "left": 1,
+    "right": 14,
+    "top": 99,
+    "bottom": 0
+   },
+   "fill_w": 98.1,
+   "fill_h": 87.6,
+   "dx": -7,
+   "dy": 49,
+   "subject_px_pct": 54.5,
+   "row_profile": [
+    0,
+    0,
+    0,
+    230,
+    422,
+    609,
+    662,
+    708,
+    763,
+    753,
+    630,
+    495,
+    582,
+    505,
+    439,
+    393,
+    398,
+    393,
+    347,
+    265
+   ]
+  },
+  "highsat": {
+   "pct": 2.63,
+   "mean_hex": "#030406",
+   "sat_med": 0.667,
+   "hue_med": 240,
+   "hue_lo": 0,
+   "hue_hi": 330,
+   "families": {
+    "blue": 15783,
+    "cyan": 469,
+    "green": 52,
+    "orange": 1,
+    "pink": 10,
+    "purple": 310,
+    "red": 19,
+    "yellow": 204
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 43.3,
+   "bright_px": 23064,
+   "bbox": [
+    [
+     3,
+     777
+    ],
+    [
+     108,
+     799
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": 250.0,
+   "outside_L_p10": 250.0,
+   "outside_L_p90": 250.0,
+   "outside_sat_med": 0.0,
+   "outside_dev_gt8_pct": 0.0,
+   "topband_coljump": 0.08,
+   "leftband_rowjump": null
+  }
+ },
+ "cand/powerbank.jpg": {
+  "file": "powerbank.jpg",
+  "path": "_cand\\powerbank.jpg",
+  "size": [
+   800,
+   800
+  ],
+  "mode": "RGB",
+  "bytes": 55137,
+  "blocks": {
+   "TL": {
+    "hex": "#FBFBFB",
+    "L": 250.9,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.8,
+    "spread": 7.0,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#F7F7F7",
+    "L": 246.6,
+    "sat": 0.001,
+    "hue": 150,
+    "stdev": 1.0,
+    "spread": 7.0,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#F2F2F2",
+    "L": 242.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 1.6,
+    "spread": 14.0,
+    "flat": false
+   },
+   "BR": {
+    "hex": "#F3F3F3",
+    "L": 243.4,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 1.4,
+    "spread": 12.0,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#FAFAFA",
+    "L": 250.4,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.6,
+    "spread": 4.0,
+    "flat": true
+   },
+   "BotMid": {
+    "hex": "#F4F4F4",
+    "L": 244.4,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 1.4,
+    "spread": 11.0,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#C9CBCD",
+    "L": 202.9,
+    "sat": 0.018,
+    "hue": 218,
+    "stdev": 32.9,
+    "spread": 163.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#4D5F8F",
+    "L": 105.1,
+    "sat": 0.465,
+    "hue": 224,
+    "stdev": 88.8,
+    "spread": 237.7,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 8,
+   "L_med": 245.0,
+   "L_p10": 240.0,
+   "L_p90": 251.0,
+   "sat_med": 0.0,
+   "sat_p90": 0.008,
+   "sat_max": 1.0,
+   "pct_L_lt235": 8.1,
+   "pct_L_lt245": 44.4,
+   "bg_hex": "#F5F5F5"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 13741,
+   "flat_pct": 77.7,
+   "chromatic_flat_blocks": 0,
+   "chromatic_pct_of_flat": 0.0,
+   "hue_families": {},
+   "top_chromatic": []
+  },
+  "contact": {
+   "TOP": 6.5,
+   "BOTTOM": 6.0,
+   "LEFT": 5.0,
+   "RIGHT": 12.0
+  },
+  "contact_raw": {
+   "TOP": 11.0,
+   "BOTTOM": 5.4,
+   "LEFT": 8.6,
+   "RIGHT": 11.0
+  },
+  "subject_bbox": {
+   "x": [
+    1,
+    799
+   ],
+   "y": [
+    1,
+    799
+   ],
+   "w": 799,
+   "h": 799,
+   "margins": {
+    "left": 1,
+    "right": 0,
+    "top": 1,
+    "bottom": 0
+   },
+   "fill_w": 99.9,
+   "fill_h": 99.9,
+   "dx": 0,
+   "dy": 0,
+   "subject_px_pct": 15.1,
+   "row_profile": [
+    0,
+    96,
+    81,
+    72,
+    84,
+    98,
+    118,
+    148,
+    177,
+    256,
+    191,
+    129,
+    143,
+    152,
+    132,
+    138,
+    127,
+    93,
+    74,
+    44
+   ]
+  },
+  "highsat": {
+   "pct": 6.8,
+   "mean_hex": "#1D3B94",
+   "sat_med": 0.911,
+   "hue_med": 226,
+   "hue_lo": 0,
+   "hue_hi": 353,
+   "families": {
+    "blue": 42114,
+    "cyan": 405,
+    "green": 554,
+    "orange": 47,
+    "pink": 17,
+    "purple": 207,
+    "red": 41,
+    "yellow": 120
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 6.7,
+   "bright_px": 20657,
+   "bbox": [
+    [
+     135,
+     799
+    ],
+    [
+     4,
+     799
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": null,
+   "outside_L_p10": null,
+   "outside_L_p90": null,
+   "outside_sat_med": null,
+   "outside_dev_gt8_pct": null,
+   "topband_coljump": null,
+   "leftband_rowjump": null
+  }
+ },
+ "cand/cup_pad.jpg": {
+  "file": "cup_pad.jpg",
+  "path": "_cand\\cup_pad.jpg",
+  "size": [
+   800,
+   800
+  ],
+  "mode": "RGB",
+  "bytes": 12607,
+  "blocks": {
+   "TL": {
+    "hex": "#F7F7F5",
+    "L": 246.3,
+    "sat": 0.008,
+    "hue": 60,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "TR": {
+    "hex": "#F7F7F5",
+    "L": 246.3,
+    "sat": 0.008,
+    "hue": 60,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "BL": {
+    "hex": "#F7F7F5",
+    "L": 246.3,
+    "sat": 0.008,
+    "hue": 60,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "BR": {
+    "hex": "#F7F7F5",
+    "L": 246.3,
+    "sat": 0.008,
+    "hue": 60,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "TopMid": {
+    "hex": "#F7F7F5",
+    "L": 246.3,
+    "sat": 0.008,
+    "hue": 60,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "BotMid": {
+    "hex": "#F7F7F5",
+    "L": 246.3,
+    "sat": 0.008,
+    "hue": 60,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "LeftMid": {
+    "hex": "#F7F7F5",
+    "L": 246.3,
+    "sat": 0.008,
+    "hue": 60,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "RightMid": {
+    "hex": "#F7F7F5",
+    "L": 246.3,
+    "sat": 0.008,
+    "hue": 60,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   }
+  },
+  "ring": {
+   "width": 8,
+   "L_med": 246.3,
+   "L_p10": 246.3,
+   "L_p90": 246.3,
+   "sat_med": 0.008,
+   "sat_p90": 0.008,
+   "sat_max": 0.008,
+   "pct_L_lt235": 0.0,
+   "pct_L_lt245": 0.0,
+   "bg_hex": "#F7F7F5"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 16564,
+   "flat_pct": 93.6,
+   "chromatic_flat_blocks": 2535,
+   "chromatic_pct_of_flat": 15.3,
+   "hue_families": {
+    "green": 2535
+   },
+   "top_chromatic": [
+    "#354335",
+    "#6B937B",
+    "#75A085",
+    "#3F4D3E",
+    "#3D5443",
+    "#4B6C56"
+   ]
+  },
+  "contact": {
+   "TOP": 0.0,
+   "BOTTOM": 0.0,
+   "LEFT": 0.0,
+   "RIGHT": 0.0
+  },
+  "contact_raw": {
+   "TOP": 0.0,
+   "BOTTOM": 0.0,
+   "LEFT": 0.0,
+   "RIGHT": 0.0
+  },
+  "subject_bbox": {
+   "x": [
+    295,
+    512
+   ],
+   "y": [
+    81,
+    729
+   ],
+   "w": 218,
+   "h": 649,
+   "margins": {
+    "left": 295,
+    "right": 287,
+    "top": 81,
+    "bottom": 70
+   },
+   "fill_w": 27.3,
+   "fill_h": 81.1,
+   "dx": 4,
+   "dy": 5,
+   "subject_px_pct": 20.2,
+   "row_profile": [
+    0,
+    0,
+    0,
+    125,
+    127,
+    196,
+    211,
+    211,
+    211,
+    212,
+    213,
+    213,
+    214,
+    214,
+    216,
+    218,
+    216,
+    215,
+    217,
+    0
+   ]
+  },
+  "highsat": {
+   "pct": 2.06,
+   "mean_hex": "#50755E",
+   "sat_med": 0.309,
+   "hue_med": 142,
+   "hue_lo": 125,
+   "hue_hi": 168,
+   "families": {
+    "green": 13198
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 12.2,
+   "bright_px": 1729,
+   "bbox": [
+    [
+     307,
+     492
+    ],
+    [
+     148,
+     727
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": 246.3,
+   "outside_L_p10": 246.3,
+   "outside_L_p90": 246.3,
+   "outside_sat_med": 0.008,
+   "outside_dev_gt8_pct": 0.0,
+   "topband_coljump": 0.14,
+   "leftband_rowjump": 0.03
+  }
+ },
+ "cand/organizer.jpg": {
+  "file": "organizer.jpg",
+  "path": "_cand\\organizer.jpg",
+  "size": [
+   800,
+   800
+  ],
+  "mode": "RGB",
+  "bytes": 18423,
+  "blocks": {
+   "TL": {
+    "hex": "#E4E6E9",
+    "L": 230.1,
+    "sat": 0.024,
+    "hue": 219,
+    "stdev": 0.5,
+    "spread": 3.0,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#E1E2E4",
+    "L": 226.4,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.9,
+    "spread": 5.0,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#DCDDDF",
+    "L": 221.2,
+    "sat": 0.016,
+    "hue": 223,
+    "stdev": 0.7,
+    "spread": 3.0,
+    "flat": false
+   },
+   "BR": {
+    "hex": "#E2E3E5",
+    "L": 226.9,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.7,
+    "spread": 3.3,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#DEE0E5",
+    "L": 224.9,
+    "sat": 0.028,
+    "hue": 227,
+    "stdev": 9.1,
+    "spread": 193.0,
+    "flat": false
+   },
+   "BotMid": {
+    "hex": "#E0E4E7",
+    "L": 227.4,
+    "sat": 0.03,
+    "hue": 206,
+    "stdev": 0.5,
+    "spread": 2.0,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#E4E5E7",
+    "L": 229.1,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.5,
+    "spread": 3.0,
+    "flat": true
+   },
+   "RightMid": {
+    "hex": "#E7E8EA",
+    "L": 232.2,
+    "sat": 0.013,
+    "hue": 219,
+    "stdev": 0.4,
+    "spread": 4.0,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 8,
+   "L_med": 224.7,
+   "L_p10": 212.3,
+   "L_p90": 227.7,
+   "sat_med": 0.026,
+   "sat_p90": 0.035,
+   "sat_max": 0.127,
+   "pct_L_lt235": 99.6,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#DEE0E5"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 16316,
+   "flat_pct": 92.2,
+   "chromatic_flat_blocks": 0,
+   "chromatic_pct_of_flat": 0.0,
+   "hue_families": {},
+   "top_chromatic": []
+  },
+  "contact": {
+   "TOP": 1.8,
+   "BOTTOM": 22.9,
+   "LEFT": 0.0,
+   "RIGHT": 0.0
+  },
+  "contact_raw": {
+   "TOP": 4.2,
+   "BOTTOM": 19.2,
+   "LEFT": 0.0,
+   "RIGHT": 0.0
+  },
+  "subject_bbox": {
+   "x": [
+    37,
+    755
+   ],
+   "y": [
+    1,
+    799
+   ],
+   "w": 719,
+   "h": 799,
+   "margins": {
+    "left": 37,
+    "right": 44,
+    "top": 1,
+    "bottom": 0
+   },
+   "fill_w": 89.9,
+   "fill_h": 99.9,
+   "dx": -4,
+   "dy": 0,
+   "subject_px_pct": 5.0,
+   "row_profile": [
+    0,
+    34,
+    83,
+    63,
+    56,
+    17,
+    9,
+    9,
+    9,
+    27,
+    15,
+    11,
+    10,
+    10,
+    11,
+    20,
+    21,
+    48,
+    81,
+    185
+   ]
+  },
+  "highsat": {
+   "pct": 0.01,
+   "mean_hex": "#07070A",
+   "sat_med": 0.477,
+   "hue_med": 228,
+   "hue_lo": 0,
+   "hue_hi": 264,
+   "families": {
+    "blue": 50,
+    "green": 2,
+    "orange": 5,
+    "purple": 1,
+    "red": 3,
+    "yellow": 1
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 0.2,
+   "bright_px": 0,
+   "bbox": null
+  },
+  "padcheck": {
+   "outside_L_med": 229.0,
+   "outside_L_p10": 223.0,
+   "outside_L_p90": 232.3,
+   "outside_sat_med": 0.013,
+   "outside_dev_gt8_pct": 2.95,
+   "topband_coljump": null,
+   "leftband_rowjump": 4.77
+  }
+ },
+ "cand/se-book.jpg": {
+  "file": "se-book.jpg",
+  "path": "_cand\\se-book.jpg",
+  "size": [
+   800,
+   800
+  ],
+  "mode": "RGB",
+  "bytes": 54785,
+  "blocks": {
+   "TL": {
+    "hex": "#C3BEC2",
+    "L": 193.0,
+    "sat": 0.026,
+    "hue": 310,
+    "stdev": 1.0,
+    "spread": 4.7,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#C8C9D1",
+    "L": 203.3,
+    "sat": 0.047,
+    "hue": 232,
+    "stdev": 13.7,
+    "spread": 40.7,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#DCD8D9",
+    "L": 217.9,
+    "sat": 0.018,
+    "hue": 351,
+    "stdev": 1.7,
+    "spread": 8.3,
+    "flat": false
+   },
+   "BR": {
+    "hex": "#DDDEE4",
+    "L": 223.7,
+    "sat": 0.032,
+    "hue": 235,
+    "stdev": 1.6,
+    "spread": 9.7,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#D3CED4",
+    "L": 209.7,
+    "sat": 0.028,
+    "hue": 290,
+    "stdev": 0.5,
+    "spread": 3.0,
+    "flat": false
+   },
+   "BotMid": {
+    "hex": "#D4CBC4",
+    "L": 203.7,
+    "sat": 0.078,
+    "hue": 26,
+    "stdev": 32.1,
+    "spread": 121.7,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#C6C3CA",
+    "L": 198.3,
+    "sat": 0.035,
+    "hue": 266,
+    "stdev": 0.7,
+    "spread": 4.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#CDCFD8",
+    "L": 209.6,
+    "sat": 0.048,
+    "hue": 230,
+    "stdev": 11.1,
+    "spread": 35.0,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 8,
+   "L_med": 212.3,
+   "L_p10": 195.0,
+   "L_p90": 225.7,
+   "sat_med": 0.029,
+   "sat_p90": 0.048,
+   "sat_max": 0.174,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#D4D1D7"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 10383,
+   "flat_pct": 58.7,
+   "chromatic_flat_blocks": 50,
+   "chromatic_pct_of_flat": 0.48,
+   "hue_families": {
+    "yellow": 3,
+    "orange": 18,
+    "red": 27,
+    "blue": 2
+   },
+   "top_chromatic": [
+    "#C6C0AE",
+    "#FD6B35",
+    "#FC6234",
+    "#FC6433",
+    "#FE6431",
+    "#FD6C38"
+   ]
+  },
+  "contact": {
+   "TOP": 16.7,
+   "BOTTOM": 17.5,
+   "LEFT": 54.3,
+   "RIGHT": 6.9
+  },
+  "contact_raw": {
+   "TOP": 27.4,
+   "BOTTOM": 8.9,
+   "LEFT": 83.1,
+   "RIGHT": 0.0
+  },
+  "subject_bbox": {
+   "x": [
+    1,
+    799
+   ],
+   "y": [
+    1,
+    799
+   ],
+   "w": 799,
+   "h": 799,
+   "margins": {
+    "left": 1,
+    "right": 0,
+    "top": 1,
+    "bottom": 0
+   },
+   "fill_w": 99.9,
+   "fill_h": 99.9,
+   "dx": 0,
+   "dy": 0,
+   "subject_px_pct": 42.8,
+   "row_profile": [
+    0,
+    239,
+    179,
+    152,
+    137,
+    107,
+    98,
+    106,
+    87,
+    94,
+    173,
+    620,
+    682,
+    718,
+    702,
+    703,
+    571,
+    507,
+    553,
+    347
+   ]
+  },
+  "highsat": {
+   "pct": 8.26,
+   "mean_hex": "#C66B49",
+   "sat_med": 0.683,
+   "hue_med": 15,
+   "hue_lo": 0,
+   "hue_hi": 359,
+   "families": {
+    "blue": 457,
+    "cyan": 2238,
+    "green": 322,
+    "orange": 10907,
+    "pink": 223,
+    "purple": 20,
+    "red": 32469,
+    "yellow": 6252
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 3.2,
+   "bright_px": 15311,
+   "bbox": [
+    [
+     72,
+     752
+    ],
+    [
+     455,
+     782
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": null,
+   "outside_L_p10": null,
+   "outside_L_p90": null,
+   "outside_sat_med": null,
+   "outside_dev_gt8_pct": null,
+   "topband_coljump": null,
+   "leftband_rowjump": null
+  }
+ },
+ "cand/pens.jpg": {
+  "file": "pens.jpg",
+  "path": "_cand\\pens.jpg",
+  "size": [
+   800,
+   800
+  ],
+  "mode": "RGB",
+  "bytes": 21049,
+  "blocks": {
+   "TL": {
+    "hex": "#E5E6E8",
+    "L": 230.2,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.6,
+    "spread": 5.0,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#E2E3E5",
+    "L": 227.4,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.4,
+    "spread": 3.0,
+    "flat": true
+   },
+   "BL": {
+    "hex": "#DFE0E2",
+    "L": 224.4,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.3,
+    "spread": 2.0,
+    "flat": true
+   },
+   "BR": {
+    "hex": "#DBDCDD",
+    "L": 220.2,
+    "sat": 0.011,
+    "hue": 210,
+    "stdev": 2.0,
+    "spread": 10.3,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#E4E5E7",
+    "L": 229.4,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 1.0,
+    "spread": 7.0,
+    "flat": false
+   },
+   "BotMid": {
+    "hex": "#CDD1D1",
+    "L": 207.6,
+    "sat": 0.022,
+    "hue": 192,
+    "stdev": 11.4,
+    "spread": 36.3,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#E4E5E7",
+    "L": 229.1,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.4,
+    "spread": 3.0,
+    "flat": true
+   },
+   "RightMid": {
+    "hex": "#E2E3E5",
+    "L": 227.3,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.5,
+    "spread": 4.0,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 8,
+   "L_med": 226.3,
+   "L_p10": 214.9,
+   "L_p90": 230.3,
+   "sat_med": 0.013,
+   "sat_p90": 0.014,
+   "sat_max": 0.023,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#E1E2E4"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 16426,
+   "flat_pct": 92.9,
+   "chromatic_flat_blocks": 0,
+   "chromatic_pct_of_flat": 0.0,
+   "hue_families": {},
+   "top_chromatic": []
+  },
+  "contact": {
+   "TOP": 0.0,
+   "BOTTOM": 18.5,
+   "LEFT": 0.0,
+   "RIGHT": 0.0
+  },
+  "contact_raw": {
+   "TOP": 0.0,
+   "BOTTOM": 16.8,
+   "LEFT": 0.0,
+   "RIGHT": 0.4
+  },
+  "subject_bbox": {
+   "x": [
+    234,
+    780
+   ],
+   "y": [
+    471,
+    799
+   ],
+   "w": 547,
+   "h": 329,
+   "margins": {
+    "left": 234,
+    "right": 19,
+    "top": 471,
+    "bottom": 0
+   },
+   "fill_w": 68.4,
+   "fill_h": 41.1,
+   "dx": 107,
+   "dy": 235,
+   "subject_px_pct": 8.1,
+   "row_profile": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    48,
+    91,
+    94,
+    122,
+    158,
+    365,
+    280,
+    166
+   ]
+  },
+  "highsat": {
+   "pct": 2.95,
+   "mean_hex": "#2E7C66",
+   "sat_med": 0.691,
+   "hue_med": 165,
+   "hue_lo": 0,
+   "hue_hi": 353,
+   "families": {
+    "blue": 270,
+    "cyan": 1041,
+    "green": 15843,
+    "orange": 1274,
+    "pink": 4,
+    "purple": 59,
+    "red": 77,
+    "yellow": 296
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 2.1,
+   "bright_px": 5031,
+   "bbox": [
+    [
+     324,
+     480
+    ],
+    [
+     486,
+     733
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": 229.3,
+   "outside_L_p10": 226.3,
+   "outside_L_p90": 230.3,
+   "outside_sat_med": 0.013,
+   "outside_dev_gt8_pct": 1.45,
+   "topband_coljump": 0.23,
+   "leftband_rowjump": 0.7
+  }
+ },
+ "cand/coffee_b.jpg": {
+  "file": "coffee_b.jpg",
+  "path": "_cand\\coffee_b.jpg",
+  "size": [
+   800,
+   800
+  ],
+  "mode": "RGB",
+  "bytes": 53725,
+  "blocks": {
+   "TL": {
+    "hex": "#B4B4BE",
+    "L": 183.7,
+    "sat": 0.053,
+    "hue": 240,
+    "stdev": 0.7,
+    "spread": 4.0,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#BBBCC8",
+    "L": 192.1,
+    "sat": 0.065,
+    "hue": 236,
+    "stdev": 1.0,
+    "spread": 3.7,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#D1D3E2",
+    "L": 215.3,
+    "sat": 0.075,
+    "hue": 233,
+    "stdev": 1.3,
+    "spread": 7.0,
+    "flat": false
+   },
+   "BR": {
+    "hex": "#E3E4ED",
+    "L": 230.4,
+    "sat": 0.043,
+    "hue": 232,
+    "stdev": 0.9,
+    "spread": 4.0,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#695243",
+    "L": 84.7,
+    "sat": 0.362,
+    "hue": 23,
+    "stdev": 18.5,
+    "spread": 99.7,
+    "flat": false
+   },
+   "BotMid": {
+    "hex": "#634E43",
+    "L": 81.6,
+    "sat": 0.321,
+    "hue": 21,
+    "stdev": 30.7,
+    "spread": 140.7,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#BFBECC",
+    "L": 194.9,
+    "sat": 0.069,
+    "hue": 244,
+    "stdev": 1.1,
+    "spread": 4.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#C1C3D0",
+    "L": 198.6,
+    "sat": 0.073,
+    "hue": 232,
+    "stdev": 1.1,
+    "spread": 7.0,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 8,
+   "L_med": 194.0,
+   "L_p10": 78.3,
+   "L_p90": 225.3,
+   "sat_med": 0.061,
+   "sat_p90": 0.328,
+   "sat_max": 0.711,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#BEBEC9"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 12342,
+   "flat_pct": 69.8,
+   "chromatic_flat_blocks": 70,
+   "chromatic_pct_of_flat": 0.57,
+   "hue_families": {
+    "red": 15,
+    "orange": 46,
+    "pink": 2,
+    "yellow": 1,
+    "purple": 2,
+    "green": 1,
+    "blue": 3
+   },
+   "top_chromatic": [
+    "#301E1C",
+    "#573F37",
+    "#4A2E22",
+    "#462A1D",
+    "#482B1F",
+    "#52362B"
+   ]
+  },
+  "contact": {
+   "TOP": 16.3,
+   "BOTTOM": 99.9,
+   "LEFT": 12.3,
+   "RIGHT": 15.2
+  },
+  "contact_raw": {
+   "TOP": 25.8,
+   "BOTTOM": 98.7,
+   "LEFT": 19.2,
+   "RIGHT": 15.4
+  },
+  "subject_bbox": {
+   "x": [
+    1,
+    799
+   ],
+   "y": [
+    1,
+    799
+   ],
+   "w": 799,
+   "h": 799,
+   "margins": {
+    "left": 1,
+    "right": 0,
+    "top": 1,
+    "bottom": 0
+   },
+   "fill_w": 99.9,
+   "fill_h": 99.9,
+   "dx": 0,
+   "dy": 0,
+   "subject_px_pct": 40.5,
+   "row_profile": [
+    0,
+    217,
+    212,
+    216,
+    217,
+    210,
+    216,
+    228,
+    240,
+    239,
+    234,
+    237,
+    241,
+    237,
+    235,
+    234,
+    231,
+    799,
+    799,
+    799
+   ]
+  },
+  "highsat": {
+   "pct": 13.72,
+   "mean_hex": "#4F392C",
+   "sat_med": 0.451,
+   "hue_med": 23,
+   "hue_lo": 0,
+   "hue_hi": 357,
+   "families": {
+    "blue": 1752,
+    "cyan": 95,
+    "green": 285,
+    "orange": 77054,
+    "pink": 116,
+    "purple": 207,
+    "red": 7715,
+    "yellow": 595
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 22.8,
+   "bright_px": 17316,
+   "bbox": [
+    [
+     305,
+     558
+    ],
+    [
+     4,
+     799
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": null,
+   "outside_L_p10": null,
+   "outside_L_p90": null,
+   "outside_sat_med": null,
+   "outside_dev_gt8_pct": null,
+   "topband_coljump": null,
+   "leftband_rowjump": null
+  }
+ },
+ "cand/earphone_d.jpg": {
+  "file": "earphone_d.jpg",
+  "path": "_cand\\earphone_d.jpg",
+  "size": [
+   800,
+   800
+  ],
+  "mode": "RGB",
+  "bytes": 31551,
+  "blocks": {
+   "TL": {
+    "hex": "#E7E9E8",
+    "L": 231.9,
+    "sat": 0.009,
+    "hue": 150,
+    "stdev": 0.6,
+    "spread": 6.0,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#CED0CD",
+    "L": 206.6,
+    "sat": 0.014,
+    "hue": 100,
+    "stdev": 1.0,
+    "spread": 4.0,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#D6D6D5",
+    "L": 213.6,
+    "sat": 0.008,
+    "hue": 73,
+    "stdev": 0.4,
+    "spread": 3.0,
+    "flat": true
+   },
+   "BR": {
+    "hex": "#C9C9C7",
+    "L": 200.3,
+    "sat": 0.013,
+    "hue": 79,
+    "stdev": 0.9,
+    "spread": 5.0,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#E5E5E6",
+    "L": 229.4,
+    "sat": 0.004,
+    "hue": 223,
+    "stdev": 7.8,
+    "spread": 35.0,
+    "flat": false
+   },
+   "BotMid": {
+    "hex": "#C9C9C7",
+    "L": 200.3,
+    "sat": 0.012,
+    "hue": 56,
+    "stdev": 11.9,
+    "spread": 46.7,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#E3E3E1",
+    "L": 225.9,
+    "sat": 0.009,
+    "hue": 60,
+    "stdev": 1.1,
+    "spread": 5.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#D5D5D3",
+    "L": 212.8,
+    "sat": 0.009,
+    "hue": 60,
+    "stdev": 1.3,
+    "spread": 7.0,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 8,
+   "L_med": 214.3,
+   "L_p10": 203.3,
+   "L_p90": 236.0,
+   "sat_med": 0.009,
+   "sat_p90": 0.014,
+   "sat_max": 0.04,
+   "pct_L_lt235": 82.8,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#D7D8D6"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 13540,
+   "flat_pct": 76.5,
+   "chromatic_flat_blocks": 0,
+   "chromatic_pct_of_flat": 0.0,
+   "hue_families": {},
+   "top_chromatic": []
+  },
+  "contact": {
+   "TOP": 29.2,
+   "BOTTOM": 17.1,
+   "LEFT": 0.0,
+   "RIGHT": 12.5
+  },
+  "contact_raw": {
+   "TOP": 46.0,
+   "BOTTOM": 15.1,
+   "LEFT": 0.2,
+   "RIGHT": 13.0
+  },
+  "subject_bbox": {
+   "x": [
+    35,
+    799
+   ],
+   "y": [
+    1,
+    799
+   ],
+   "w": 765,
+   "h": 799,
+   "margins": {
+    "left": 35,
+    "right": 0,
+    "top": 1,
+    "bottom": 0
+   },
+   "fill_w": 95.6,
+   "fill_h": 99.9,
+   "dx": 17,
+   "dy": 0,
+   "subject_px_pct": 41.5,
+   "row_profile": [
+    0,
+    433,
+    435,
+    416,
+    479,
+    444,
+    489,
+    489,
+    425,
+    354,
+    229,
+    109,
+    210,
+    170,
+    310,
+    280,
+    275,
+    403,
+    190,
+    146
+   ]
+  },
+  "highsat": {
+   "pct": 0.02,
+   "mean_hex": "#0B1210",
+   "sat_med": 0.969,
+   "hue_med": 152,
+   "hue_lo": 0,
+   "hue_hi": 190,
+   "families": {
+    "cyan": 24,
+    "green": 42,
+    "orange": 5,
+    "red": 31
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 0.1,
+   "bright_px": 0,
+   "bbox": null
+  },
+  "padcheck": {
+   "outside_L_med": 225.3,
+   "outside_L_p10": 215.3,
+   "outside_L_p90": 231.3,
+   "outside_sat_med": 0.009,
+   "outside_dev_gt8_pct": 16.95,
+   "topband_coljump": null,
+   "leftband_rowjump": 1.77
+  }
+ },
+ "raw/keyboard_b.jpg": {
+  "file": "keyboard_b.jpg",
+  "path": "_raw\\keyboard_b.jpg",
+  "size": [
+   1600,
+   2400
+  ],
+  "mode": "RGB",
+  "bytes": 166612,
+  "blocks": {
+   "TL": {
+    "hex": "#FAFAFA",
+    "L": 250.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "TR": {
+    "hex": "#FAFAFA",
+    "L": 250.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "BL": {
+    "hex": "#FAFAFA",
+    "L": 250.4,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.5,
+    "spread": 1.0,
+    "flat": true
+   },
+   "BR": {
+    "hex": "#F9F9F9",
+    "L": 249.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "TopMid": {
+    "hex": "#FBFBFB",
+    "L": 251.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "BotMid": {
+    "hex": "#FAFAFA",
+    "L": 250.0,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.0,
+    "spread": 0.0,
+    "flat": true
+   },
+   "LeftMid": {
+    "hex": "#161618",
+    "L": 22.7,
+    "sat": 0.08,
+    "hue": 235,
+    "stdev": 14.4,
+    "spread": 50.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#FAFAFA",
+    "L": 249.8,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.5,
+    "spread": 2.0,
+    "flat": true
+   }
+  },
+  "ring": {
+   "width": 16,
+   "L_med": 250.0,
+   "L_p10": 249.0,
+   "L_p90": 251.0,
+   "sat_med": 0.0,
+   "sat_p90": 0.0,
+   "sat_max": 0.0,
+   "pct_L_lt235": 0.0,
+   "pct_L_lt245": 0.0,
+   "bg_hex": "#FAFAFA"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 106400,
+   "blocks_flat": 83886,
+   "flat_pct": 78.8,
+   "chromatic_flat_blocks": 2481,
+   "chromatic_pct_of_flat": 2.96,
+   "hue_families": {
+    "blue": 2423,
+    "yellow": 4,
+    "purple": 43,
+    "green": 7,
+    "cyan": 4
+   },
+   "top_chromatic": [
+    "#000002",
+    "#000002",
+    "#121216",
+    "#212126",
+    "#222328",
+    "#08090B"
+   ]
+  },
+  "contact": {
+   "TOP": 0.0,
+   "BOTTOM": 0.0,
+   "LEFT": 21.9,
+   "RIGHT": 0.0
+  },
+  "contact_raw": {
+   "TOP": 0.0,
+   "BOTTOM": 0.0,
+   "LEFT": 33.6,
+   "RIGHT": 0.0
+  },
+  "subject_bbox": {
+   "x": [
+    1,
+    1563
+   ],
+   "y": [
+    596,
+    2033
+   ],
+   "w": 1563,
+   "h": 1438,
+   "margins": {
+    "left": 1,
+    "right": 36,
+    "top": 596,
+    "bottom": 366
+   },
+   "fill_w": 97.7,
+   "fill_h": 59.9,
+   "dx": -18,
+   "dy": 114,
+   "subject_px_pct": 35.9,
+   "row_profile": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    150,
+    806,
+    1278,
+    1406,
+    1535,
+    1229,
+    1061,
+    986,
+    778,
+    795,
+    738,
+    516,
+    0,
+    0,
+    0
+   ]
+  },
+  "highsat": {
+   "pct": 1.12,
+   "mean_hex": "#030406",
+   "sat_med": 0.667,
+   "hue_med": 240,
+   "hue_lo": 0,
+   "hue_hi": 353,
+   "families": {
+    "blue": 41204,
+    "cyan": 512,
+    "green": 489,
+    "orange": 27,
+    "pink": 31,
+    "purple": 464,
+    "red": 14,
+    "yellow": 97
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 28.9,
+   "bright_px": 46395,
+   "bbox": [
+    [
+     3,
+     1545
+    ],
+    [
+     615,
+     1998
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": 250.0,
+   "outside_L_p10": 249.0,
+   "outside_L_p90": 251.0,
+   "outside_sat_med": 0.0,
+   "outside_dev_gt8_pct": 0.0,
+   "topband_coljump": 0.19,
+   "leftband_rowjump": null
+  }
+ },
+ "raw/powerbank.jpg": {
+  "file": "powerbank.jpg",
+  "path": "_raw\\powerbank.jpg",
+  "size": [
+   1600,
+   1067
+  ],
+  "mode": "RGB",
+  "bytes": 123877,
+  "blocks": {
+   "TL": {
+    "hex": "#E2E3E2",
+    "L": 226.3,
+    "sat": 0.004,
+    "hue": 159,
+    "stdev": 35.3,
+    "spread": 176.7,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#F4F6F5",
+    "L": 244.6,
+    "sat": 0.008,
+    "hue": 150,
+    "stdev": 1.6,
+    "spread": 13.0,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#EFEFEF",
+    "L": 238.8,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 2.1,
+    "spread": 14.0,
+    "flat": false
+   },
+   "BR": {
+    "hex": "#F1F1F1",
+    "L": 241.1,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 1.9,
+    "spread": 16.0,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#FAFAFA",
+    "L": 250.3,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 0.5,
+    "spread": 3.0,
+    "flat": true
+   },
+   "BotMid": {
+    "hex": "#F4F4F4",
+    "L": 244.2,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 1.6,
+    "spread": 12.0,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#F4F4F4",
+    "L": 243.7,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 1.6,
+    "spread": 12.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#F5F5F5",
+    "L": 245.5,
+    "sat": 0.0,
+    "hue": 240,
+    "stdev": 1.3,
+    "spread": 12.0,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 10,
+   "L_med": 245.0,
+   "L_p10": 238.0,
+   "L_p90": 251.0,
+   "sat_med": 0.0,
+   "sat_p90": 0.008,
+   "sat_max": 1.0,
+   "pct_L_lt235": 7.0,
+   "pct_L_lt245": 49.0,
+   "bg_hex": "#F4F5F5"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 47082,
+   "blocks_flat": 33934,
+   "flat_pct": 72.1,
+   "chromatic_flat_blocks": 6,
+   "chromatic_pct_of_flat": 0.02,
+   "hue_families": {
+    "blue": 4,
+    "orange": 1,
+    "cyan": 1
+   },
+   "top_chromatic": [
+    "#030406",
+    "#020305",
+    "#020406",
+    "#030406",
+    "#45423D",
+    "#030607"
+   ]
+  },
+  "contact": {
+   "TOP": 6.2,
+   "BOTTOM": 3.9,
+   "LEFT": 0.0,
+   "RIGHT": 0.0
+  },
+  "contact_raw": {
+   "TOP": 10.3,
+   "BOTTOM": 3.6,
+   "LEFT": 0.1,
+   "RIGHT": 0.0
+  },
+  "subject_bbox": {
+   "x": [
+    27,
+    1502
+   ],
+   "y": [
+    1,
+    1066
+   ],
+   "w": 1476,
+   "h": 1066,
+   "margins": {
+    "left": 27,
+    "right": 97,
+    "top": 1,
+    "bottom": 0
+   },
+   "fill_w": 92.2,
+   "fill_h": 99.9,
+   "dx": -36,
+   "dy": 0,
+   "subject_px_pct": 12.0,
+   "row_profile": [
+    0,
+    174,
+    154,
+    142,
+    157,
+    174,
+    200,
+    236,
+    267,
+    503,
+    405,
+    166,
+    177,
+    204,
+    171,
+    178,
+    160,
+    123,
+    99,
+    56,
+    60
+   ]
+  },
+  "highsat": {
+   "pct": 4.92,
+   "mean_hex": "#183994",
+   "sat_med": 0.951,
+   "hue_med": 225,
+   "hue_lo": 0,
+   "hue_hi": 353,
+   "families": {
+    "blue": 80445,
+    "cyan": 1593,
+    "green": 1299,
+    "orange": 161,
+    "pink": 31,
+    "purple": 276,
+    "red": 51,
+    "yellow": 154
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 5.0,
+   "bright_px": 35510,
+   "bbox": [
+    [
+     445,
+     1497
+    ],
+    [
+     4,
+     1066
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": 245.0,
+   "outside_L_p10": 241.0,
+   "outside_L_p90": 247.0,
+   "outside_sat_med": 0.0,
+   "outside_dev_gt8_pct": 0.38,
+   "topband_coljump": null,
+   "leftband_rowjump": 2.74
+  }
+ },
+ "raw/cup.jpg": {
+  "file": "cup.jpg",
+  "path": "_raw\\cup.jpg",
+  "size": [
+   1600,
+   2400
+  ],
+  "mode": "RGB",
+  "bytes": 129847,
+  "blocks": {
+   "TL": {
+    "hex": "#F4F2F3",
+    "L": 243.0,
+    "sat": 0.006,
+    "hue": 330,
+    "stdev": 0.6,
+    "spread": 4.0,
+    "flat": true
+   },
+   "TR": {
+    "hex": "#FAFAFC",
+    "L": 251.2,
+    "sat": 0.008,
+    "hue": 240,
+    "stdev": 0.7,
+    "spread": 6.0,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#E6E8F1",
+    "L": 234.3,
+    "sat": 0.046,
+    "hue": 226,
+    "stdev": 1.1,
+    "spread": 7.3,
+    "flat": false
+   },
+   "BR": {
+    "hex": "#F0F2F9",
+    "L": 243.4,
+    "sat": 0.037,
+    "hue": 228,
+    "stdev": 0.8,
+    "spread": 5.3,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#F7F7F5",
+    "L": 246.1,
+    "sat": 0.008,
+    "hue": 60,
+    "stdev": 0.4,
+    "spread": 3.0,
+    "flat": true
+   },
+   "BotMid": {
+    "hex": "#CED6DF",
+    "L": 214.1,
+    "sat": 0.076,
+    "hue": 210,
+    "stdev": 1.4,
+    "spread": 9.7,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#EDEBEC",
+    "L": 236.0,
+    "sat": 0.006,
+    "hue": 330,
+    "stdev": 0.7,
+    "spread": 4.0,
+    "flat": true
+   },
+   "RightMid": {
+    "hex": "#FCFCFE",
+    "L": 252.8,
+    "sat": 0.008,
+    "hue": 240,
+    "stdev": 0.4,
+    "spread": 2.0,
+    "flat": true
+   }
+  },
+  "ring": {
+   "width": 16,
+   "L_med": 243.0,
+   "L_p10": 217.0,
+   "L_p90": 247.3,
+   "sat_med": 0.021,
+   "sat_p90": 0.078,
+   "sat_max": 0.096,
+   "pct_L_lt235": 22.5,
+   "pct_L_lt245": 60.8,
+   "bg_hex": "#F2F2F4"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 106400,
+   "blocks_flat": 101240,
+   "flat_pct": 95.2,
+   "chromatic_flat_blocks": 17425,
+   "chromatic_pct_of_flat": 17.21,
+   "hue_families": {
+    "green": 17420,
+    "blue": 5
+   },
+   "top_chromatic": [
+    "#374335",
+    "#3F5642",
+    "#434F41",
+    "#3C4C3A",
+    "#405743",
+    "#50735B"
+   ]
+  },
+  "contact": {
+   "TOP": 0.0,
+   "BOTTOM": 32.5,
+   "LEFT": 14.5,
+   "RIGHT": 2.0
+  },
+  "contact_raw": {
+   "TOP": 0.0,
+   "BOTTOM": 32.1,
+   "LEFT": 23.2,
+   "RIGHT": 1.8
+  },
+  "subject_bbox": {
+   "x": [
+    1,
+    1599
+   ],
+   "y": [
+    665,
+    2399
+   ],
+   "w": 1599,
+   "h": 1735,
+   "margins": {
+    "left": 1,
+    "right": 0,
+    "top": 665,
+    "bottom": 0
+   },
+   "fill_w": 99.9,
+   "fill_h": 72.3,
+   "dx": 0,
+   "dy": 332,
+   "subject_px_pct": 32.5,
+   "row_profile": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    305,
+    306,
+    484,
+    523,
+    522,
+    521,
+    532,
+    698,
+    854,
+    976,
+    1299,
+    1066,
+    1064,
+    1008
+   ]
+  },
+  "highsat": {
+   "pct": 2.08,
+   "mean_hex": "#50755E",
+   "sat_med": 0.31,
+   "hue_med": 142,
+   "hue_lo": 96,
+   "hue_hi": 156,
+   "families": {
+    "green": 79733
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 12.9,
+   "bright_px": 3447,
+   "bbox": [
+    [
+     563,
+     1020
+    ],
+    [
+     837,
+     2274
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": 246.3,
+   "outside_L_p10": 242.3,
+   "outside_L_p90": 251.0,
+   "outside_sat_med": 0.008,
+   "outside_dev_gt8_pct": 0.01,
+   "topband_coljump": 0.27,
+   "leftband_rowjump": null
+  }
+ },
+ "raw/organizer.jpg": {
+  "file": "organizer.jpg",
+  "path": "_raw\\organizer.jpg",
+  "size": [
+   1600,
+   2400
+  ],
+  "mode": "RGB",
+  "bytes": 72016,
+  "blocks": {
+   "TL": {
+    "hex": "#DCDDE1",
+    "L": 222.2,
+    "sat": 0.022,
+    "hue": 228,
+    "stdev": 1.2,
+    "spread": 6.0,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#D7D8DA",
+    "L": 216.2,
+    "sat": 0.01,
+    "hue": 233,
+    "stdev": 1.6,
+    "spread": 15.0,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#D6D5D4",
+    "L": 213.1,
+    "sat": 0.01,
+    "hue": 30,
+    "stdev": 0.9,
+    "spread": 3.3,
+    "flat": true
+   },
+   "BR": {
+    "hex": "#D9DADD",
+    "L": 218.9,
+    "sat": 0.017,
+    "hue": 224,
+    "stdev": 0.7,
+    "spread": 3.0,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#D4D4D9",
+    "L": 213.6,
+    "sat": 0.022,
+    "hue": 233,
+    "stdev": 1.1,
+    "spread": 6.0,
+    "flat": false
+   },
+   "BotMid": {
+    "hex": "#DDDEE2",
+    "L": 223.3,
+    "sat": 0.022,
+    "hue": 228,
+    "stdev": 0.5,
+    "spread": 1.0,
+    "flat": true
+   },
+   "LeftMid": {
+    "hex": "#E3E4E6",
+    "L": 228.7,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.5,
+    "spread": 1.0,
+    "flat": true
+   },
+   "RightMid": {
+    "hex": "#E7E8EA",
+    "L": 232.5,
+    "sat": 0.014,
+    "hue": 215,
+    "stdev": 0.4,
+    "spread": 3.0,
+    "flat": true
+   }
+  },
+  "ring": {
+   "width": 16,
+   "L_med": 218.3,
+   "L_p10": 211.0,
+   "L_p90": 223.0,
+   "sat_med": 0.022,
+   "sat_p90": 0.023,
+   "sat_max": 0.133,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#D9DADC"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 106400,
+   "blocks_flat": 101101,
+   "flat_pct": 95.0,
+   "chromatic_flat_blocks": 4,
+   "chromatic_pct_of_flat": 0.0,
+   "hue_families": {
+    "orange": 4
+   },
+   "top_chromatic": [
+    "#CABEB0",
+    "#CEC2B8",
+    "#CCC1B4",
+    "#CBC1B7"
+   ]
+  },
+  "contact": {
+   "TOP": 1.5,
+   "BOTTOM": 0.0,
+   "LEFT": 0.0,
+   "RIGHT": 0.0
+  },
+  "contact_raw": {
+   "TOP": 3.5,
+   "BOTTOM": 0.0,
+   "LEFT": 0.0,
+   "RIGHT": 0.0
+  },
+  "subject_bbox": {
+   "x": [
+    68,
+    1396
+   ],
+   "y": [
+    1,
+    2226
+   ],
+   "w": 1329,
+   "h": 2226,
+   "margins": {
+    "left": 68,
+    "right": 203,
+    "top": 1,
+    "bottom": 173
+   },
+   "fill_w": 83.1,
+   "fill_h": 92.8,
+   "dx": -68,
+   "dy": -86,
+   "subject_px_pct": 4.5,
+   "row_profile": [
+    0,
+    115,
+    211,
+    125,
+    53,
+    38,
+    45,
+    17,
+    18,
+    57,
+    44,
+    34,
+    33,
+    53,
+    56,
+    28,
+    79,
+    223,
+    248,
+    0
+   ]
+  },
+  "highsat": {
+   "pct": 0.01,
+   "mean_hex": "#0C0B0D",
+   "sat_med": 0.5,
+   "hue_med": 206,
+   "hue_lo": 0,
+   "hue_hi": 353,
+   "families": {
+    "blue": 338,
+    "cyan": 33,
+    "green": 6,
+    "orange": 71,
+    "pink": 2,
+    "red": 23,
+    "yellow": 5
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 0.2,
+   "bright_px": 0,
+   "bbox": null
+  },
+  "padcheck": {
+   "outside_L_med": 224.0,
+   "outside_L_p10": 217.3,
+   "outside_L_p90": 230.3,
+   "outside_sat_med": 0.013,
+   "outside_dev_gt8_pct": 11.64,
+   "topband_coljump": null,
+   "leftband_rowjump": 2.06
+  }
+ },
+ "raw/se-book.jpg": {
+  "file": "se-book.jpg",
+  "path": "_raw\\se-book.jpg",
+  "size": [
+   1600,
+   2400
+  ],
+  "mode": "RGB",
+  "bytes": 182629,
+  "blocks": {
+   "TL": {
+    "hex": "#B9B4B8",
+    "L": 183.1,
+    "sat": 0.027,
+    "hue": 312,
+    "stdev": 1.0,
+    "spread": 8.0,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#AEAEB4",
+    "L": 175.9,
+    "sat": 0.032,
+    "hue": 239,
+    "stdev": 6.7,
+    "spread": 25.7,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#D5CFCD",
+    "L": 208.2,
+    "sat": 0.04,
+    "hue": 16,
+    "stdev": 1.2,
+    "spread": 7.0,
+    "flat": false
+   },
+   "BR": {
+    "hex": "#DBD9DD",
+    "L": 218.6,
+    "sat": 0.019,
+    "hue": 268,
+    "stdev": 0.4,
+    "spread": 2.0,
+    "flat": true
+   },
+   "TopMid": {
+    "hex": "#C9C3C9",
+    "L": 199.0,
+    "sat": 0.028,
+    "hue": 298,
+    "stdev": 0.6,
+    "spread": 3.7,
+    "flat": false
+   },
+   "BotMid": {
+    "hex": "#E7E3E2",
+    "L": 228.0,
+    "sat": 0.022,
+    "hue": 11,
+    "stdev": 0.2,
+    "spread": 2.0,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#C5C2C9",
+    "L": 197.8,
+    "sat": 0.035,
+    "hue": 266,
+    "stdev": 0.8,
+    "spread": 5.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#CCCCD3",
+    "L": 206.1,
+    "sat": 0.032,
+    "hue": 241,
+    "stdev": 10.1,
+    "spread": 31.7,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 16,
+   "L_med": 206.3,
+   "L_p10": 186.0,
+   "L_p90": 228.0,
+   "sat_med": 0.027,
+   "sat_p90": 0.037,
+   "sat_max": 0.08,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#D0CCCF"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 106400,
+   "blocks_flat": 81281,
+   "flat_pct": 76.4,
+   "chromatic_flat_blocks": 273,
+   "chromatic_pct_of_flat": 0.34,
+   "hue_families": {
+    "orange": 127,
+    "yellow": 27,
+    "red": 71,
+    "blue": 46,
+    "cyan": 2
+   },
+   "top_chromatic": [
+    "#C3BCAA",
+    "#C3BCAA",
+    "#B4AC91",
+    "#FF6533",
+    "#FE6C3E",
+    "#221D19"
+   ]
+  },
+  "contact": {
+   "TOP": 28.4,
+   "BOTTOM": 71.7,
+   "LEFT": 19.5,
+   "RIGHT": 45.9
+  },
+  "contact_raw": {
+   "TOP": 43.9,
+   "BOTTOM": 70.9,
+   "LEFT": 31.1,
+   "RIGHT": 40.9
+  },
+  "subject_bbox": {
+   "x": [
+    1,
+    1599
+   ],
+   "y": [
+    1,
+    2399
+   ],
+   "w": 1599,
+   "h": 2399,
+   "margins": {
+    "left": 1,
+    "right": 0,
+    "top": 1,
+    "bottom": 0
+   },
+   "fill_w": 99.9,
+   "fill_h": 100.0,
+   "dx": 0,
+   "dy": 0,
+   "subject_px_pct": 41.4,
+   "row_profile": [
+    0,
+    572,
+    448,
+    287,
+    167,
+    101,
+    65,
+    104,
+    120,
+    67,
+    167,
+    1074,
+    1206,
+    1236,
+    837,
+    903,
+    1042,
+    1197,
+    1447,
+    1240
+   ]
+  },
+  "highsat": {
+   "pct": 5.34,
+   "mean_hex": "#C86945",
+   "sat_med": 0.722,
+   "hue_med": 15,
+   "hue_lo": 0,
+   "hue_hi": 359,
+   "families": {
+    "blue": 1651,
+    "cyan": 9204,
+    "green": 965,
+    "orange": 43429,
+    "pink": 820,
+    "purple": 78,
+    "red": 125726,
+    "yellow": 23067
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 2.2,
+   "bright_px": 38629,
+   "bbox": [
+    [
+     126,
+     1530
+    ],
+    [
+     1297,
+     1981
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": null,
+   "outside_L_p10": null,
+   "outside_L_p90": null,
+   "outside_sat_med": null,
+   "outside_dev_gt8_pct": null,
+   "topband_coljump": null,
+   "leftband_rowjump": null
+  }
+ },
+ "raw/pens.jpg": {
+  "file": "pens.jpg",
+  "path": "_raw\\pens.jpg",
+  "size": [
+   1600,
+   2400
+  ],
+  "mode": "RGB",
+  "bytes": 106679,
+  "blocks": {
+   "TL": {
+    "hex": "#E4E5E7",
+    "L": 229.0,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 1.0,
+    "spread": 7.0,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#E2E3E5",
+    "L": 227.0,
+    "sat": 0.014,
+    "hue": 216,
+    "stdev": 0.7,
+    "spread": 5.7,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#DEDFE1",
+    "L": 223.1,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.5,
+    "spread": 5.0,
+    "flat": false
+   },
+   "BR": {
+    "hex": "#CECECD",
+    "L": 205.7,
+    "sat": 0.001,
+    "hue": 60,
+    "stdev": 1.1,
+    "spread": 7.0,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#E4E5E7",
+    "L": 229.2,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.6,
+    "spread": 4.0,
+    "flat": false
+   },
+   "BotMid": {
+    "hex": "#D6D7D9",
+    "L": 215.2,
+    "sat": 0.014,
+    "hue": 220,
+    "stdev": 1.0,
+    "spread": 7.0,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#E4E5E7",
+    "L": 228.9,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.7,
+    "spread": 5.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#E2E3E5",
+    "L": 227.4,
+    "sat": 0.013,
+    "hue": 220,
+    "stdev": 0.6,
+    "spread": 4.0,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 16,
+   "L_med": 225.3,
+   "L_p10": 207.0,
+   "L_p90": 229.3,
+   "sat_med": 0.013,
+   "sat_p90": 0.014,
+   "sat_max": 0.5,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#DFE1E3"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 106400,
+   "blocks_flat": 100279,
+   "flat_pct": 94.2,
+   "chromatic_flat_blocks": 1771,
+   "chromatic_pct_of_flat": 1.77,
+   "hue_families": {
+    "green": 779,
+    "blue": 786,
+    "cyan": 165,
+    "yellow": 3,
+    "orange": 7,
+    "purple": 31
+   },
+   "top_chromatic": [
+    "#0C0E0D",
+    "#07090A",
+    "#08090B",
+    "#07080A",
+    "#060708",
+    "#070709"
+   ]
+  },
+  "contact": {
+   "TOP": 0.0,
+   "BOTTOM": 57.8,
+   "LEFT": 0.0,
+   "RIGHT": 16.9
+  },
+  "contact_raw": {
+   "TOP": 0.0,
+   "BOTTOM": 55.6,
+   "LEFT": 0.0,
+   "RIGHT": 16.8
+  },
+  "subject_bbox": {
+   "x": [
+    265,
+    1599
+   ],
+   "y": [
+    1338,
+    2399
+   ],
+   "w": 1335,
+   "h": 1062,
+   "margins": {
+    "left": 265,
+    "right": 0,
+    "top": 1338,
+    "bottom": 0
+   },
+   "fill_w": 83.4,
+   "fill_h": 44.2,
+   "dx": 132,
+   "dy": 668,
+   "subject_px_pct": 15.9,
+   "row_profile": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    165,
+    238,
+    284,
+    516,
+    264,
+    1331,
+    1165,
+    1070
+   ]
+  },
+  "highsat": {
+   "pct": 2.46,
+   "mean_hex": "#276654",
+   "sat_med": 0.592,
+   "hue_med": 165,
+   "hue_lo": 0,
+   "hue_hi": 356,
+   "families": {
+    "blue": 16630,
+    "cyan": 4410,
+    "green": 64875,
+    "orange": 5563,
+    "pink": 40,
+    "purple": 927,
+    "red": 456,
+    "yellow": 1673
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 4.1,
+   "bright_px": 28529,
+   "bbox": [
+    [
+     324,
+     1599
+    ],
+    [
+     1365,
+     2399
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": 229.3,
+   "outside_L_p10": 226.3,
+   "outside_L_p90": 230.3,
+   "outside_sat_med": 0.013,
+   "outside_dev_gt8_pct": 0.29,
+   "topband_coljump": 0.25,
+   "leftband_rowjump": 0.29
+  }
+ },
+ "raw/coffee_b.jpg": {
+  "file": "coffee_b.jpg",
+  "path": "_raw\\coffee_b.jpg",
+  "size": [
+   1600,
+   2400
+  ],
+  "mode": "RGB",
+  "bytes": 194640,
+  "blocks": {
+   "TL": {
+    "hex": "#ACABB3",
+    "L": 173.7,
+    "sat": 0.045,
+    "hue": 248,
+    "stdev": 0.9,
+    "spread": 5.0,
+    "flat": false
+   },
+   "TR": {
+    "hex": "#ABABB5",
+    "L": 174.2,
+    "sat": 0.055,
+    "hue": 240,
+    "stdev": 0.5,
+    "spread": 3.0,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#C1C4D5",
+    "L": 200.4,
+    "sat": 0.095,
+    "hue": 231,
+    "stdev": 0.9,
+    "spread": 5.3,
+    "flat": false
+   },
+   "BR": {
+    "hex": "#D9DCE5",
+    "L": 221.8,
+    "sat": 0.052,
+    "hue": 225,
+    "stdev": 0.4,
+    "spread": 3.0,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#B7B7C1",
+    "L": 186.2,
+    "sat": 0.052,
+    "hue": 240,
+    "stdev": 0.8,
+    "spread": 4.0,
+    "flat": false
+   },
+   "BotMid": {
+    "hex": "#D6D8E4",
+    "L": 219.1,
+    "sat": 0.061,
+    "hue": 231,
+    "stdev": 0.5,
+    "spread": 3.0,
+    "flat": false
+   },
+   "LeftMid": {
+    "hex": "#BEBDCB",
+    "L": 193.9,
+    "sat": 0.069,
+    "hue": 244,
+    "stdev": 0.8,
+    "spread": 3.0,
+    "flat": false
+   },
+   "RightMid": {
+    "hex": "#C0C2CF",
+    "L": 197.7,
+    "sat": 0.074,
+    "hue": 232,
+    "stdev": 0.8,
+    "spread": 4.0,
+    "flat": false
+   }
+  },
+  "ring": {
+   "width": 16,
+   "L_med": 193.5,
+   "L_p10": 176.3,
+   "L_p90": 221.0,
+   "sat_med": 0.056,
+   "sat_p90": 0.07,
+   "sat_max": 0.094,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#BCBECA"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 106400,
+   "blocks_flat": 82308,
+   "flat_pct": 77.4,
+   "chromatic_flat_blocks": 5106,
+   "chromatic_pct_of_flat": 6.2,
+   "hue_families": {
+    "orange": 990,
+    "red": 462,
+    "blue": 3595,
+    "pink": 31,
+    "purple": 18,
+    "green": 2,
+    "cyan": 1,
+    "yellow": 7
+   },
+   "top_chromatic": [
+    "#3D3430",
+    "#492E23",
+    "#C6C9DC",
+    "#C0C2D6",
+    "#BCBED3",
+    "#C1C3D8"
+   ]
+  },
+  "contact": {
+   "TOP": 32.8,
+   "BOTTOM": 75.4,
+   "LEFT": 16.8,
+   "RIGHT": 33.2
+  },
+  "contact_raw": {
+   "TOP": 50.1,
+   "BOTTOM": 74.6,
+   "LEFT": 26.2,
+   "RIGHT": 32.9
+  },
+  "subject_bbox": {
+   "x": [
+    1,
+    1599
+   ],
+   "y": [
+    1,
+    2399
+   ],
+   "w": 1599,
+   "h": 2399,
+   "margins": {
+    "left": 1,
+    "right": 0,
+    "top": 1,
+    "bottom": 0
+   },
+   "fill_w": 99.9,
+   "fill_h": 100.0,
+   "dx": 0,
+   "dy": 0,
+   "subject_px_pct": 42.8,
+   "row_profile": [
+    0,
+    196,
+    318,
+    425,
+    424,
+    426,
+    421,
+    419,
+    448,
+    475,
+    460,
+    469,
+    477,
+    464,
+    455,
+    1594,
+    1592,
+    1469,
+    1033,
+    1024
+   ]
+  },
+  "highsat": {
+   "pct": 9.66,
+   "mean_hex": "#50392C",
+   "sat_med": 0.462,
+   "hue_med": 22,
+   "hue_lo": 0,
+   "hue_hi": 357,
+   "families": {
+    "blue": 5161,
+    "cyan": 296,
+    "green": 922,
+    "orange": 329456,
+    "pink": 355,
+    "purple": 499,
+    "red": 31458,
+    "yellow": 2887
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 17.2,
+   "bright_px": 64122,
+   "bbox": [
+    [
+     600,
+     1112
+    ],
+    [
+     177,
+     2218
+    ]
+   ]
+  },
+  "padcheck": {
+   "outside_L_med": null,
+   "outside_L_p10": null,
+   "outside_L_p90": null,
+   "outside_sat_med": null,
+   "outside_dev_gt8_pct": null,
+   "topband_coljump": null,
+   "leftband_rowjump": null
+  }
+ },
+ "raw/earphone_d.jpg": {
+  "file": "earphone_d.jpg",
+  "path": "_raw\\earphone_d.jpg",
+  "size": [
+   1600,
+   2400
+  ],
+  "mode": "RGB",
+  "bytes": 93051,
+  "blocks": {
+   "TL": {
+    "hex": "#E4E6E5",
+    "L": 229.0,
+    "sat": 0.009,
+    "hue": 150,
+    "stdev": 0.1,
+    "spread": 2.0,
+    "flat": true
+   },
+   "TR": {
+    "hex": "#CED2D1",
+    "L": 207.9,
+    "sat": 0.019,
+    "hue": 165,
+    "stdev": 0.5,
+    "spread": 3.0,
+    "flat": false
+   },
+   "BL": {
+    "hex": "#D9DBDA",
+    "L": 218.2,
+    "sat": 0.009,
+    "hue": 150,
+    "stdev": 0.9,
+    "spread": 4.0,
+    "flat": true
+   },
+   "BR": {
+    "hex": "#C8CAC7",
+    "L": 200.7,
+    "sat": 0.015,
+    "hue": 100,
+    "stdev": 0.8,
+    "spread": 7.0,
+    "flat": false
+   },
+   "TopMid": {
+    "hex": "#D9DBDA",
+    "L": 218.3,
+    "sat": 0.009,
+    "hue": 150,
+    "stdev": 0.6,
+    "spread": 2.0,
+    "flat": true
+   },
+   "BotMid": {
+    "hex": "#CACBC9",
+    "L": 201.8,
+    "sat": 0.01,
+    "hue": 62,
+    "stdev": 0.6,
+    "spread": 3.0,
+    "flat": true
+   },
+   "LeftMid": {
+    "hex": "#E2E2E0",
+    "L": 225.0,
+    "sat": 0.009,
+    "hue": 60,
+    "stdev": 0.6,
+    "spread": 3.0,
+    "flat": true
+   },
+   "RightMid": {
+    "hex": "#D4D4D2",
+    "L": 211.4,
+    "sat": 0.009,
+    "hue": 60,
+    "stdev": 0.9,
+    "spread": 3.0,
+    "flat": true
+   }
+  },
+  "ring": {
+   "width": 16,
+   "L_med": 211.0,
+   "L_p10": 201.3,
+   "L_p90": 226.0,
+   "sat_med": 0.009,
+   "sat_p90": 0.015,
+   "sat_max": 0.019,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#D2D4D3"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 106400,
+   "blocks_flat": 94497,
+   "flat_pct": 88.8,
+   "chromatic_flat_blocks": 1,
+   "chromatic_pct_of_flat": 0.0,
+   "hue_families": {
+    "orange": 1
+   },
+   "top_chromatic": [
+    "#9D9788"
+   ]
+  },
+  "contact": {
+   "TOP": 4.4,
+   "BOTTOM": 5.8,
+   "LEFT": 25.4,
+   "RIGHT": 13.8
+  },
+  "contact_raw": {
+   "TOP": 7.5,
+   "BOTTOM": 4.5,
+   "LEFT": 39.5,
+   "RIGHT": 12.5
+  },
+  "subject_bbox": {
+   "x": [
+    1,
+    1599
+   ],
+   "y": [
+    1,
+    2399
+   ],
+   "w": 1599,
+   "h": 2399,
+   "margins": {
+    "left": 1,
+    "right": 0,
+    "top": 1,
+    "bottom": 0
+   },
+   "fill_w": 99.9,
+   "fill_h": 100.0,
+   "dx": 0,
+   "dy": 0,
+   "subject_px_pct": 40.4,
+   "row_profile": [
+    0,
+    502,
+    758,
+    969,
+    987,
+    958,
+    990,
+    1203,
+    1220,
+    1157,
+    969,
+    750,
+    494,
+    452,
+    441,
+    376,
+    99,
+    40,
+    63,
+    40
+   ]
+  },
+  "highsat": {
+   "pct": 0.02,
+   "mean_hex": "#172724",
+   "sat_med": 0.701,
+   "hue_med": 166,
+   "hue_lo": 0,
+   "hue_hi": 354,
+   "families": {
+    "blue": 41,
+    "cyan": 204,
+    "green": 221,
+    "orange": 34,
+    "pink": 9,
+    "purple": 3,
+    "red": 136,
+    "yellow": 12
+   }
+  },
+  "glyph_on_dark": {
+   "dark_pct": 0.1,
+   "bright_px": 0,
+   "bbox": null
+  },
+  "padcheck": {
+   "outside_L_med": null,
+   "outside_L_p10": null,
+   "outside_L_p90": null,
+   "outside_sat_med": null,
+   "outside_dev_gt8_pct": null,
+   "topband_coljump": null,
+   "leftband_rowjump": null
+  }
+ },
+ "extra/coffee_u.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 151.3,
+   "L_p10": 116.7,
+   "L_p90": 175.3,
+   "sat_med": 0.053,
+   "sat_p90": 0.057,
+   "sat_max": 0.067,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#9C9893"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 14239,
+   "flat_pct": 80.5,
+   "chromatic_flat_blocks": 248,
+   "chromatic_pct_of_flat": 1.74,
+   "hue_families": {
+    "cyan": 227,
+    "green": 20,
+    "orange": 1
+   },
+   "top_chromatic": [
+    "#424B4A",
+    "#3C4544",
+    "#1F2C2F",
+    "#182428",
+    "#323C3D",
+    "#3D4645"
+   ]
+  },
+  "highsat": {
+   "pct": 2.82,
+   "mean_hex": "#6F542E",
+   "sat_med": 0.545,
+   "hue_med": 36,
+   "hue_lo": 0,
+   "hue_hi": 358,
+   "families": {
+    "blue": 2261,
+    "cyan": 5679,
+    "green": 56,
+    "orange": 9880,
+    "purple": 2,
+    "red": 129,
+    "yellow": 10
+   }
+  },
+  "contact": {
+   "TOP": 43.0,
+   "BOTTOM": 59.7,
+   "LEFT": 62.3,
+   "RIGHT": 78.4
+  }
+ },
+ "extra/cup.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 238.5,
+   "L_p10": 94.6,
+   "L_p90": 248.3,
+   "sat_med": 0.008,
+   "sat_p90": 0.261,
+   "sat_max": 0.347,
+   "pct_L_lt235": 48.2,
+   "pct_L_lt245": 68.1,
+   "bg_hex": "#EFEEEE"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 16326,
+   "flat_pct": 92.3,
+   "chromatic_flat_blocks": 3461,
+   "chromatic_pct_of_flat": 21.2,
+   "hue_families": {
+    "green": 3461
+   },
+   "top_chromatic": [
+    "#354333",
+    "#455C4A",
+    "#608772",
+    "#445044",
+    "#50725A",
+    "#3D4E3C"
+   ]
+  },
+  "highsat": {
+   "pct": 2.0,
+   "mean_hex": "#51755E",
+   "sat_med": 0.307,
+   "hue_med": 142,
+   "hue_lo": 125,
+   "hue_hi": 152,
+   "families": {
+    "green": 12776
+   }
+  },
+  "contact": {
+   "TOP": 0.0,
+   "BOTTOM": 78.5,
+   "LEFT": 6.8,
+   "RIGHT": 2.2
+  }
+ },
+ "extra/earphone.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 234.0,
+   "L_p10": 231.0,
+   "L_p90": 244.0,
+   "sat_med": 0.067,
+   "sat_p90": 0.091,
+   "sat_max": 0.102,
+   "pct_L_lt235": 63.3,
+   "pct_L_lt245": 90.7,
+   "bg_hex": "#E3E9F3"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 13558,
+   "flat_pct": 76.6,
+   "chromatic_flat_blocks": 978,
+   "chromatic_pct_of_flat": 7.21,
+   "hue_families": {
+    "blue": 113,
+    "cyan": 865
+   },
+   "top_chromatic": [
+    "#DCEAF5",
+    "#D9EAF2",
+    "#01BFFE",
+    "#01B9FF",
+    "#C1D2D9",
+    "#02C6FF"
+   ]
+  },
+  "highsat": {
+   "pct": 6.11,
+   "mean_hex": "#07A0DE",
+   "sat_med": 0.996,
+   "hue_med": 196,
+   "hue_lo": 162,
+   "hue_hi": 248,
+   "families": {
+    "blue": 10217,
+    "cyan": 28888,
+    "green": 11
+   }
+  },
+  "contact": {
+   "TOP": 0.0,
+   "BOTTOM": 0.0,
+   "LEFT": 0.0,
+   "RIGHT": 0.0
+  }
+ },
+ "extra/earphone_b.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 160.0,
+   "L_p10": 145.0,
+   "L_p90": 187.0,
+   "sat_med": 0.0,
+   "sat_p90": 0.0,
+   "sat_max": 0.0,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#A0A0A0"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 10087,
+   "flat_pct": 57.0,
+   "chromatic_flat_blocks": 0,
+   "chromatic_pct_of_flat": 0.0,
+   "hue_families": {},
+   "top_chromatic": []
+  },
+  "highsat": {
+   "pct": 0.0
+  },
+  "contact": {
+   "TOP": 29.6,
+   "BOTTOM": 28.5,
+   "LEFT": 40.8,
+   "RIGHT": 67.8
+  }
+ },
+ "extra/earphone_c.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 21.0,
+   "L_p10": 16.0,
+   "L_p90": 28.0,
+   "sat_med": 0.111,
+   "sat_p90": 0.118,
+   "sat_max": 0.172,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#141615"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 14483,
+   "flat_pct": 81.9,
+   "chromatic_flat_blocks": 3958,
+   "chromatic_pct_of_flat": 27.33,
+   "hue_families": {
+    "green": 2262,
+    "yellow": 114,
+    "orange": 248,
+    "red": 1329,
+    "cyan": 4,
+    "blue": 1
+   },
+   "top_chromatic": [
+    "#0D0F0E",
+    "#0E100F",
+    "#121413",
+    "#650D17",
+    "#77091A",
+    "#0C0E0D"
+   ]
+  },
+  "highsat": {
+   "pct": 17.01,
+   "mean_hex": "#7E1A23",
+   "sat_med": 0.837,
+   "hue_med": 351,
+   "hue_lo": 0,
+   "hue_hi": 359,
+   "families": {
+    "blue": 18,
+    "cyan": 50,
+    "green": 258,
+    "orange": 2078,
+    "pink": 15,
+    "purple": 9,
+    "red": 106303,
+    "yellow": 116
+   }
+  },
+  "contact": {
+   "TOP": 0.0,
+   "BOTTOM": 8.0,
+   "LEFT": 4.0,
+   "RIGHT": 3.9
+  }
+ },
+ "extra/earphone_u.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 204.7,
+   "L_p10": 197.7,
+   "L_p90": 217.3,
+   "sat_med": 0.134,
+   "sat_p90": 0.142,
+   "sat_max": 1.0,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#C4C3E1"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 13680,
+   "flat_pct": 77.3,
+   "chromatic_flat_blocks": 13317,
+   "chromatic_pct_of_flat": 97.35,
+   "hue_families": {
+    "blue": 13317
+   },
+   "top_chromatic": [
+    "#BCBBDA",
+    "#C3C2E1",
+    "#C6C6E2",
+    "#C6C5E4",
+    "#B7B8D7",
+    "#C8C7E6"
+   ]
+  },
+  "highsat": {
+   "pct": 4.87,
+   "mean_hex": "#1D1D29",
+   "sat_med": 0.429,
+   "hue_med": 233,
+   "hue_lo": 5,
+   "hue_hi": 358,
+   "families": {
+    "blue": 29064,
+    "cyan": 51,
+    "green": 80,
+    "orange": 261,
+    "pink": 61,
+    "purple": 274,
+    "red": 204,
+    "yellow": 1182
+   }
+  },
+  "contact": {
+   "TOP": 9.8,
+   "BOTTOM": 0.0,
+   "LEFT": 0.0,
+   "RIGHT": 13.6
+  }
+ },
+ "extra/keyboard.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 250.0,
+   "L_p10": 241.0,
+   "L_p90": 252.0,
+   "sat_med": 0.0,
+   "sat_p90": 0.0,
+   "sat_max": 0.0,
+   "pct_L_lt235": 4.0,
+   "pct_L_lt245": 14.5,
+   "bg_hex": "#FAFAFA"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 12877,
+   "flat_pct": 72.8,
+   "chromatic_flat_blocks": 0,
+   "chromatic_pct_of_flat": 0.0,
+   "hue_families": {},
+   "top_chromatic": []
+  },
+  "highsat": {
+   "pct": 1.75,
+   "mean_hex": "#020204",
+   "sat_med": 1.0,
+   "hue_med": 240,
+   "hue_lo": 0,
+   "hue_hi": 345,
+   "families": {
+    "blue": 10141,
+    "cyan": 29,
+    "green": 816,
+    "pink": 10,
+    "purple": 18,
+    "red": 16,
+    "yellow": 185
+   }
+  },
+  "contact": {
+   "TOP": 7.6,
+   "BOTTOM": 0.0,
+   "LEFT": 8.2,
+   "RIGHT": 0.0
+  }
+ },
+ "extra/keyboard_c.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 128.3,
+   "L_p10": 90.3,
+   "L_p90": 141.0,
+   "sat_med": 0.057,
+   "sat_p90": 0.115,
+   "sat_max": 0.313,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#7E8282"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 7183,
+   "flat_pct": 40.6,
+   "chromatic_flat_blocks": 325,
+   "chromatic_pct_of_flat": 4.52,
+   "hue_families": {
+    "green": 48,
+    "yellow": 7,
+    "blue": 11,
+    "cyan": 259
+   },
+   "top_chromatic": [
+    "#676A5D",
+    "#243736",
+    "#1F2D2D",
+    "#1A2D2E",
+    "#182C2D",
+    "#1D2D30"
+   ]
+  },
+  "highsat": {
+   "pct": 4.47,
+   "mean_hex": "#1E2726",
+   "sat_med": 0.372,
+   "hue_med": 180,
+   "hue_lo": 0,
+   "hue_hi": 356,
+   "families": {
+    "blue": 2900,
+    "cyan": 19089,
+    "green": 2745,
+    "orange": 1763,
+    "pink": 10,
+    "purple": 155,
+    "red": 1643,
+    "yellow": 292
+   }
+  },
+  "contact": {
+   "TOP": 37.8,
+   "BOTTOM": 22.0,
+   "LEFT": 32.4,
+   "RIGHT": 76.9
+  }
+ },
+ "extra/keyboard_u.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 161.0,
+   "L_p10": 143.0,
+   "L_p90": 173.7,
+   "sat_med": 0.121,
+   "sat_p90": 0.152,
+   "sat_max": 0.183,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#AAA295"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 3511,
+   "flat_pct": 19.8,
+   "chromatic_flat_blocks": 39,
+   "chromatic_pct_of_flat": 1.11,
+   "hue_families": {
+    "orange": 39
+   },
+   "top_chromatic": [
+    "#BCB4A9",
+    "#BCB09F",
+    "#B7B0A4",
+    "#BCB4A7",
+    "#BCB4A9",
+    "#BBB5A7"
+   ]
+  },
+  "highsat": {
+   "pct": 0.89,
+   "mean_hex": "#100F0F",
+   "sat_med": 0.433,
+   "hue_med": 165,
+   "hue_lo": 0,
+   "hue_hi": 345,
+   "families": {
+    "blue": 2597,
+    "cyan": 145,
+    "green": 439,
+    "orange": 2171,
+    "pink": 13,
+    "purple": 35,
+    "red": 133,
+    "yellow": 142
+   }
+  },
+  "contact": {
+   "TOP": 12.8,
+   "BOTTOM": 49.8,
+   "LEFT": 43.5,
+   "RIGHT": 85.2
+  }
+ },
+ "extra/organizer_u.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 168.3,
+   "L_p10": 74.3,
+   "L_p90": 200.7,
+   "sat_med": 0.31,
+   "sat_p90": 0.557,
+   "sat_max": 1.0,
+   "pct_L_lt235": 99.8,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#96ACA4"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 5778,
+   "flat_pct": 32.7,
+   "chromatic_flat_blocks": 926,
+   "chromatic_pct_of_flat": 16.03,
+   "hue_families": {
+    "cyan": 744,
+    "green": 179,
+    "blue": 3
+   },
+   "top_chromatic": [
+    "#A0C6CD",
+    "#B6D0CF",
+    "#C0D6D3",
+    "#B9D3D0",
+    "#AFCDCF",
+    "#BFD5D1"
+   ]
+  },
+  "highsat": {
+   "pct": 43.85,
+   "mean_hex": "#816C43",
+   "sat_med": 0.506,
+   "hue_med": 25,
+   "hue_lo": 0,
+   "hue_hi": 359,
+   "families": {
+    "blue": 1189,
+    "cyan": 1284,
+    "green": 95299,
+    "orange": 110258,
+    "pink": 33,
+    "purple": 39,
+    "red": 50607,
+    "yellow": 21909
+   }
+  },
+  "contact": {
+   "TOP": 66.1,
+   "BOTTOM": 99.9,
+   "LEFT": 64.2,
+   "RIGHT": 99.9
+  }
+ },
+ "extra/pens_u.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 144.0,
+   "L_p10": 129.3,
+   "L_p90": 159.0,
+   "sat_med": 0.323,
+   "sat_p90": 0.369,
+   "sat_max": 0.396,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#6E9FA3"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 15355,
+   "flat_pct": 86.8,
+   "chromatic_flat_blocks": 15354,
+   "chromatic_pct_of_flat": 99.99,
+   "hue_families": {
+    "cyan": 15267,
+    "orange": 2,
+    "blue": 82,
+    "green": 3
+   },
+   "top_chromatic": [
+    "#609195",
+    "#6B9CA0",
+    "#68999D",
+    "#7CA8AB",
+    "#4E8084",
+    "#598B8F"
+   ]
+  },
+  "highsat": {
+   "pct": 71.24,
+   "mean_hex": "#608F94",
+   "sat_med": 0.342,
+   "hue_med": 185,
+   "hue_lo": 0,
+   "hue_hi": 345,
+   "families": {
+    "blue": 11411,
+    "cyan": 440196,
+    "green": 868,
+    "orange": 3122,
+    "pink": 27,
+    "purple": 136,
+    "red": 146,
+    "yellow": 48
+   }
+  },
+  "contact": {
+   "TOP": 66.1,
+   "BOTTOM": 99.9,
+   "LEFT": 66.1,
+   "RIGHT": 99.9
+  }
+ },
+ "extra/powerbank_u.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 92.0,
+   "L_p10": 76.0,
+   "L_p90": 99.7,
+   "sat_med": 0.207,
+   "sat_p90": 0.28,
+   "sat_max": 0.381,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#4E655F"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 11807,
+   "flat_pct": 66.7,
+   "chromatic_flat_blocks": 11293,
+   "chromatic_pct_of_flat": 95.65,
+   "hue_families": {
+    "green": 3601,
+    "cyan": 606,
+    "blue": 6984,
+    "purple": 98,
+    "orange": 1,
+    "pink": 3
+   },
+   "top_chromatic": [
+    "#526961",
+    "#4E6961",
+    "#484755",
+    "#484756",
+    "#434958",
+    "#474654"
+   ]
+  },
+  "highsat": {
+   "pct": 15.1,
+   "mean_hex": "#4CA8A7",
+   "sat_med": 0.517,
+   "hue_med": 180,
+   "hue_lo": 0,
+   "hue_hi": 358,
+   "families": {
+    "blue": 434,
+    "cyan": 92259,
+    "green": 1541,
+    "orange": 632,
+    "pink": 502,
+    "purple": 354,
+    "red": 945
+   }
+  },
+  "contact": {
+   "TOP": 66.1,
+   "BOTTOM": 91.4,
+   "LEFT": 66.1,
+   "RIGHT": 99.9
+  }
+ },
+ "extra/se-book_u.jpg": {
+  "size": [
+   800,
+   800
+  ],
+  "ring": {
+   "width": 8,
+   "L_med": 128.8,
+   "L_p10": 78.3,
+   "L_p90": 213.3,
+   "sat_med": 0.532,
+   "sat_p90": 0.819,
+   "sat_max": 1.0,
+   "pct_L_lt235": 100.0,
+   "pct_L_lt245": 100.0,
+   "bg_hex": "#B58354"
+  },
+  "flatcensus": {
+   "block": 6,
+   "blocks_total": 17689,
+   "blocks_flat": 5012,
+   "flat_pct": 28.3,
+   "chromatic_flat_blocks": 3893,
+   "chromatic_pct_of_flat": 77.67,
+   "hue_families": {
+    "orange": 134,
+    "yellow": 2201,
+    "green": 1450,
+    "purple": 4,
+    "red": 90,
+    "pink": 14
+   },
+   "top_chromatic": [
+    "#846E5B",
+    "#0D0C07",
+    "#090A04",
+    "#090A04",
+    "#0D0D05",
+    "#070803"
+   ]
+  },
+  "highsat": {
+   "pct": 70.94,
+   "mean_hex": "#614828",
+   "sat_med": 0.614,
+   "hue_med": 35,
+   "hue_lo": 0,
+   "hue_hi": 354,
+   "families": {
+    "blue": 83,
+    "cyan": 96,
+    "green": 52933,
+    "orange": 273435,
+    "pink": 24,
+    "purple": 38,
+    "red": 1819,
+    "yellow": 125613
+   }
+  },
+  "contact": {
+   "TOP": 66.1,
+   "BOTTOM": 99.9,
+   "LEFT": 66.1,
+   "RIGHT": 99.9
+  }
+ }
+}

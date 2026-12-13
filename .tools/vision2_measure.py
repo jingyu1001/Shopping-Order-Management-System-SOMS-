@@ -106,14 +106,30 @@ def analyse(path, tag):
     dist = np.sqrt(((af - bgmed) ** 2).sum(2))
     Lmed = float(np.median(Lr))
     subj = (L < Lmed - 12) | (ss2 > 0.15) | (dist > 30)
+
+    def boxsum(m, k):
+        """k x k 窗口求和，四周补 k 圈保证 ii[y+k, x+k] 不越界"""
+        p = np.pad(m.astype(np.float64), k)
+        ii = p.cumsum(0).cumsum(1)
+        ys, xs = np.mgrid[0:H, 0:W]
+        return ii[ys + k, xs + k] - ii[ys, xs + k] - ii[ys + k, xs] + ii[ys, xs]
+
+    KD = 9
+    dens = boxsum(subj, KD) / float(KD * KD)
+    main = dens > 0.20          # 平滑掉噪点/纹理碎块，只留主体连通区
     e = 3
     out['contact'] = {
-        'TOP': round(float(subj[:e, :].any(1).mean() * 100), 1),
-        'BOTTOM': round(float(subj[-e:, :].any(1).mean() * 100), 1),
-        'LEFT': round(float(subj[:, :e].any(0).mean() * 100), 1),
-        'RIGHT': round(float(subj[:, -e:].any(0).mean() * 100), 1)}
-    rowc = subj.sum(1); colc = subj.sum(0)
-    thr_r = max(3, int(W * 0.005)); thr_c = max(3, int(H * 0.005))
+        'TOP': round(float(main[:e, :].mean() * 100), 1),
+        'BOTTOM': round(float(main[-e:, :].mean() * 100), 1),
+        'LEFT': round(float(main[:, :e].mean() * 100), 1),
+        'RIGHT': round(float(main[:, -e:].mean() * 100), 1)}
+    out['contact_raw'] = {
+        'TOP': round(float(subj[:e, :].mean() * 100), 1),
+        'BOTTOM': round(float(subj[-e:, :].mean() * 100), 1),
+        'LEFT': round(float(subj[:, :e].mean() * 100), 1),
+        'RIGHT': round(float(subj[:, -e:].mean() * 100), 1)}
+    rowc = main.sum(1); colc = main.sum(0)
+    thr_r = max(4, int(W * 0.01)); thr_c = max(4, int(H * 0.01))
     rows = np.where(rowc >= thr_r)[0]; cols = np.where(colc >= thr_c)[0]
     if len(rows) and len(cols):
         y0, y1 = int(rows[0]), int(rows[-1]); x0, x1 = int(cols[0]), int(cols[-1])
@@ -121,7 +137,8 @@ def analyse(path, tag):
                                    margins=dict(left=x0, right=W - 1 - x1, top=y0, bottom=H - 1 - y1),
                                    fill_w=round((x1 - x0 + 1) / W * 100, 1), fill_h=round((y1 - y0 + 1) / H * 100, 1),
                                    dx=int(round((x0 + x1) / 2 - W / 2)), dy=int(round((y0 + y1) / 2 - H / 2)),
-                                   subject_px_pct=round(float(subj.mean() * 100), 1))
+                                   subject_px_pct=round(float(main.mean() * 100), 1),
+                                   row_profile=[int(x) for x in rowc[::max(1, H // 20)]])
     else:
         out['subject_bbox'] = None
 
@@ -141,11 +158,7 @@ def analyse(path, tag):
     dark = (L < 100); bright = (L > 140)
     if dark.mean() > 0.02 and bright.any():
         k = 15
-        pad = np.pad(dark.astype(float), k // 2)
-        ii = pad.cumsum(0).cumsum(1)
-        ys, xs = np.mgrid[0:H, 0:W]
-        loc = ii[ys + k, xs + k] - ii[ys, xs + k] - ii[ys + k, xs] + ii[ys, xs]
-        dens = loc / (k * k)
+        dens = boxsum(dark, k) / float(k * k)
         glyph = bright & (dens > 0.25)
         gys, gx = np.where(glyph)
         out['glyph_on_dark'] = dict(dark_pct=round(float(dark.mean() * 100), 1),
@@ -202,6 +215,13 @@ if __name__ == '__main__':
                 res['extra/' + f] = {k: r[k] for k in ('size', 'ring', 'flatcensus', 'highsat', 'contact') if k in r}
             except Exception as ex:
                 res['extra/' + f] = dict(ERROR=repr(ex))
+    def sane(o):
+        import math
+        if isinstance(o, dict): return {k: sane(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)): return [sane(v) for v in o]
+        if hasattr(o, 'item'): o = o.item()
+        if isinstance(o, float) and math.isnan(o): return None
+        return o
     with open(os.path.join(BASE, '_v2_metrics.json'), 'w', encoding='utf-8') as fh:
-        json.dump(res, fh, ensure_ascii=False, indent=1)
+        json.dump(sane(res), fh, ensure_ascii=False, indent=1)
     print('OK files=%d' % len(res))
