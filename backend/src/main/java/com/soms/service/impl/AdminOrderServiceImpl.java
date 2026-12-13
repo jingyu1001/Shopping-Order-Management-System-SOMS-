@@ -101,7 +101,8 @@ public class AdminOrderServiceImpl implements AdminOrderService {
 
     @Override
     public AdminOrderDetailVO getDetail(Long id) {
-        Order order = id == null ? null : orderMapper.selectById(id);
+        checkOrderId(id);
+        Order order = orderMapper.selectById(id);
         if (order == null) {
             throw new BusinessException(ResultCode.NOT_FOUND.getCode(), MSG_NOT_FOUND);
         }
@@ -123,14 +124,22 @@ public class AdminOrderServiceImpl implements AdminOrderService {
 
     @Override
     public void ship(Long id) {
+        checkOrderId(id);
         // 守卫：仅 10→20，记 ship_time（管理动作，无 user_id 条件）
         int rows = orderMapper.markShipped(id);
         if (rows == 0) {
-            Order order = id == null ? null : orderMapper.selectById(id);
+            Order order = orderMapper.selectById(id);
             if (order == null) {
                 throw new BusinessException(ResultCode.NOT_FOUND.getCode(), MSG_NOT_FOUND);
             }
             throw new BusinessException(ResultCode.CONFLICT.getCode(), MSG_CONFLICT);
+        }
+    }
+
+    /** 路径 id 校验（契约 v1.1 §0 O-07 定稿：订单类接口含 admin，先于归属/状态校验） */
+    private void checkOrderId(Long id) {
+        if (id == null || id < 1) {
+            throw new BusinessException(ResultCode.BAD_REQUEST, "订单ID非法");
         }
     }
 

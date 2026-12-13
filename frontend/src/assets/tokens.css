@@ -70,13 +70,50 @@
   --el-color-danger: #c0564f;
   --el-color-error: #c0564f;
   --el-color-info: #8a919c;
+  /* 功能色派生变量（DQ-0013 离线像素复查补全）：EP 默认 light-N 由默认主题色派生，
+     仅覆盖基色会残留默认绿/默认边框（如 success-light-9 #F0F9EB）。
+     此处按 EP 同一混色规则（light-N=混白 N×10%，dark-2=混黑 20%）从上方令牌基色派生，
+     不引入新色相，符合布局 §2.6 映射意图与单色纪律。 */
+  --el-color-success-light-3: #82a282;
+  --el-color-success-light-5: #a5bca5;
+  --el-color-success-light-7: #c9d7c9;
+  --el-color-success-light-8: #dbe4db;
+  --el-color-success-light-9: #edf2ed;
+  --el-color-success-dark-2: #3d623d;
+  --el-color-warning-light-3: #cca162;
+  --el-color-warning-light-5: #dbbc8f;
+  --el-color-warning-light-7: #e9d7bc;
+  --el-color-warning-light-8: #f1e4d2;
+  --el-color-warning-light-9: #f8f2e9;
+  --el-color-warning-dark-2: #926119;
+  --el-color-danger-light-3: #d28984;
+  --el-color-danger-light-5: #e0aaa7;
+  --el-color-danger-light-7: #ecccca;
+  --el-color-danger-light-8: #f2dddc;
+  --el-color-danger-light-9: #f9eeed;
+  --el-color-danger-dark-2: #9a453f;
+  --el-color-error-light-3: #d28984;
+  --el-color-error-light-5: #e0aaa7;
+  --el-color-error-light-7: #ecccca;
+  --el-color-error-light-8: #f2dddc;
+  --el-color-error-light-9: #f9eeed;
+  --el-color-error-dark-2: #9a453f;
+  --el-color-info-light-3: #adb2ba;
+  --el-color-info-light-5: #c4c8ce;
+  --el-color-info-light-7: #dcdee1;
+  --el-color-info-light-8: #e7e9ec;
+  --el-color-info-light-9: #f3f4f5;
+  --el-color-info-dark-2: #6e747d;
   --el-text-color-primary: #1f2329;
   --el-text-color-regular: #5a6472;
   --el-text-color-placeholder: #98a1ae;
   --el-border-color: #e3e6eb;
   --el-border-color-light: #edeff2;
+  --el-border-color-lighter: #edeff2; /* 表格内边框等（默认 #EBEEF5 残留修正，DQ-0013 复查） */
+  --el-border-color-extra-light: #edeff2;
   --el-bg-color-page: #f5f6f8;
   --el-fill-color-light: #f1f2f4;
+  --el-fill-color-lighter: #fafbfc; /* 对齐 --bg-subtle */
   --el-border-radius-base: 4px;
   --el-font-size-base: 14px;
   --el-font-family: var(--font-stack);

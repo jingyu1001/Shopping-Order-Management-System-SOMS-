@@ -1,0 +1,284 @@
+[
+  {
+    "id": "E0",
+    "name": "准备:用户+admin+样本商品",
+    "pass": true,
+    "detail": {
+      "r1": 200,
+      "r2": 200,
+      "pA": 263
+    }
+  },
+  {
+    "id": "E1",
+    "name": "加购+累加+徽标",
+    "pass": true,
+    "detail": {
+      "m1": "已加入购物车",
+      "b1": "2",
+      "b2": "3"
+    }
+  },
+  {
+    "id": "E2",
+    "name": "购物车改数量/超限/删除",
+    "pass": true,
+    "detail": {
+      "b": "3",
+      "over": "超出库存上限（当前库存50）",
+      "boxMsg": "确定从购物车删除「SOMSTEST-闭环商品B」吗？",
+      "rowsAfter": 1
+    }
+  },
+  {
+    "id": "E3",
+    "name": "失效三口径+禁用+置灰",
+    "pass": true,
+    "detail": [
+      {
+        "text": "暂无图片SOMSTEST-样本下架已下架¥20.00¥20.00删除",
+        "invalid": true,
+        "cbDisabled": true
+      },
+      {
+        "text": "暂无图片SOMSTEST-样本缺货缺货¥20.00¥20.00删除",
+        "invalid": true,
+        "cbDisabled": true
+      },
+      {
+        "text": "暂无图片SOMSTEST-样本紧张库存不足，请调整数量¥20.00¥40.00删除",
+        "invalid": false,
+        "cbDisabled": true
+      },
+      {
+        "text": "暂无图片SOMSTEST-闭环商品A¥100.00¥200.00删除",
+        "invalid": false,
+        "cbDisabled": false
+      }
+    ]
+  },
+  {
+    "id": "E4",
+    "name": "结算地址对话框+汇总",
+    "pass": true,
+    "detail": {
+      "addr": "SOMSTEST收货人 13900001111默认广东省 广州市 天河区 SOMSTEST 实训路 1 号",
+      "summary": "商品总额¥200.00运费免运费应付总额¥200.00 提交订单 提交后生成待支付订单"
+    }
+  },
+  {
+    "id": "E5",
+    "name": "下单成功跳详情待支付",
+    "pass": true,
+    "detail": {
+      "orderId": "68",
+      "tag": "待支付",
+      "ops": [
+        "立即支付",
+        "取消订单"
+      ],
+      "addr": "广东省 广州市 天河区 SOMSTEST 实训路 1 号",
+      "remark": "买家备注：SOMSTEST 备注测试",
+      "b": "0"
+    }
+  },
+  {
+    "id": "E6",
+    "name": "库存不足停留+文案+标红",
+    "pass": false,
+    "detail": "Cannot read properties of undefined (reading 'id')"
+  },
+  {
+    "id": "E7",
+    "name": "支付+重复支付409",
+    "pass": true,
+    "detail": {
+      "boxMsg": "应付金额 ¥200.00，确认支付？",
+      "tag": "已支付",
+      "dup": {
+        "code": 409,
+        "msg": "订单状态已变化，请刷新后重试",
+        "data": null
+      }
+    }
+  },
+  {
+    "id": "E10a",
+    "name": "已支付无取消按钮",
+    "pass": true,
+    "detail": {
+      "ops": [],
+      "desc": "已支付，等待商家发货"
+    }
+  },
+  {
+    "id": "E8",
+    "name": "取消+库存回补",
+    "pass": true,
+    "detail": {
+      "oid2": "69",
+      "stockBefore": 48,
+      "stockMid": 45,
+      "stockAfter": 48,
+      "boxMsg": "取消后库存回补，不可恢复。确定取消该订单吗？"
+    }
+  },
+  {
+    "id": "E9",
+    "name": "发货→收货→已完成",
+    "pass": true,
+    "detail": {
+      "ship": 200,
+      "tag1": "已发货",
+      "tag2": "已完成",
+      "ops2": []
+    }
+  },
+  {
+    "id": "E11",
+    "name": "时间线四节点/取消两节点",
+    "pass": true,
+    "detail": {
+      "s1": [
+        {
+          "label": "提交订单",
+          "t": "2026-12-13 14:00:12",
+          "done": true
+        },
+        {
+          "label": "支付",
+          "t": "2026-12-13 14:00:13",
+          "done": true
+        },
+        {
+          "label": "发货",
+          "t": "2026-12-13 14:00:17",
+          "done": true
+        },
+        {
+          "label": "完成",
+          "t": "2026-12-13 14:00:17",
+          "done": true
+        }
+      ],
+      "s2": [
+        {
+          "label": "提交订单",
+          "t": "2026-12-13 14:00:15"
+        },
+        {
+          "label": "已取消",
+          "t": "2026-12-13 14:00:16"
+        }
+      ]
+    }
+  },
+  {
+    "id": "E12",
+    "name": "快照不受改价改名下架删地址影响",
+    "pass": true,
+    "detail": {
+      "row": "暂无图片SOMSTEST-闭环商品A¥100.002¥200.00",
+      "addr": "广东省 广州市 天河区 SOMSTEST 实训路 1 号",
+      "total": "200.00"
+    }
+  },
+  {
+    "id": "E13",
+    "name": "越权404防探测",
+    "pass": true,
+    "detail": {
+      "o": {
+        "code": 404,
+        "msg": "订单不存在",
+        "data": null
+      },
+      "alen": 0,
+      "clen": 0
+    }
+  },
+  {
+    "id": "E14",
+    "name": "地址CRUD默认唯一删默认不补设",
+    "pass": true,
+    "detail": {
+      "defaults1": 1,
+      "defId": 110,
+      "edited": "SOMSTEST甲改",
+      "defaults4": 0
+    }
+  },
+  {
+    "id": "E14b",
+    "name": "Profile地址tab渲染",
+    "pass": true,
+    "detail": {
+      "cards": 1,
+      "ops": [
+        "编辑 设为默认 删除"
+      ]
+    }
+  },
+  {
+    "id": "E10b",
+    "name": "列表按钮映射+tabs筛选",
+    "pass": true,
+    "detail": {
+      "cards": [
+        {
+          "tag": "已取消",
+          "ops": [
+            "查看详情"
+          ]
+        },
+        {
+          "tag": "已完成",
+          "ops": [
+            "查看详情"
+          ]
+        }
+      ],
+      "filtered": [
+        "已取消"
+      ]
+    }
+  },
+  {
+    "id": "E15",
+    "name": "空态cart/order",
+    "pass": true,
+    "detail": {
+      "cartEmpty": {
+        "img": "/assets/empty/cart.svg",
+        "btn": "去逛逛"
+      },
+      "orderEmpty": {
+        "img": "/assets/empty/order.svg",
+        "btn": "去下单"
+      }
+    }
+  },
+  {
+    "id": "E16",
+    "name": "颜色纪律复查",
+    "pass": true,
+    "detail": {
+      "/cart": {
+        "bad": [],
+        "grad": 0
+      },
+      "/orders": {
+        "bad": [],
+        "grad": 0
+      },
+      "/orders/68": {
+        "bad": [],
+        "grad": 0
+      },
+      "/profile": {
+        "bad": [],
+        "grad": 0
+      }
+    }
+  }
+]

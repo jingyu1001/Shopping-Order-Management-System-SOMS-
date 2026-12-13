@@ -1,0 +1,159 @@
+{
+  "dq": "DQ-20261213-0013",
+  "total": 12,
+  "passed": 11,
+  "results": [
+    {
+      "name": "S0 双服务就绪",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "S0b 造数前置（注册/登录）",
+      "pass": true,
+      "detail": {
+        "reg": 200,
+        "login": 200
+      }
+    },
+    {
+      "name": "S0c 四单造数（A已支付/B待支付/C已支付/D已取消）",
+      "pass": true,
+      "detail": {
+        "A": {
+          "id": 70,
+          "orderNo": "20261213140233107217",
+          "total": 857
+        },
+        "B": {
+          "id": 71,
+          "orderNo": "20261213140233724008",
+          "total": 857
+        },
+        "C": {
+          "id": 72,
+          "orderNo": "20261213140233929983",
+          "total": 857
+        },
+        "D": {
+          "id": 73,
+          "orderNo": "20261213140233748081",
+          "total": 857
+        }
+      }
+    },
+    {
+      "name": "S1 admin 登录 → 订单管理列表（≥4 单）",
+      "pass": true,
+      "detail": {
+        "rows": 4,
+        "url": "/admin/orders"
+      }
+    },
+    {
+      "name": "S2 筛选：用户名模糊/订单号精确/状态/重置",
+      "pass": true,
+      "detail": {
+        "byUser": 4,
+        "byNo": 1,
+        "afterReset": 4
+      }
+    },
+    {
+      "name": "S3 详情抽屉 480px：状态/时间线/双快照/金额",
+      "pass": true,
+      "detail": {
+        "width": 480,
+        "hasPaid": true,
+        "hasPayTime": true,
+        "hasAddr": true,
+        "hasItems": true,
+        "hasTotal": true,
+        "hasUser": true
+      }
+    },
+    {
+      "name": "S4 竞态发货 409：统一文案 + 列表/抽屉刷新",
+      "pass": false,
+      "detail": {
+        "raceShip": 200,
+        "err": "no ship btn",
+        "open": {
+          "opened": true
+        }
+      }
+    },
+    {
+      "name": "S5 UI 发货 A：二次确认 → 10→20、按钮消失、时间线 shipTime",
+      "pass": true,
+      "detail": {
+        "confirmed": true,
+        "msg": "已发货",
+        "tagShipped": true,
+        "shipBtnGone": true,
+        "apiStatus": 20,
+        "shipTime": "2026-12-13 14:02:39"
+      }
+    },
+    {
+      "name": "S6 非法发货 409 矩阵（B待支付/A重复/D已取消）",
+      "pass": true,
+      "detail": {
+        "B": [
+          409,
+          "订单状态已变化，请刷新后重试"
+        ],
+        "A2": [
+          409,
+          "订单状态已变化，请刷新后重试"
+        ],
+        "D": [
+          409,
+          "订单状态已变化，请刷新后重试"
+        ]
+      }
+    },
+    {
+      "name": "S7 顾客 demo：UI 入 /admin 403 跳首页 + API 403",
+      "pass": true,
+      "detail": {
+        "api": [
+          403,
+          "无管理员权限"
+        ],
+        "ui": {
+          "msg": "无权限访问后台管理（403）",
+          "backHome": true
+        },
+        "loginAt": "/"
+      }
+    },
+    {
+      "name": "S8 OrderStatusTag 真实数据五色（DOM class）",
+      "pass": true,
+      "detail": {
+        "pending": true,
+        "shipped": true,
+        "cancelled": true
+      }
+    },
+    {
+      "name": "S9 级联清理+库存回补+基线复核",
+      "pass": true,
+      "detail": {
+        "baseline": "2\t4\t8\t1\t0\t0\t0",
+        "stocks": [
+          100,
+          50,
+          200,
+          300,
+          150,
+          80,
+          500,
+          120
+        ],
+        "restored": "1\t3\r;2\t6"
+      }
+    }
+  ]
+}

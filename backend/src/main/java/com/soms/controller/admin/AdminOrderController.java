@@ -7,11 +7,13 @@ import com.soms.service.AdminOrderService;
 import com.soms.vo.AdminOrderDetailVO;
 import com.soms.vo.AdminOrderListVO;
 import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /**
  * 后台订单接口（契约 §4，全部需 ADMIN；发货 CR-02 提前至阶段三）
@@ -45,5 +47,11 @@ public class AdminOrderController {
     public Result<Void> ship(@PathVariable Long id) {
         adminOrderService.ship(id);
         return Result.ok();
+    }
+
+    /** 路径参数非数字 → 400「订单ID非法」（契约 v1.1 §0 O-07：订单类接口含 admin，统一文案） */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public Result<Void> handleIdTypeMismatch(MethodArgumentTypeMismatchException e) {
+        return Result.fail(400, "订单ID非法");
     }
 }

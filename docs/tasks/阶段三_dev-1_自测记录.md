@@ -126,3 +126,21 @@ user=2 category=4 product=8 address=1 cart_item=0 orders=0 order_item=0
 2. 裁剪如实记录：无超时自动取消、已支付后不可取消/退款、发货不填物流单号（契约声明）。
 3. JaCoCo exec 竞态预案沿用（清 exec+单独重出报告）；tester 复跑 mvn test 88 用例即可重建证据。
 4. S-01/R-01 口径不变（lead 裁定）。
+
+## 8. O-07 契约 v1.1 对齐（architect 知会，表述定稿不计 CR）
+
+> 契约 v1.1 三处定稿：① 订单类接口（含 admin）路径 id 非数字/≤0 统一 400「订单ID非法」，先于归属/状态校验；
+> ② valid=(productStatus=1 且 stock>0) 不含 quantity 比较，三档展示语义前端渲染，下单仍拒 0<stock<quantity；
+> ③ order_item 插入顺序=去重后 cartItemIds 升序，首件=order_item.id 最小件。
+
+### 8.1 差异分析与改动
+
+- **②③零改动**：CartItemVO.valid 计算本就不含 quantity 比较；下单第 3 步对 stock<quantity（含 0）拒绝并带实时库存文案；明细插入按购物车项 id 升序（=去重后 cartItemIds 升序），首件取最小 id（批量联查按 id 升序装配，itemCount/itemKinds 本需全量明细，批量法已防 N+1，MIN(id) 子查询为可选优化不采纳）。
+- **①补齐四处缺口**：pay/cancel/confirm 与 admin getDetail/ship 原 id≤0 走守卫 0 行回查→404，现前置 checkOrderId → 400「订单ID非法」（先于归属/状态）；AdminOrderController 补局部 MethodArgumentTypeMismatchException 处理器（非数字→400 同文案，原走全局「参数类型不正确」）。OrderController 局部处理器与 getDetail 前置校验原已在位。
+- **测试 +1**（88→89）：OrderApiTest.invalidIdAllActions——pay/cancel/confirm/admin detail/ship × id=0/abc 全断言 400「订单ID非法」，另断言他人 token+非法 id 仍 400（先于归属校验）。
+- mvn -DskipTests package BUILD SUCCESS（纯编译免申请）。
+
+### 8.2 触库验证（DQ 待批，结果补记）
+
+- 计划：mvn test 89 复跑 + 重打包 jar + JaCoCo 复核 + 基线复核（含种子库存原值）。
+- 验证结果：（待 DQ 执行后补记）

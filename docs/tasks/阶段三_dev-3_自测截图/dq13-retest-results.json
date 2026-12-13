@@ -1,0 +1,44 @@
+{
+  "dq": "DQ-20261213-0013",
+  "results": [
+    {
+      "name": "S4a E 抽屉打开 + footer 取证",
+      "pass": true,
+      "detail": {
+        "opened": true,
+        "footerExists": true,
+        "footerHtml": "<!-- 抽屉底部按状态显示发货（仅已支付） --><button data-v-940f531f=\"\" aria-disabled=\"false\" type=\"button\" class=\"el-button el-button--primary\"><!--v-if--><span class=\"\">发货</span></button>",
+        "drawerVisible": true
+      }
+    },
+    {
+      "name": "S4b 竞态 409：统一文案+抽屉/列表刷新+按钮消失",
+      "pass": true,
+      "detail": {
+        "raceShip": 200,
+        "confirmed": true,
+        "msg": "订单状态已变化，请刷新后重试",
+        "drawerRefreshed": true,
+        "shipBtnGone": true,
+        "listRefreshed": true
+      }
+    },
+    {
+      "name": "S4c 清理+库存回补+基线双复核",
+      "pass": true,
+      "detail": {
+        "baseline": "2\t4\t8\t1\t0\t0\t0",
+        "stocks": [
+          100,
+          50,
+          200,
+          300,
+          150,
+          80,
+          500,
+          120
+        ]
+      }
+    }
+  ]
+}

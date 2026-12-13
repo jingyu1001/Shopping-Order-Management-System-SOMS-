@@ -230,15 +230,14 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public OrderDetailVO getDetail(Long id) {
-        if (id == null || id < 1) {
-            throw new BusinessException(ResultCode.BAD_REQUEST, "订单ID非法");
-        }
+        checkOrderId(id);
         Order order = requireOwned(id);
         return orderAssembler.assembleDetail(order);
     }
 
     @Override
     public void pay(Long id) {
+        checkOrderId(id);
         // 守卫：仅 0→10，记 pay_time
         int rows = orderMapper.markPaid(id, UserContext.getUserId());
         if (rows == 0) {
@@ -249,6 +248,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void cancel(Long id) {
+        checkOrderId(id);
         Long userId = UserContext.getUserId();
         // 守卫：仅 0→40，记 cancel_time（已支付及之后不可取消，409 兜底）
         int rows = orderMapper.markCancelled(id, userId);
@@ -265,10 +265,18 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public void confirm(Long id) {
+        checkOrderId(id);
         // 守卫：仅 20→30，记 finish_time
         int rows = orderMapper.markFinished(id, UserContext.getUserId());
         if (rows == 0) {
             throwNotFoundOrConflict(id, UserContext.getUserId());
+        }
+    }
+
+    /** 路径 id 校验（契约 v1.1 §0 O-07 定稿：非数字/≤0 统一 400，先于归属/状态校验） */
+    private void checkOrderId(Long id) {
+        if (id == null || id < 1) {
+            throw new BusinessException(ResultCode.BAD_REQUEST, "订单ID非法");
         }
     }
 

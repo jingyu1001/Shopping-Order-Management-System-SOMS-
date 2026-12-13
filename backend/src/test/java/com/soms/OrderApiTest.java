@@ -231,6 +231,41 @@ class OrderApiTest extends AbstractApiTest {
     }
 
     @Test
+    @DisplayName("O-07 v1.1：订单类全动作路径 id 非数字/≤0 统一 400「订单ID非法」（含 admin，先于归属/状态）")
+    void invalidIdAllActions() throws Exception {
+        OrderFixture f = newOrderFixture("SOMSTEST_ord12", "SOMSTEST-非法id品", 10, 1);
+        String admin = adminToken();
+        // 顾客动作：≤0 与非数字
+        for (String action : new String[]{"pay", "cancel", "confirm"}) {
+            JsonNode zero = postJson("/api/orders/0/" + action, Map.of(), f.token());
+            assertEquals(400, zero.path("code").asInt(), action + "@0");
+            assertEquals("订单ID非法", zero.path("msg").asText());
+            JsonNode abc = postJson("/api/orders/abc/" + action, Map.of(), f.token());
+            assertEquals(400, abc.path("code").asInt(), action + "@abc");
+            assertEquals("订单ID非法", abc.path("msg").asText());
+        }
+        // 管理动作：≤0 与非数字
+        JsonNode admZero = getJson("/api/admin/orders/0", admin);
+        assertEquals(400, admZero.path("code").asInt());
+        assertEquals("订单ID非法", admZero.path("msg").asText());
+        JsonNode admAbc = getJson("/api/admin/orders/abc", admin);
+        assertEquals(400, admAbc.path("code").asInt());
+        assertEquals("订单ID非法", admAbc.path("msg").asText());
+        JsonNode shipZero = postJson("/api/admin/orders/0/ship", Map.of(), admin);
+        assertEquals(400, shipZero.path("code").asInt());
+        assertEquals("订单ID非法", shipZero.path("msg").asText());
+        JsonNode shipAbc = postJson("/api/admin/orders/abc/ship", Map.of(), admin);
+        assertEquals(400, shipAbc.path("code").asInt());
+        assertEquals("订单ID非法", shipAbc.path("msg").asText());
+        // 先于归属校验：他人 token + 非法 id 仍 400（而非 404）
+        insertTestUser("SOMSTEST_ord13");
+        String otherToken = loginToken("SOMSTEST_ord13", "test123456");
+        JsonNode otherZero = postJson("/api/orders/0/pay", Map.of(), otherToken);
+        assertEquals(400, otherZero.path("code").asInt());
+        assertEquals("订单ID非法", otherZero.path("msg").asText());
+    }
+
+    @Test
     @DisplayName("去重下单：重复 cartItemId 去重处理只扣一次")
     void dedupCartItems() throws Exception {
         OrderFixture f = newOrderFixture("SOMSTEST_ord11", "SOMSTEST-去重品", 10, 2);
