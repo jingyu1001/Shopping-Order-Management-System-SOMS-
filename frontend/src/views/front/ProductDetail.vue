@@ -2,9 +2,8 @@
 // ==========================================================================
 // P04 商品详情 —— 阶段二：接 GET /api/products/{id}（契约 v1.0 §2.3，dev-2 边界）
 // 布局 §5 P04：面包屑 + 左 420px 图 + 右信息（价格块/分类/库存/描述/步进器/加购）。
-// 加购按钮阶段二口径（总监裁定，验收锚点 5）：
-//   已登录点击 → ElMessage.info「购物车功能将在阶段三开放」；
-//   游客点击 → 跳 /login?redirect=/product/:id；不做真实加购逻辑。
+// 加购阶段三真实化（契约 §2.2）：已登录 → POST /api/cart/items 成功提示+徽标刷新；
+// 游客 → 跳 /login?redirect=/product/:id（引导登录回跳沿用）；缺货禁用。
 // 404「商品不存在或已下架」/400「商品ID非法」→ 空态 + 返回首页链接。
 // ==========================================================================
 import { ref, watch, onMounted } from 'vue'
@@ -12,11 +11,14 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import EmptyState from '@/components/EmptyState.vue'
 import { getProductDetail } from '@/api/product'
+import { addCartItem } from '@/api/cart'
 import { useUserStore } from '@/stores/user'
+import { useCartStore } from '@/stores/cart'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
+const cartStore = useCartStore()
 
 const product = ref(null)
 const loading = ref(false)
@@ -41,14 +43,21 @@ async function load() {
   }
 }
 
-// 加入购物车（阶段二口径，无真实购物车逻辑）
-function onAddToCart() {
+// 加入购物车（阶段三真实化，契约 §2.2）：
+// 已登录 → POST /api/cart/items（数量累加/超库存拦截器提示）→ 成功 ElMessage + cartStore.fetchCart 徽标刷新；
+// 游客 → 引导登录并带 redirect 回跳（验收锚点沿用）。
+async function onAddToCart() {
   if (!userStore.isLoggedIn) {
-    // 游客 → 引导登录并带 redirect 回跳（验收锚点 5）
     router.push({ path: '/login', query: { redirect: `/product/${route.params.id}` } })
     return
   }
-  ElMessage.info('购物车功能将在阶段三开放')
+  try {
+    await addCartItem({ productId: product.value.id, quantity: qty.value })
+    ElMessage.success('已加入购物车')
+    await cartStore.fetchCart() // 徽标 +数量（dev-3 契约调用点）
+  } catch {
+    // 超库存/已下架/种类上限等：拦截器已按契约 msg 提示
+  }
 }
 
 // 路由参数变化（详情页间跳转）重新加载

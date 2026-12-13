@@ -1,22 +1,26 @@
 <script setup>
 // ==========================================================================
 // P09 个人中心 —— 阶段二：资料 GET/PUT（部分更新）+ 改密 PUT（契约 v1.0 §5）
+//                  阶段三：收货地址 tab 真实化（阶段三契约 §1：列表/新增/编辑/删除/设默认）
 // 布局 §5 P09：左侧 160px 子导航（个人资料/修改密码/收货地址）+ 右侧内容卡片。
 // 资料部分更新语义（§5.2）：未改字段不提交；phone/email 空串=清空；nickname 空串=不修改。
-// 改密成功（§5.3）：store.logout 清 token → 跳 /login 要求重登。
-// 收货地址 tab 占位「阶段三开放」（任务单 §1.5）；头像用 A5 avatar-default.svg。
+// 改密成功（§5.3）：store.logout 清 token + cartStore.clearLocal → 跳 /login 要求重登。
+// 地址：删除二次确认提示不影响历史订单（快照）；已是默认隐藏「设为默认」；头像 A5。
 // ==========================================================================
 import { ref, reactive, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
-import EmptyState from '@/components/EmptyState.vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import AddressFormDialog from './AddressFormDialog.vue'
 import { getProfile, updateProfile, updatePassword } from '@/api/user'
+import { getAddresses, createAddress, updateAddress, deleteAddress, setDefaultAddress } from '@/api/address'
 import { useUserStore } from '@/stores/user'
+import { useCartStore } from '@/stores/cart'
 
 const router = useRouter()
 const userStore = useUserStore()
+const cartStore = useCartStore()
 
-// 当前子导航：info=个人资料 / password=修改密码 / address=收货地址（占位）
+// 当前子导航：info=个人资料 / password=修改密码 / address=收货地址
 const activeTab = ref('info')
 
 // ---------- 个人资料 ----------
@@ -173,6 +177,7 @@ async function onChangePassword() {
     })
     ElMessage.success('密码已修改，请重新登录')
     userStore.logout() // 契约 §5.3：成功清 token 跳登录（旧 token 24h 有效为已声明裁剪）
+    cartStore.clearLocal() // 退出路径清本地购物车（dev-3 契约）
     router.push('/login')
   } catch {
     // 拦截器已按契约 msg 提示（「旧密码错误」/「新密码不能与旧密码相同」等原样）
@@ -181,9 +186,89 @@ async function onChangePassword() {
   }
 }
 
-// 子导航切换（资料首次进入时加载；onMounted 已加载则不重复）
+// ---------- 收货地址（阶段三真实化，契约 §1） ----------
+const addresses = ref([])
+const addrLoading = ref(false)
+const addrDialogVisible = ref(false)
+const addrDialogLoading = ref(false)
+const editingAddress = ref(null) // null=新增；对象=编辑回显
+
+async function loadAddresses() {
+  addrLoading.value = true
+  try {
+    const res = await getAddresses()
+    addresses.value = res.data || []
+  } catch {
+    // 拦截器已提示
+  } finally {
+    addrLoading.value = false
+  }
+}
+
+function openAddAddress() {
+  editingAddress.value = null
+  addrDialogVisible.value = true
+}
+function openEditAddress(a) {
+  editingAddress.value = a
+  addrDialogVisible.value = true
+}
+
+// 对话框提交：新增/编辑（全量更新，isDefault=1 触发后端事务清他设己）
+async function onAddressSubmit(payload) {
+  addrDialogLoading.value = true
+  try {
+    if (editingAddress.value) {
+      await updateAddress(editingAddress.value.id, payload)
+      ElMessage.success('地址已更新')
+    } else {
+      await createAddress(payload)
+      ElMessage.success('地址已新增')
+    }
+    addrDialogVisible.value = false
+    await loadAddresses()
+  } catch {
+    // 拦截器已按契约 msg 提示（字段校验/上限 20 条/404）
+  } finally {
+    addrDialogLoading.value = false
+  }
+}
+
+// 设为默认（已是默认的卡片隐藏该操作；后端幂等）
+async function onSetDefault(a) {
+  try {
+    await setDefaultAddress(a.id)
+    ElMessage.success('已设为默认地址')
+    await loadAddresses()
+  } catch {
+    // 拦截器已提示
+  }
+}
+
+// 删除：二次确认提示不影响历史订单（快照机制，契约 §1.4）
+async function onDeleteAddress(a) {
+  try {
+    await ElMessageBox.confirm('删除后不影响历史订单（快照机制）。确定删除该地址吗？', '删除地址', {
+      confirmButtonText: '删除',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+  } catch {
+    return // 用户取消
+  }
+  try {
+    await deleteAddress(a.id)
+    ElMessage.success('地址已删除')
+    await loadAddresses()
+  } catch {
+    // 拦截器已提示
+  }
+}
+
+// 子导航切换：进入地址 tab 拉取列表
 function switchTab(tab) {
   activeTab.value = tab
+  if (tab === 'address') loadAddresses()
 }
 onMounted(loadProfile)
 </script>
@@ -274,12 +359,44 @@ onMounted(loadProfile)
           </el-form>
         </div>
 
-        <!-- 收货地址：阶段三开放（任务单占位口径） -->
-        <div v-else class="content-card">
-          <EmptyState description="阶段三开放" />
+        <!-- 收货地址：阶段三真实化（卡片列表 + 新增/编辑/删除/设默认） -->
+        <div v-else v-loading="addrLoading" class="content-card">
+          <div class="card-title spread">
+            收货地址
+            <el-button type="primary" size="small" @click="openAddAddress">新增地址</el-button>
+          </div>
+          <p v-if="!addresses.length && !addrLoading" class="note addr-empty">
+            还没有收货地址，点击右上角新增
+          </p>
+          <div class="addr-grid">
+            <div v-for="a in addresses" :key="a.id" class="addr-card">
+              <div class="who">
+                {{ a.receiverName }}
+                <span class="phone">{{ a.receiverPhone }}</span>
+                <span v-if="a.isDefault === 1" class="tag-default">默认</span>
+              </div>
+              <div class="addr-line">{{ a.province }} {{ a.city }} {{ a.district }} {{ a.detail }}</div>
+              <div class="addr-ops">
+                <el-button link class="op-link" @click="openEditAddress(a)">编辑</el-button>
+                <!-- 已是默认则隐藏「设为默认」（任务单 §1.5） -->
+                <el-button v-if="a.isDefault !== 1" link class="op-link" @click="onSetDefault(a)">
+                  设为默认
+                </el-button>
+                <el-button link class="op-link danger" @click="onDeleteAddress(a)">删除</el-button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- 地址表单对话框（本地共享组件：新增/编辑复用，契约 §1.2/1.3 校验） -->
+    <AddressFormDialog
+      v-model="addrDialogVisible"
+      :address="editingAddress"
+      :loading="addrDialogLoading"
+      @submit="onAddressSubmit"
+    />
   </div>
 </template>
 
@@ -347,5 +464,80 @@ onMounted(loadProfile)
 /* 窄表单（线框 form-narrow 420px） */
 .form-narrow {
   max-width: 420px;
+}
+
+/* 地址 tab：标题行 + 卡片组（与结算页地址卡片同风格） */
+.card-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+  color: var(--text-primary);
+}
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.addr-empty {
+  margin-bottom: var(--space-3);
+}
+.addr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+.addr-card {
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  font-size: var(--font-size-sm);
+}
+.addr-card .who {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+  color: var(--text-primary);
+}
+.addr-card .phone {
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-left: var(--space-2);
+}
+.tag-default {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  background: var(--bg-muted);
+  margin-left: var(--space-2);
+  font-weight: 400;
+}
+.addr-line {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.addr-ops {
+  margin-top: var(--space-2);
+  display: flex;
+  gap: var(--space-3);
+}
+.op-link {
+  color: var(--color-primary);
+  padding: 0;
+  height: auto;
+}
+/* 删除：灰字文字按钮 + 二次确认（危险操作不用大红按钮，布局 §6） */
+.op-link.danger {
+  color: var(--text-secondary);
+}
+.op-link.danger:hover {
+  color: var(--color-error);
+}
+.note {
+  font-size: var(--font-size-xs);
+  color: var(--text-placeholder);
 }
 </style>

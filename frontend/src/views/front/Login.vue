@@ -11,11 +11,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { login } from '@/api/auth'
 import { useUserStore } from '@/stores/user'
+import { useCartStore } from '@/stores/cart'
 import '@/assets/styles/front.css'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
+const cartStore = useCartStore()
 
 const formRef = ref(null)
 const loading = ref(false)
@@ -48,6 +50,7 @@ async function onSubmit() {
     // 契约 v1.0 §1.2：data={token,expiresIn,user{userId,username,nickname,role}}；
     // setLogin 契约形状直传（dev-3 store 归一化 role 并持久化）
     userStore.setLogin(res.data)
+    cartStore.fetchCart() // 登录成功拉购物车徽标（dev-3 契约调用点；不阻塞跳转）
     ElMessage.success('登录成功')
     if (userStore.isAdmin) {
       router.push('/admin')

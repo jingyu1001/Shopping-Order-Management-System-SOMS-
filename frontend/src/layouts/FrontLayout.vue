@@ -3,7 +3,7 @@
 // 前台外壳 FrontLayout（布局设计 v1.0 §3.1，dev-2 边界）
 // 结构：64px 白底吸顶顶栏 + 1200px 居中容器 router-view + 单行灰字底栏。
 // 登录/注册页不套本外壳（独立极简页，路由由 dev-3 定义）。
-// 阶段二：分类下拉接 GET /api/categories；购物车徽标恒 0（阶段三接 cart）；
+// 阶段二：分类下拉接 GET /api/categories；阶段三：购物车徽标接 cart store（count=Σquantity，0 不显示）；
 // 登录态/昵称/角色全部消费 user store（setUser 归一化，main.js 刷新自动 getMe 恢复）。
 // 修正记录（2026-12-13，lead/designer 线框修正同步）：
 //   1) 搜索按钮 flex:none + white-space:nowrap 保单行；输入框 flex:1 min-width:0；
@@ -15,6 +15,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { ArrowDown } from '@element-plus/icons-vue' // 仅下拉箭头（架构 §2 裁定用途内）
 import { useUserStore } from '@/stores/user'
+import { useCartStore } from '@/stores/cart'
 import { getCategories } from '@/api/product'
 
 const route = useRoute()
@@ -32,8 +33,9 @@ watch(
   { immediate: true }
 )
 
-// TODO 阶段三：购物车徽标接 cart store 真实数量；阶段二恒 0（任务单 §1.6）
-const cartCount = ref(0)
+// 购物车徽标：阶段三真实数量（cart store count=Σquantity，0 不显示，dev-3 契约）
+const cartStore = useCartStore()
+const cartCount = computed(() => cartStore.count)
 
 // 分类下拉：阶段二接 GET /api/categories（契约 §2.1；失败容错空列表，不阻塞浏览）
 const categories = ref([])
@@ -53,6 +55,14 @@ const isAdmin = computed(() => userStore.isAdmin)
 // 首页导航激活态
 const homeActive = computed(() => route.path === '/')
 
+// 购物车：挂载持 token 拉取；任何退出路径（菜单退出/改密/401 拦截器）清本地购物车
+onMounted(() => {
+  if (userStore.isLoggedIn) cartStore.fetchCart()
+})
+watch(isLogin, (v) => {
+  if (!v) cartStore.clearLocal()
+})
+
 // 搜索：跳首页带 keyword（空关键词则清掉参数）
 function onSearch() {
   const kw = keyword.value.trim()
@@ -68,6 +78,7 @@ function onCategory(id) {
 function onUserCommand(cmd) {
   if (cmd === 'logout') {
     userStore.logout() // 退出 = 前端清 token（架构 §7.5）
+    cartStore.clearLocal() // 清本地购物车（dev-3 契约；watch 兜底同效）
     ElMessage.success('已退出登录')
     router.push('/')
   } else if (cmd === 'profile') {
@@ -120,9 +131,9 @@ function onUserCommand(cmd) {
           <el-button @click="onSearch">搜索</el-button>
         </div>
 
-        <!-- 购物车入口：文字 + 主色小圆点徽标（阶段二恒 0，阶段三接 cart store） -->
+        <!-- 购物车入口：文字 + 主色小圆点徽标（阶段三真实数量，0 不显示） -->
         <router-link to="/cart" class="front-cart">
-          购物车<span class="badge">{{ cartCount }}</span>
+          购物车<span v-if="cartCount > 0" class="badge">{{ cartCount }}</span>
         </router-link>
 
         <!-- 用户菜单：未登录「登录 / 注册」链接；已登录昵称下拉 -->

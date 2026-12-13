@@ -72,14 +72,23 @@ abstract class AbstractApiTest {
     protected OrderItemMapper orderItemMapper;
 
     @Autowired
+    protected com.soms.mapper.AddressMapper addressMapper;
+
+    @Autowired
+    protected com.soms.mapper.OrderMapper orderMapper;
+
+    @Autowired
     protected JwtProperties jwtProperties;
 
     /** 每个测试后清理 SOMSTEST 数据（子→父顺序，含两种前缀写法） */
     @AfterEach
     void cleanupSomstest() {
-        jdbc.update("DELETE FROM order_item WHERE order_id IN (SELECT id FROM orders WHERE order_no LIKE 'SOMSTEST%') "
+        jdbc.update("DELETE FROM order_item WHERE order_id IN (SELECT id FROM orders WHERE order_no LIKE 'SOMSTEST%' "
+                + "OR user_id IN (SELECT id FROM user WHERE username LIKE 'SOMSTEST%')) "
                 + "OR product_id IN (SELECT id FROM product WHERE name LIKE 'SOMSTEST%')");
-        jdbc.update("DELETE FROM orders WHERE order_no LIKE 'SOMSTEST%'");
+        jdbc.update("DELETE FROM orders WHERE order_no LIKE 'SOMSTEST%' "
+                + "OR user_id IN (SELECT id FROM user WHERE username LIKE 'SOMSTEST%')");
+        jdbc.update("DELETE FROM address WHERE user_id IN (SELECT id FROM user WHERE username LIKE 'SOMSTEST%')");
         jdbc.update("DELETE FROM cart_item WHERE user_id IN (SELECT id FROM user WHERE username LIKE 'SOMSTEST%') "
                 + "OR product_id IN (SELECT id FROM product WHERE name LIKE 'SOMSTEST%')");
         jdbc.update("DELETE FROM product WHERE name LIKE 'SOMSTEST%'");
@@ -200,5 +209,51 @@ abstract class AbstractApiTest {
         userMapper.update(null, Wrappers.<User>lambdaUpdate()
                 .eq(User::getUsername, username)
                 .set(User::getStatus, 0));
+    }
+
+    /** 直接入库构造 SOMSTEST 地址，返回地址 id */
+    protected Long insertTestAddress(Long userId, int isDefault) {
+        com.soms.entity.Address address = new com.soms.entity.Address();
+        address.setUserId(userId);
+        address.setReceiverName("测试收货人");
+        address.setReceiverPhone("13800000000");
+        address.setProvince("广东省");
+        address.setCity("广州市");
+        address.setDistrict("天河区");
+        address.setDetail("测试路 1 号");
+        address.setIsDefault(isDefault);
+        addressMapper.insert(address);
+        return address.getId();
+    }
+
+    /** API 加购，返回购物车项 id */
+    protected Long addToCart(String token, Long productId, int quantity) throws Exception {
+        JsonNode json = postJson("/api/cart/items", Map.of("productId", productId, "quantity", quantity), token);
+        assertEquals(200, json.path("code").asInt(), "加购应成功：" + json);
+        return json.path("data").path("id").asLong();
+    }
+
+    /** API 快捷下单，返回订单 id */
+    protected Long placeOrder(String token, Long addressId, java.util.List<Long> cartItemIds) throws Exception {
+        JsonNode json = postJson("/api/orders", Map.of("addressId", addressId, "cartItemIds", cartItemIds), token);
+        assertEquals(200, json.path("code").asInt(), "下单应成功：" + json);
+        return json.path("data").path("orderId").asLong();
+    }
+
+    /** 构造完整下单前置：SOMSTEST 用户+地址+商品+购物车项，返回 [userId, token, addressId, productId, cartItemId] 上下文 */
+    protected OrderFixture newOrderFixture(String username, String productName, int stock, int quantity) throws Exception {
+        Long userId = insertTestUser(username);
+        String token = loginToken(username, "test123456");
+        Long addressId = insertTestAddress(userId, 1);
+        Product product = insertTestProduct(productName, 1, 1);
+        productMapper.update(null, Wrappers.<Product>lambdaUpdate()
+                .eq(Product::getId, product.getId())
+                .set(Product::getStock, stock));
+        Long cartItemId = addToCart(token, product.getId(), quantity);
+        return new OrderFixture(userId, token, addressId, product.getId(), cartItemId);
+    }
+
+    /** 下单前置上下文 */
+    protected record OrderFixture(Long userId, String token, Long addressId, Long productId, Long cartItemId) {
     }
 }

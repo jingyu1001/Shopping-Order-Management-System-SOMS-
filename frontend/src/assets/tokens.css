@@ -20,6 +20,8 @@
   --text-placeholder: #98a1ae; /* 占位符、辅助注记、失效商品 */
   --border: #e3e6eb; /* 卡片/输入框/表格边框 */
   --divider: #edeff2; /* 行分隔线 */
+  --border-strong: #c9ced6; /* 占位图虚线边框、开关禁用轨道（近中性，布局 §2.1 增补） */
+  --bg-subtle: #fafbfc; /* 失效商品行底（近中性，布局 §2.1 增补） */
   --color-error: #c0564f; /* 仅表单校验错误/错误提示（功能性） */
   --color-success: #4c7a4c; /* 仅成功提示（功能性） */
 
@@ -156,7 +158,7 @@ a {
   align-items: center;
   justify-content: center;
   background: var(--bg-muted);
-  border: 1px dashed var(--border);
+  border: 1px dashed var(--border-strong); /* wf.css 口径：占位图虚线用 --border-strong */
   color: var(--text-placeholder);
   font-size: var(--font-size-xs);
 }
