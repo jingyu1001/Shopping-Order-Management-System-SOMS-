@@ -1,0 +1,37 @@
+# ============================================================
+# SOMS 后端配置（阶段一脚手架）
+# 依据：架构设计 v1.1 §2/§4、任务单 dev-1 §2
+# ============================================================
+server:
+  port: 8080
+
+spring:
+  application:
+    name: soms
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 本机 MySQL 8.0.44；soms 库由 backend/sql/schema.sql 创建（执行前按章程申请 DQ）
+    url: jdbc:mysql://127.0.0.1:3306/soms?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  jackson:
+    time-zone: Asia/Shanghai
+
+# MyBatis-Plus：开发期 SQL 日志打到 stdout，便于 tester 白盒核对（架构 §9）
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+  # 阶段二起少量自定义 SQL 的 XML 位置（当前无 XML，预留）
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# JWT 占位配置（阶段二启用；secret 正式值须 ≥32 字符且不得入库/提交真实密钥）
+jwt:
+  secret: SOMS-DEV-PLACEHOLDER-SECRET-0123456789ABCDEF
+  expire: 86400000   # 有效期 24 小时（毫秒）
+
+logging:
+  level:
+    com.soms: info

@@ -1,0 +1,162 @@
+/* ==========================================================================
+   SOMS 设计令牌（依据 docs/design/布局设计.md §2，designer v1.0）
+   纪律：全站唯一强调色 #3D6B99；禁止渐变、禁止私自彩色值；
+   状态色仅限订单状态标签；静态卡片 1px 边框 + 无阴影。
+   引入顺序：main.js 中先 element-plus 样式，后本文件（覆盖生效）。
+   ========================================================================== */
+
+:root {
+  /* ---------- §2.1 色板 ---------- */
+  --color-primary: #3d6b99; /* 唯一强调色：主按钮/链接/激活态/选中边框 */
+  --color-primary-hover: #35608a; /* 主按钮 hover */
+  --color-primary-active: #2d5275; /* 主按钮 active */
+  --color-primary-bg: #eef3f8; /* 主色极浅底：选中卡片/激活菜单/已支付标签 */
+  --color-primary-border: #c9d8e6; /* 主色浅边框（选中卡片描边） */
+  --bg-page: #f5f6f8; /* 页面浅灰底 */
+  --bg-surface: #ffffff; /* 卡片/顶栏/侧栏/表格底 */
+  --bg-muted: #f1f2f4; /* 表头底/占位图底/禁用底 */
+  --text-primary: #1f2329; /* 标题、正文 */
+  --text-secondary: #5a6472; /* 次要说明、表头文字 */
+  --text-placeholder: #98a1ae; /* 占位符、辅助注记、失效商品 */
+  --border: #e3e6eb; /* 卡片/输入框/表格边框 */
+  --divider: #edeff2; /* 行分隔线 */
+  --color-error: #c0564f; /* 仅表单校验错误/错误提示（功能性） */
+  --color-success: #4c7a4c; /* 仅成功提示（功能性） */
+
+  /* ---------- §2.3 字体 ---------- */
+  --font-stack:
+    -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-size-xs: 12px; /* 辅助/标签 */
+  --font-size-sm: 13px; /* 表格次要 */
+  --font-size-base: 14px; /* 正文基准 */
+  --font-size-md: 16px; /* 卡片标题/区块标题 */
+  --font-size-lg: 20px; /* 页面标题/价格强调 */
+  --font-size-xl: 24px; /* 仪表盘数字 */
+  --font-size-xxl: 28px; /* 登录页品牌字 */
+
+  /* ---------- §2.4 间距 / 圆角 / 阴影 ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 4px; /* 按钮/输入框/标签 */
+  --radius-md: 6px; /* 卡片/对话框内面板 */
+  --radius-lg: 8px; /* 对话框/抽屉容器 */
+  --shadow-1: 0 1px 3px rgba(31, 35, 41, 0.06); /* 一级：卡片悬浮（可选） */
+  --shadow-2: 0 4px 16px rgba(31, 35, 41, 0.1); /* 二级：弹层专用 */
+
+  /* ---------- §2.5 外壳尺寸 ---------- */
+  --container-max: 1200px; /* 内容容器最大宽度 */
+  --front-header-h: 64px; /* 前台顶栏高 */
+  --admin-sidebar-w: 208px; /* 后台侧栏宽 */
+  --admin-header-h: 56px; /* 后台顶栏高 */
+
+  /* ---------- §2.6 Element Plus 令牌映射（覆盖默认主题） ---------- */
+  --el-color-primary: #3d6b99;
+  --el-color-primary-light-3: #6c8fb3; /* hover 辅助 */
+  --el-color-primary-light-5: #9eb5cc;
+  --el-color-primary-light-7: #c9d8e6;
+  --el-color-primary-light-8: #dce6ef;
+  --el-color-primary-light-9: #eef3f8;
+  --el-color-primary-dark-2: #35608a;
+  --el-color-success: #4c7a4c;
+  --el-color-warning: #b7791f;
+  --el-color-danger: #c0564f;
+  --el-color-error: #c0564f;
+  --el-color-info: #8a919c;
+  --el-text-color-primary: #1f2329;
+  --el-text-color-regular: #5a6472;
+  --el-text-color-placeholder: #98a1ae;
+  --el-border-color: #e3e6eb;
+  --el-border-color-light: #edeff2;
+  --el-bg-color-page: #f5f6f8;
+  --el-fill-color-light: #f1f2f4;
+  --el-border-radius-base: 4px;
+  --el-font-size-base: 14px;
+  --el-font-family: var(--font-stack);
+
+  /* 表格令牌（布局 §6：表头浅灰底 13px 次要色） */
+  --el-table-header-bg-color: #f1f2f4;
+  --el-table-header-text-color: #5a6472;
+  --el-table-border-color: #e3e6eb;
+  --el-table-row-hover-bg-color: #f5f6f8;
+}
+
+/* ---------- 全局基础 ---------- */
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-stack);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* ---------- §2.2 订单状态标签（仅此处可出现状态色，前后台统一） ---------- */
+.status-pending,
+.status-paid,
+.status-shipped,
+.status-done,
+.status-cancelled {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: none;
+  white-space: nowrap;
+}
+.status-pending {
+  color: #b7791f;
+  background: #faf3e3;
+} /* 待支付（0） */
+.status-paid {
+  color: #3d6b99;
+  background: #eef3f8;
+} /* 已支付（10） */
+.status-shipped {
+  color: #2f7d74;
+  background: #e7f2f0;
+} /* 已发货（20） */
+.status-done {
+  color: #4c7a4c;
+  background: #ecf3ec;
+} /* 已完成（30） */
+.status-cancelled {
+  color: #8a919c;
+  background: #f1f2f4;
+} /* 已取消（40） */
+
+/* ---------- 通用小助手类（全部取令牌值，页面禁止私自定义彩色） ---------- */
+.page-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.content-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+/* 灰色图片占位块（素材未到位时全站统一用，含「暂无图片」注记） */
+.img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-muted);
+  border: 1px dashed var(--border);
+  color: var(--text-placeholder);
+  font-size: var(--font-size-xs);
+}

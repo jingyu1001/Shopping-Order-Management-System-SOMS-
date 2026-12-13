@@ -1,1 +1,1 @@
-{"status":"free","holder":null,"dq":null,"grantedAt":null,"expiresAt":null,"queue":[]}
+{"status":"occupied","holder":"dev-2","dq":"DQ-20261213-0002","grantedAt":"2026-12-13T11:16:28+08:00","expiresAt":"2026-12-13T11:31:28+08:00","queue":[{"applicant":"dev-3","purpose":"阶段一前端骨架浏览器验证（/login 令牌渲染、首页外壳+分类+商品栅格、/admin 守卫跳登录、令牌色值抽查）","resources":["前端 dev server 5173","浏览器自动化/可见窗口"],"requestedAt":"2026-12-13T11:13:42+08:00","estMinutes":10}]}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
+  <!-- SOMS 空态·无订单：单色线稿单据，灰 #98A1AE。自绘原创 -->
+  <g fill="none" stroke="#98A1AE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 20 h60 v78 l-10 -8 -10 8 -10 -8 -10 8 -10 -8 -10 8 z"/>
+    <path d="M62 40 h36"/>
+    <path d="M62 54 h36"/>
+    <path d="M62 68 h24" stroke-dasharray="4 6" opacity="0.65"/>
+  </g>
+</svg>

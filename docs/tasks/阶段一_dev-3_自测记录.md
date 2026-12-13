@@ -1,0 +1,71 @@
+# 阶段一 · dev-3 自测记录（前端工程化与后台外壳）
+
+> 记录人：dev-3 ｜ 任务单：`docs/tasks/阶段一_任务单_dev-3_前端工程化.md`
+> 状态：**进行中**（骨架完成，待 dev-2 视图齐后统一构建 + DQ 浏览器验证）
+> 最后更新：2026-12-13
+
+## 1. 交付文件清单（dev-3 边界内）
+
+| 文件 | 说明 |
+|---|---|
+| `frontend/package.json` | vue 3.5.x / vue-router 4 / pinia 2 / element-plus 2.8.x / axios 1.x / vite 6.x / @vitejs/plugin-vue；@element-plus/icons-vue ^2.3.1（lead 已批）；scripts dev/build/preview |
+| `frontend/vite.config.js` | port 5173；proxy /api → http://127.0.0.1:8080（changeOrigin）；@ 别名 |
+| `frontend/index.html` | lang=zh-CN；title「SOMS 购物订单管理系统」；favicon 占位 |
+| `frontend/.vscode/extensions.json` | 推荐 Vue.volar / dbaeumer.vscode-eslint / esbenp.prettier-vscode |
+| `frontend/.vscode/settings.json` | Prettier 格式化约定（2 空格/单引号/无分号/行宽 100） |
+| `frontend/src/assets/tokens.css` | 布局 §2.1 全量基础令牌 + §2.6 Element Plus 映射 + §2.2 五色状态 class + 间距/字号/圆角/阴影/外壳尺寸令牌 + 全局助手类 |
+| `frontend/src/main.js` / `App.vue` | pinia→router→element-plus(zh-cn)；样式顺序 element-plus → tokens.css；App 仅 router-view |
+| `frontend/src/api/http.js` | baseURL /api；请求拦截器 Bearer；响应按 code 分流（200 resolve 整个 Result；401 清 token 跳 /login?redirect=；其余 ElMessage.error+reject；网络错误友好提示） |
+| `frontend/src/api/auth.js` | login/register 真实调用占位（后端阶段二） |
+| `frontend/src/router/index.js` | 14 页面路由（固定懒加载路径）+ 兜底 redirect；守卫 requiresAuth / requiresAdmin；afterEach 设标题 |
+| `frontend/src/stores/user.js` | token/userInfo localStorage 持久化；setLogin/logout；isAdmin 兼容 1/'ADMIN'（阶段二与 architect 定稿） |
+| `frontend/src/layouts/AdminLayout.vue` | 208px 白底侧栏（Logo 占位+5 菜单 44px，激活=主色文字+浅主色底+左 3px 竖条，官方单色线性图标）；56px 顶栏面包屑+管理员下拉（退出）；浅灰内容区 padding24 |
+| `frontend/src/views/admin/{Dashboard,CategoryManage,ProductManage,OrderManage,UserManage}.vue` | 5 占位视图：页面标题 + EmptyState「该页面将在后续阶段实现」 |
+| `frontend/src/components/EmptyState.vue` | prop description（默认文案）+ 可选 image（A4 到位替换）+ 按钮插槽；内置单色线稿 |
+| `frontend/src/components/OrderStatusTag.vue` | 0/10/20/30/40 → §2.2 五色 class，前后台统一；large 变体 |
+| `frontend/src/components/PageTable.vue` | 筛选条（内置查询/重置）+ el-table + 分页壳；v-model:page/size；对齐 {records,total,page,size} |
+| `frontend/public/assets/{brand,products,empty}/` | 目录 + README 约定 + .gitkeep；brand/favicon.svg 单主色占位 |
+
+## 2. 已执行自测（免申请项）
+
+| # | 项目 | 方法 | 结果 |
+|---|---|---|---|
+| 1 | npm install | `npm install --no-audit --no-fund`（一次成功，未触发网络重试） | ✅ 85 包；版本实测 vue 3.5.47 / vue-router 4.6.5 / pinia 2.3.1 / element-plus 2.8.8 / axios 1.22.0 / vite 6.4.6 / plugin-vue 5.2.4 / icons-vue 2.3.2 |
+| 2 | esbuild 二进制（install-scripts 警告排查） | `node node_modules/esbuild/bin/esbuild --version` | ✅ 0.25.12 正常，postinstall 未执行不影响 |
+| 3 | 10 个 .vue 静态编译 | vue/compiler-sfc parse+compileScript+compileTemplate | ✅ ALL OK（App/AdminLayout/3 组件/5 后台占位页） |
+| 4 | 6 个 .js 语法 | `node --check` | ✅ main/http/auth/router/user/vite.config 全过 |
+| 5 | 商品图文件名契约 | grep schema.sql image_url | ✅ 8 个文件名与 README 约定一致 |
+| 6 | 共享契约对齐 | 与 dev-2 send_message 逐条确认 | ✅ 令牌名/Result 不剥壳/setLogin 签名/EmptyState prop=description/路由路径 |
+
+## 2.1 统一构建（dev-2 视图交付后）
+
+| # | 项目 | 方法 | 结果 |
+|---|---|---|---|
+| 7 | 统一构建 | `npm run build`（免申请） | ✅ 通过：1533 模块，6.23s；dev-2 边界 12 文件零集成问题 |
+| 8 | 包体拆分 | vite.config.js manualChunks（element-plus / vue-vendor） | ✅ index 9.9kB / vue-vendor 116kB / element-plus 828kB（组件库全量引入固有体积，>500kB 警告仅提示，未改限额掩盖） |
+| 9 | public 素材目录随构建复制 | 检查 dist/assets/ | ✅ brand/empty/products 三目录在产物中 |
+| 10 | auth.js 注释口径 | dev-2 提醒 → 统一为 data{token,userInfo{...}} | ✅ 已修，与 setLogin 契约一致 |
+
+## 2.2 白盒静态交叉检查（全 frontend/src，含 dev-2 边界，只读）
+
+| # | 项目 | 方法 | 结果 |
+|---|---|---|---|
+| 11 | console.log/debug/info 残留 | grep 全 src | ✅ 零命中 |
+| 12 | linear-gradient / radial-gradient | grep 全 src | ✅ 零命中 |
+| 13 | 页面私自彩色值 | grep hex 色值（*.vue/*.css/*.js） | ✅ 49 处命中全部位于 tokens.css（令牌与状态色定义处），页面零私彩 |
+| 14 | Login.vue ↔ user store 契约 | 只读核对 | ✅ setLogin({token,userInfo}) 签名一致；redirect 回跳带防开放重定向；userInfo 兜底 data.user 为阶段二防御 |
+
+## 3. 待执行（依赖审批）
+- [ ] 【调试申请】resource-mgr（5173 dev server + 浏览器，与 dev-2 串行，≤15 分钟）→ 批准 DQ 后验证：
+  - /login 按令牌渲染（单主色 #3D6B99、无渐变）
+  - / 首页外壳 + 分类标签 + 商品卡片栅格（占位数据）
+  - /admin 未登录被守卫拦截跳 /login?redirect=/admin
+  - 令牌色值抽查（无渐变/无自定义彩色）
+- [ ] 结束发【释放】DQ-xxxx
+- [ ] 交 tester 验收，抄送 lead
+
+## 4. 遗留与备注
+
+- favicon / Logo / 空态插画为占位，artist 素材经 designer 确认后由 dev-3 入位（不阻塞）。
+- role 口径（数字 1 vs 字符串 'ADMIN'）阶段二前需 architect 定稿，当前 store 双兼容。
+- 无 console.log 残留；注释简体中文；未 git commit（lead 统一提交）。

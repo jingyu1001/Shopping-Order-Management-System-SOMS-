@@ -29,3 +29,10 @@ desktop.ini
 uploads/tmp/
 *.blend1
 __pycache__/
+
+# 素材过程稿（废稿/原图/候选，不入仓库；最终素材与许可记录入仓库）
+assets/_raw/
+assets/_rejected/
+assets/_cand/
+.tools/_cand/
+.tools/_raw/

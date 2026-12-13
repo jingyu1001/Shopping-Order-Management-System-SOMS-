@@ -1,0 +1,150 @@
+<script setup>
+// ==========================================================================
+// P02 注册页（布局设计 v1.0 §5 P02 / 线框 register.html，dev-2 边界）
+// 与登录页同构：浅灰底全屏居中 400px 白卡片，独立极简页不套 FrontLayout。
+// 阶段一：静态结构 + 即时表单校验 + 预留接口调用（后端 POST /api/auth/register 阶段二实现）。
+// 用户名重复等由后端 400 提示（拦截器统一 ElMessage），不做 mock 成功。
+// ==========================================================================
+import { reactive, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import { register } from '@/api/auth'
+import '@/assets/styles/front.css'
+
+const router = useRouter()
+
+const formRef = ref(null)
+const loading = ref(false)
+const form = reactive({ username: '', password: '', confirmPassword: '', nickname: '' })
+
+// 即时校验规则（布局 P02：用户名 4~20 位字母数字下划线；密码 6~20 位；两次一致；昵称可选）
+const rules = {
+  username: [
+    { required: true, message: '请输入用户名', trigger: 'blur' },
+    {
+      pattern: /^[A-Za-z0-9_]{4,20}$/,
+      message: '4~20 位字母、数字、下划线',
+      trigger: 'blur'
+    }
+  ],
+  password: [
+    { required: true, message: '请输入密码', trigger: 'blur' },
+    { min: 6, max: 20, message: '密码长度 6~20 位', trigger: 'blur' }
+  ],
+  confirmPassword: [
+    { required: true, message: '请再次输入密码', trigger: 'blur' },
+    {
+      validator: (rule, value, callback) => {
+        if (value !== form.password) {
+          callback(new Error('两次输入的密码不一致'))
+        } else {
+          callback()
+        }
+      },
+      trigger: 'blur'
+    }
+  ],
+  // 昵称可选：schema.sql user.nickname VARCHAR(30)
+  nickname: [{ max: 30, message: '昵称不超过 30 字', trigger: 'blur' }]
+}
+
+// 即时校验：密码变化时，若确认密码已填则联动重校验
+watch(
+  () => form.password,
+  () => {
+    if (form.confirmPassword && formRef.value) {
+      formRef.value.validateField('confirmPassword').catch(() => {})
+    }
+  }
+)
+
+// 提交：校验通过 → 调注册接口 → 成功提示并跳登录页（布局 P02）
+async function onSubmit() {
+  if (!formRef.value) return
+  try {
+    await formRef.value.validate()
+  } catch {
+    return // 校验失败：表单已内联红字提示
+  }
+  loading.value = true
+  try {
+    const payload = { username: form.username.trim(), password: form.password }
+    if (form.nickname.trim()) {
+      payload.nickname = form.nickname.trim()
+    }
+    await register(payload)
+    ElMessage.success('注册成功，请登录')
+    router.push('/login')
+  } catch {
+    // 失败提示已由 http.js 拦截器统一处理（用户名重复等后端 400 msg），不重复弹错；
+    // 阶段一后端未实现，调用必然失败，属预期行为，不做 mock 成功
+  } finally {
+    loading.value = false
+  }
+}
+</script>
+
+<template>
+  <div class="auth-page">
+    <div class="auth-card">
+      <!-- Logo 占位文字：素材 A1 到位后替换为 <img src="/assets/brand/logo.svg"> -->
+      <div class="auth-brand">
+        <div class="mark">SOMS</div>
+        <div class="sub">购物订单管理系统</div>
+      </div>
+      <h1 class="auth-title">注册 SOMS</h1>
+
+      <el-form
+        ref="formRef"
+        :model="form"
+        :rules="rules"
+        label-position="top"
+        @submit.prevent="onSubmit"
+      >
+        <el-form-item label="用户名" prop="username">
+          <el-input
+            v-model="form.username"
+            placeholder="4~20 位字母、数字、下划线"
+            maxlength="20"
+            autocomplete="username"
+          />
+        </el-form-item>
+        <el-form-item label="密码" prop="password">
+          <el-input
+            v-model="form.password"
+            type="password"
+            show-password
+            placeholder="6~20 位"
+            maxlength="20"
+            autocomplete="new-password"
+          />
+        </el-form-item>
+        <el-form-item label="确认密码" prop="confirmPassword">
+          <el-input
+            v-model="form.confirmPassword"
+            type="password"
+            show-password
+            placeholder="再次输入密码"
+            maxlength="20"
+            autocomplete="new-password"
+          />
+        </el-form-item>
+        <el-form-item label="昵称（可选）" prop="nickname">
+          <el-input v-model="form.nickname" placeholder="怎么称呼你？" maxlength="30" />
+        </el-form-item>
+        <!-- 通栏主按钮「注 册」 -->
+        <el-button
+          class="auth-submit"
+          type="primary"
+          size="large"
+          native-type="submit"
+          :loading="loading"
+        >
+          注 册
+        </el-button>
+      </el-form>
+
+      <div class="auth-foot">已有账号？<router-link to="/login">去登录</router-link></div>
+    </div>
+  </div>
+</template>

@@ -1,0 +1,8 @@
+{
+  // 主人指定前端 IDE 为 VSCode；打开 frontend/ 后按提示安装推荐扩展（架构设计 §3 验收项）
+  "recommendations": [
+    "Vue.volar",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode"
+  ]
+}

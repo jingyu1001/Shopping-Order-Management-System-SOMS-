@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
+  <!-- SOMS 空态·搜索无结果：单色线稿放大镜+问号，灰 #98A1AE。自绘原创 -->
+  <g fill="none" stroke="#98A1AE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="70" cy="55" r="26"/>
+    <path d="M89 74 L108 93"/>
+    <path d="M63 50 a7 7 0 1 1 10.5 6 q-3.5 2 -3.5 5"/>
+  </g>
+  <circle cx="70" cy="66" r="2.2" fill="#98A1AE"/>
+</svg>

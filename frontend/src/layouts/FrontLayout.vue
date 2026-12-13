@@ -1,0 +1,289 @@
+<script setup>
+// ==========================================================================
+// 前台外壳 FrontLayout（布局设计 v1.0 §3.1，dev-2 边界）
+// 结构：64px 白底吸顶顶栏 + 1200px 居中容器 router-view + 单行灰字底栏。
+// 登录/注册页不套本外壳（独立极简页，路由由 dev-3 定义）。
+// 阶段一：购物车徽标静态 0、分类下拉取种子常量；登录态读 user store（阶段二生效）。
+// ==========================================================================
+import { ref, computed, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import { ArrowDown } from '@element-plus/icons-vue' // 仅下拉箭头（架构 §2 裁定用途内）
+import { useUserStore } from '@/stores/user'
+import { SEED_CATEGORIES } from '@/views/front/home-seeds'
+
+const route = useRoute()
+const router = useRouter()
+const userStore = useUserStore()
+
+// 搜索关键词：回车/点「搜索」触发 FR-04，跳首页带 keyword（分类与搜索可叠加）
+const keyword = ref('')
+// 搜索框回显路由上的 keyword（首页结果提示行同源）
+watch(
+  () => route.query.keyword,
+  (v) => {
+    keyword.value = typeof v === 'string' ? v : ''
+  },
+  { immediate: true }
+)
+
+// TODO 阶段二：购物车徽标接 cart store 真实数量；阶段一静态 0（任务单 §2.1）
+const cartCount = ref(0)
+
+// 登录态与角色（getter 由 dev-3 user store 提供，兼容 role 数字/字符串两种口径）
+const isLogin = computed(() => userStore.isLoggedIn)
+const displayName = computed(() => userStore.nickname || '用户')
+const isAdmin = computed(() => userStore.isAdmin)
+// 首页导航激活态
+const homeActive = computed(() => route.path === '/')
+
+// 搜索：跳首页带 keyword（空关键词则清掉参数）
+function onSearch() {
+  const kw = keyword.value.trim()
+  router.push({ path: '/', query: kw ? { keyword: kw } : {} })
+}
+
+// 分类下拉：点击跳首页带 categoryId（布局 §3.1；阶段一首页用种子本地过滤）
+// TODO 阶段二：分类数据改 GET /api/categories
+function onCategory(id) {
+  router.push({ path: '/', query: { categoryId: String(id) } })
+}
+
+// 用户菜单命令：个人中心 / 我的订单 / 进入后台（仅管理员）/ 退出登录
+function onUserCommand(cmd) {
+  if (cmd === 'logout') {
+    userStore.logout() // 退出 = 前端清 token（架构 §7.5）
+    ElMessage.success('已退出登录')
+    router.push('/')
+  } else if (cmd === 'profile') {
+    router.push('/profile')
+  } else if (cmd === 'orders') {
+    router.push('/orders')
+  } else if (cmd === 'admin') {
+    router.push('/admin')
+  }
+}
+</script>
+
+<template>
+  <div class="front-shell">
+    <!-- 顶栏：64px 白底吸顶，下边框 1px -->
+    <header class="front-header">
+      <div class="front-container header-inner">
+        <!-- Logo 占位文字：素材 A1 到位后替换为 <img src="/assets/brand/logo.svg">（高 28px，artist→designer→dev-3 入位） -->
+        <router-link to="/" class="logo">
+          <span class="mark">SOMS</span>
+          <span class="sub">购物订单管理系统</span>
+        </router-link>
+
+        <!-- 导航：首页链接 + 分类下拉（占位数据取种子常量） -->
+        <nav class="front-nav">
+          <router-link to="/" :class="{ on: homeActive }">首页</router-link>
+          <el-dropdown trigger="click" @command="onCategory">
+            <span class="nav-drop">
+              分类<el-icon class="el-icon--right"><ArrowDown /></el-icon>
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item v-for="c in SEED_CATEGORIES" :key="c.id" :command="c.id">
+                  {{ c.name }}
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </nav>
+
+        <!-- 搜索框：宽 240px（§2.5），回车触发 FR-04 -->
+        <div class="front-search">
+          <el-input
+            v-model="keyword"
+            placeholder="搜索商品名称"
+            clearable
+            @keyup.enter="onSearch"
+            @clear="onSearch"
+          />
+          <el-button @click="onSearch">搜索</el-button>
+        </div>
+
+        <!-- 购物车入口：文字 + 主色小圆点徽标（阶段一静态 0） -->
+        <router-link to="/cart" class="front-cart">
+          购物车<span class="badge">{{ cartCount }}</span>
+        </router-link>
+
+        <!-- 用户菜单：未登录「登录 / 注册」链接；已登录昵称下拉 -->
+        <div class="front-user">
+          <template v-if="!isLogin">
+            <router-link to="/login">登录</router-link>
+            <span class="sep">/</span>
+            <router-link to="/register">注册</router-link>
+          </template>
+          <el-dropdown v-else trigger="click" @command="onUserCommand">
+            <span class="nav-drop">
+              {{ displayName }}<el-icon class="el-icon--right"><ArrowDown /></el-icon>
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="profile">个人中心</el-dropdown-item>
+                <el-dropdown-item command="orders">我的订单</el-dropdown-item>
+                <!-- 管理员登录前台时额外显示「进入后台」（布局 §3.1） -->
+                <el-dropdown-item v-if="isAdmin" command="admin" divided>进入后台</el-dropdown-item>
+                <el-dropdown-item command="logout" divided>退出登录</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
+      </div>
+    </header>
+
+    <!-- 内容区：1200px 居中容器，页面上下留白 24~48（§2.4/§2.5） -->
+    <main class="front-container front-main">
+      <router-view />
+    </main>
+
+    <!-- 底栏：单行灰字，无链接堆砌、无多列导航（布局 §3.1） -->
+    <footer class="front-footer">SOMS 购物订单管理系统 · 软件工程实训项目二 © 2026</footer>
+  </div>
+</template>
+
+<style scoped>
+/* 外壳：浅灰底，flex 纵向布局让底栏贴底（短页面不留大空白） */
+.front-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+/* 顶栏：64px 白底吸顶（§2.5） */
+.front-header {
+  height: var(--front-header-h);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* 内容容器：max 1200px 居中，左右 padding 24px（§2.5） */
+.front-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: 100%;
+}
+
+/* Logo 占位文字（素材 A1 到位后换图片） */
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+.logo .mark {
+  color: var(--color-primary);
+  font-size: var(--font-size-lg); /* 20px，线框 22px 的令牌化取值（§9.6 ±4px 容差） */
+  letter-spacing: 1px;
+}
+.logo .sub {
+  font-size: var(--font-size-xs);
+  color: var(--text-placeholder);
+  font-weight: 400;
+}
+
+/* 导航：首页链接激活态主色 600 */
+.front-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-base);
+}
+.front-nav a {
+  color: var(--text-primary);
+}
+.front-nav a.on {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.nav-drop {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  outline: none;
+}
+
+/* 搜索框：240px（任务单/§2.5），输入框与按钮拼接 */
+.front-search {
+  display: flex;
+  width: 240px;
+  margin-left: auto;
+}
+.front-search :deep(.el-input__wrapper) {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+.front-search .el-button {
+  margin-left: -1px;
+  border-left: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* 购物车入口 + 主色小圆点徽标（白字取 --bg-surface 令牌，不私自定义彩色） */
+.front-cart {
+  position: relative;
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+}
+.front-cart .badge {
+  position: absolute;
+  top: -8px;
+  right: -14px;
+  background: var(--color-primary);
+  color: var(--bg-surface);
+  font-size: var(--font-size-xs);
+  min-width: 16px;
+  height: 16px;
+  border-radius: var(--radius-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-1);
+}
+
+/* 用户区：未登录「登录 / 注册」文字链接 */
+.front-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+}
+.front-user .sep {
+  color: var(--text-placeholder);
+}
+
+/* 内容区：页面上下留白 24 / 48（§2.4） */
+.front-main {
+  flex: 1;
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-7);
+}
+
+/* 底栏：白底上边框，单行灰字，高约 80px（§2.5） */
+.front-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  padding: var(--space-6) 0;
+  text-align: center;
+  color: var(--text-placeholder);
+  font-size: var(--font-size-xs);
+}
+</style>

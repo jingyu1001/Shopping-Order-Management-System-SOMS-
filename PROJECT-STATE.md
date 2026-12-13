@@ -61,9 +61,12 @@
 - [x] **开新会话**验证识图（2026-12-13 vision-1 用 qwen3.8-omni-flash 实测成功，需求权威文本 `.tools/requirements-vision.md`；注意：旧 OCR 文件不存在，以识图版为准）
 - [x] git 仓库初始化 + 远端合并（远端仅 README，main 已跟踪 origin/main）
 - [x] 团队章程 + 任务板（docs/team/）；团队已组建：architect/designer/artist/dev-1/dev-2/dev-3/tester/resource-mgr/vision-1
-- [ ] 阶段一：架构 + UML + 布局设计（architect 进行中）
-- [ ] 阶段一：脚手架 + 测试 + 汇报（待架构/布局完成）
-- ⚠️ 作业图中无评分标准/截止时间，需主人向老师确认
+- [x] 阶段一设计：需求分析 v1.1 + 架构 v1.1 + 六张 UML（vision 核验 6/6 PASS，含勘误留痕）+ schema.sql + 报告模板解析（architect 交付，lead 评审 PASS；发货提前阶段三裁定 CR-02 已落文档）
+- [x] 布局设计 v1.0（designer，lead 评审通过：单主色 #3D6B99、14 页+2 外壳）；线框稿+素材清单制作中
+- [x] 小组讨论记录汇编启动（docs/team/小组讨论记录.md，D-01~08，必交物）
+- [x] 三份程序员任务单已拟（docs/tasks/阶段一_任务单_dev-1/2/3 + 总览与文件边界），**待设计师正式上传布局后分派**
+- [ ] 阶段一：脚手架实现 + 测试 + 汇报（等分派）
+- ⚠️ 待主人确认：① 评分标准/截止时间/提交格式（作业图缺失，问老师）；② 报告实名信息（姓名/学号/班级/组长/小组编号；作业 6 人 vs 模板 5 人，按实际扩行）；③ 个人小结签名形式
 
 ## 6.1 新会话总监开工清单（按序）
 1. 读本文件 + `.tools/requirements-ocr.txt`
@@ -80,3 +83,9 @@
 - 后端 JDK 21 + Spring Boot 3.x + MyBatis-Plus（JAVA_HOME 已指向 JDK21，弃用 JDK8 方案）
 - **IDE（主人指定）**：Java 后端用 IntelliJ IDEA（标准 Maven 工程直接 Open backend/）；前端 HTML/JS/CSS/Vue3 用 VSCode（frontend/ 附 .vscode 推荐配置）
 - 所有文档用简体中文
+
+## 8. 环境坑备忘（实测）
+- **JaCoCo agent destfile 不支持中文路径**（工作区含中文与全角括号）：dev-1 对照实验实锤，exec 文件改存 `${user.home}/.soms-build/`，HTML 报告仍在 backend/target/site/jacoco/；pom 内有注释，复跑 mvn test 可重建。
+- PowerShell 调 mysql.exe 参数用等号形式（--host= --user= --password=），-h127.0.0.1 连写会被解析错。
+- PATH 默认 java 是 1.8，运行 jar/构建一律确认 JAVA_HOME（JDK21）或用全路径。
+- 外网（github/maven/npm）偶发 connection reset：重试 2-3 次通常成功。
