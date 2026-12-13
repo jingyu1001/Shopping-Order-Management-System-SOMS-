@@ -3,18 +3,19 @@
 // 前台外壳 FrontLayout（布局设计 v1.0 §3.1，dev-2 边界）
 // 结构：64px 白底吸顶顶栏 + 1200px 居中容器 router-view + 单行灰字底栏。
 // 登录/注册页不套本外壳（独立极简页，路由由 dev-3 定义）。
-// 阶段一：购物车徽标静态 0、分类下拉取种子常量；登录态读 user store（阶段二生效）。
+// 阶段二：分类下拉接 GET /api/categories；购物车徽标恒 0（阶段三接 cart）；
+// 登录态/昵称/角色全部消费 user store（setUser 归一化，main.js 刷新自动 getMe 恢复）。
 // 修正记录（2026-12-13，lead/designer 线框修正同步）：
 //   1) 搜索按钮 flex:none + white-space:nowrap 保单行；输入框 flex:1 min-width:0；
 //   2) 容器 border-box：max-width 1200 含左右 padding 24 → 内容 1152 → 4 列 gap16 卡片 276px；
 //   3) Logo 素材 A1 已入位（dev-3），占位文字换 <img>（高 28px + 站名）。
 // ==========================================================================
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { ArrowDown } from '@element-plus/icons-vue' // 仅下拉箭头（架构 §2 裁定用途内）
 import { useUserStore } from '@/stores/user'
-import { SEED_CATEGORIES } from '@/views/front/home-seeds'
+import { getCategories } from '@/api/product'
 
 const route = useRoute()
 const router = useRouter()
@@ -31,8 +32,19 @@ watch(
   { immediate: true }
 )
 
-// TODO 阶段二：购物车徽标接 cart store 真实数量；阶段一静态 0（任务单 §2.1）
+// TODO 阶段三：购物车徽标接 cart store 真实数量；阶段二恒 0（任务单 §1.6）
 const cartCount = ref(0)
+
+// 分类下拉：阶段二接 GET /api/categories（契约 §2.1；失败容错空列表，不阻塞浏览）
+const categories = ref([])
+onMounted(async () => {
+  try {
+    const res = await getCategories()
+    categories.value = res.data || []
+  } catch {
+    // 拦截器已提示；下拉容错为空
+  }
+})
 
 // 登录态与角色（getter 由 dev-3 user store 提供，兼容 role 数字/字符串两种口径）
 const isLogin = computed(() => userStore.isLoggedIn)
@@ -80,7 +92,7 @@ function onUserCommand(cmd) {
           <span class="sub">购物订单管理系统</span>
         </router-link>
 
-        <!-- 导航：首页链接 + 分类下拉（占位数据取种子常量） -->
+        <!-- 导航：首页链接 + 分类下拉（真实分类 GET /api/categories） -->
         <nav class="front-nav">
           <router-link to="/" :class="{ on: homeActive }">首页</router-link>
           <el-dropdown trigger="click" @command="onCategory">
@@ -89,7 +101,7 @@ function onUserCommand(cmd) {
             </span>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item v-for="c in SEED_CATEGORIES" :key="c.id" :command="c.id">
+                <el-dropdown-item v-for="c in categories" :key="c.id" :command="c.id">
                   {{ c.name }}
                 </el-dropdown-item>
               </el-dropdown-menu>

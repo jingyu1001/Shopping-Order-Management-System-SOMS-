@@ -27,10 +27,11 @@ mybatis-plus:
   # 阶段二起少量自定义 SQL 的 XML 位置（当前无 XML，预留）
   mapper-locations: classpath*:/mapper/**/*.xml
 
-# JWT 占位配置（阶段二启用；secret 正式值须 ≥32 字符且不得入库/提交真实密钥）
+# JWT（阶段二启用，契约 §0.1 / R-02）：HS256，有效期 24h
 jwt:
-  secret: SOMS-DEV-PLACEHOLDER-SECRET-0123456789ABCDEF
-  expire: 86400000   # 有效期 24 小时（毫秒）
+  # 实训开发密钥，仅供本地实训；生产环境必须更换，经环境变量 SOMS_JWT_SECRET 注入，真实密钥不得入库
+  secret: ${SOMS_JWT_SECRET:oR8rfi+7GXVxuLAURYXe6EYUAES5v8bUpQp6SvjwJ8Q=}
+  expire-seconds: 86400
 
 logging:
   level:

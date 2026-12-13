@@ -8,9 +8,22 @@ import 'element-plus/dist/index.css'
 import './assets/tokens.css'
 import App from './App.vue'
 import router from './router'
+import { useUserStore } from './stores/user'
+import { getMe } from './api/auth'
 
 const app = createApp(App)
-app.use(createPinia()) // pinia 先于 router：路由守卫内要用 user store
+const pinia = createPinia()
+app.use(pinia) // pinia 先于 router：路由守卫内要用 user store
 app.use(router)
 app.use(ElementPlus, { locale: zhCn }) // 中文界面（布局 §1.5）
 app.mount('#app')
+
+// 刷新恢复（阶段二任务单 §1.3）：本地有 token 时首次调 /api/auth/me 校验并恢复用户信息。
+// 401 → http.js 拦截器自动清 token 跳 /login?redirect=；网络错误静默保留本地快照，
+// 后续接口调用会再次触发错误分流，不阻塞首屏渲染。
+const user = useUserStore(pinia)
+if (user.token) {
+  getMe()
+    .then((res) => user.setUser(res.data))
+    .catch(() => {})
+}

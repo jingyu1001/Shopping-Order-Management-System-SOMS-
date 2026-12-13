@@ -1,6 +1,8 @@
 <script setup>
 // 后台外壳（布局 §3.2）：208px 白底侧栏 + 56px 顶栏（面包屑+管理员下拉）+ 浅灰内容区 padding24
 // 激活菜单：主色文字 + 浅主色底 + 左 3px 主色竖条；图标用 Element Plus 官方线性单色图标（lead 已批）
+// 阶段二真实化：菜单激活态随路由、面包屑显示当前页真实标题（首项可点回仪表盘）、
+// 管理员昵称读 user store（/me 刷新恢复后自动更新）、退出登录清 token 跳登录页
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -64,7 +66,7 @@ function onCommand(command) {
       <!-- 顶栏：56px 白底，面包屑 + 管理员下拉（退出） -->
       <header class="admin-header">
         <el-breadcrumb separator="/">
-          <el-breadcrumb-item>后台</el-breadcrumb-item>
+          <el-breadcrumb-item :to="{ path: '/admin' }">后台</el-breadcrumb-item>
           <el-breadcrumb-item>{{ currentTitle }}</el-breadcrumb-item>
         </el-breadcrumb>
         <el-dropdown trigger="click" @command="onCommand">

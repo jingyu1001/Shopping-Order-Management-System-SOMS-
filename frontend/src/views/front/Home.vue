@@ -1,47 +1,71 @@
 <script setup>
 // ==========================================================================
-// P03 首页·商品列表（布局设计 v1.0 §5 P03 / 线框 home.html，dev-2 边界）
-// 阶段一：分类标签与商品均为本地种子常量（home-seeds.js，与 schema.sql 种子一致），
-//        分类/关键词在本地静态过滤，分页器静态 total=8；不做 banner/轮播/促销楼层。
-// TODO 阶段二：分类 GET /api/categories；商品 GET /api/products?page=&size=&categoryId=&keyword=
-//             （只展示上架商品；分页与后端 {records,total,page,size} 对齐，size 默认 12）
+// P03 首页·商品列表 —— 阶段二：接真实接口（契约 v1.0 §2.1/§2.2，dev-2 边界）
+// 分类 GET /api/categories；商品 GET /api/products?page&size=12&categoryId&keyword
+// （只返回上架商品由后端保证；分类不存在返回空 records，前端导航容错）
+// 分类与搜索可叠加；URL query 为唯一事实源；分页器真实 total；home-seeds.js 已删除。
 // ==========================================================================
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import EmptyState from '@/components/EmptyState.vue'
-import { SEED_CATEGORIES, SEED_PRODUCTS } from './home-seeds'
+import { getCategories, getProducts } from '@/api/product'
 
 const route = useRoute()
 const router = useRouter()
 
-// 分页器：阶段一静态 total=8（种子商品数），size 默认 12（布局 §6）
-// TODO 阶段二：total/page 接后端分页响应
-// 注意：page 必须先于下方 immediate watch 声明（回调在 setup 内同步执行，避免 TDZ）
+const categories = ref([])
+const products = ref([])
+const total = ref(0)
 const page = ref(1)
-const pageSize = 12
-const total = ref(8)
+const pageSize = 12 // 前台默认 12（布局 §6）
+const loading = ref(false)
+// 图片加载失败回退灰占位（布局 §6），按商品 id 记录
+const imgFailed = ref({})
 
-// 分类过滤：0=全部；与路由 query.categoryId 同步（顶栏分类下拉带参跳转，URL 为唯一事实源）
-const activeCategoryId = ref(0)
-watch(
-  () => route.query.categoryId,
-  (v) => {
-    const id = Number(v)
-    activeCategoryId.value = Number.isInteger(id) && id > 0 ? id : 0
-    page.value = 1
-  },
-  { immediate: true }
-)
-
-// 搜索关键词：来自路由 query.keyword（顶栏搜索框回车触发 FR-04）
+// 激活分类 / 关键词：取自路由 query（顶栏分类下拉与搜索框带参跳转）
+const activeCategoryId = computed(() => {
+  const id = Number(route.query.categoryId)
+  return Number.isInteger(id) && id > 0 ? id : 0
+})
 const keyword = computed(() =>
   typeof route.query.keyword === 'string' ? route.query.keyword.trim() : ''
 )
-watch(keyword, () => {
-  page.value = 1
-})
 
-// 点击分类标签：写回路由 query（保留 keyword，分类与搜索可叠加）
+// 结果提示行：搜索关键词回显 + 真实结果数（13px 次要色）
+const resultHint = computed(() =>
+  keyword.value ? `关键词「${keyword.value}」 · 共 ${total.value} 件结果` : ''
+)
+
+async function loadCategories() {
+  try {
+    const res = await getCategories()
+    categories.value = res.data || []
+  } catch {
+    // 拦截器已提示；分类行容错仅显示「全部」，不阻塞商品浏览
+  }
+}
+
+async function loadProducts() {
+  loading.value = true
+  try {
+    const params = { page: page.value, size: pageSize }
+    if (activeCategoryId.value) params.categoryId = activeCategoryId.value
+    if (keyword.value) params.keyword = keyword.value
+    const res = await getProducts(params)
+    const data = res.data || {}
+    products.value = data.records || []
+    total.value = data.total || 0
+    imgFailed.value = {}
+  } catch {
+    // 拦截器已按契约 msg 提示；列表置空展示空态
+    products.value = []
+    total.value = 0
+  } finally {
+    loading.value = false
+  }
+}
+
+// 分类标签点击：写回路由 query（保留 keyword，分类与搜索可叠加）
 function selectCategory(id) {
   const query = { ...route.query }
   if (id) {
@@ -52,24 +76,25 @@ function selectCategory(id) {
   router.push({ path: '/', query })
 }
 
-// 本地静态过滤（阶段一占位行为，参数语义与 GET /api/products 一致）
-const filteredProducts = computed(() =>
-  SEED_PRODUCTS.filter((p) => {
-    const okCategory = !activeCategoryId.value || p.categoryId === activeCategoryId.value
-    const okKeyword = !keyword.value || p.name.includes(keyword.value)
-    return okCategory && okKeyword
-  })
-)
+// query 变化：重置页码并加载（page>1 时由 page watch 触发加载，避免重复请求）
+watch([activeCategoryId, keyword], () => {
+  if (page.value !== 1) {
+    page.value = 1
+  } else {
+    loadProducts()
+  }
+})
+watch(page, () => loadProducts())
 
-// 结果提示行（可选，布局 P03）：搜索关键词回显 + 结果数，13px 次要色
-const resultHint = computed(() =>
-  keyword.value ? `关键词「${keyword.value}」 · 共 ${filteredProducts.value.length} 件结果` : ''
-)
+onMounted(() => {
+  loadCategories()
+  loadProducts()
+})
 </script>
 
 <template>
   <div class="home">
-    <!-- 分类标签行：「全部」+ 4 分类（阶段一静态种子；TODO 阶段二接 GET /api/categories） -->
+    <!-- 分类标签行：「全部」+ 真实分类（GET /api/categories，sortOrder 升序由后端保证） -->
     <div class="cat-row">
       <span
         class="cat-tag"
@@ -79,7 +104,7 @@ const resultHint = computed(() =>
         全部
       </span>
       <span
-        v-for="c in SEED_CATEGORIES"
+        v-for="c in categories"
         :key="c.id"
         class="cat-tag"
         :class="{ on: activeCategoryId === c.id }"
@@ -89,35 +114,44 @@ const resultHint = computed(() =>
       </span>
     </div>
 
-    <!-- 搜索回显 + 结果数 -->
+    <!-- 搜索回显 + 真实结果数 -->
     <p v-if="resultHint" class="result-hint">{{ resultHint }}</p>
 
-    <!-- 商品卡片栅格：4 列 gap16；整卡可点进详情；hover 一级阴影，不上浮不变色 -->
-    <div v-if="filteredProducts.length" class="grid-products">
-      <router-link
-        v-for="p in filteredProducts"
-        :key="p.id"
-        :to="`/product/${p.id}`"
-        class="product-card"
-      >
-        <!-- 方形灰色占位图（1:1）：素材 A3 到位后替换为 <img :src="p.imageUrl"> -->
-        <div class="img-placeholder ph-sq">暂无图片</div>
-        <div class="body">
-          <div class="name">{{ p.name }}</div>
-          <div class="price">
-            <span class="sym">¥</span><span class="num">{{ p.price.toFixed(2) }}</span>
+    <!-- 商品栅格：4 列 gap16；整卡可点进详情；hover 一级阴影不上浮；加载 v-loading -->
+    <div v-loading="loading" class="grid-wrap">
+      <div v-if="products.length" class="grid-products">
+        <router-link
+          v-for="p in products"
+          :key="p.id"
+          :to="`/product/${p.id}`"
+          class="product-card"
+        >
+          <!-- 商品图：imageUrl 空串或加载失败 → 灰色占位块（布局 §6） -->
+          <img
+            v-if="p.imageUrl && !imgFailed[p.id]"
+            :src="p.imageUrl"
+            :alt="p.name"
+            class="ph-sq card-img"
+            @error="imgFailed[p.id] = true"
+          />
+          <div v-else class="img-placeholder ph-sq">暂无图片</div>
+          <div class="body">
+            <div class="name">{{ p.name }}</div>
+            <div class="price">
+              <span class="sym">¥</span><span class="num">{{ p.price.toFixed(2) }}</span>
+            </div>
           </div>
-        </div>
-      </router-link>
+        </router-link>
+      </div>
+
+      <!-- 无结果空态：A4-3 插画 +「换个关键词试试」 -->
+      <div v-else-if="!loading" class="content-card">
+        <EmptyState description="换个关键词试试" image="/assets/empty/search.svg" />
+      </div>
     </div>
 
-    <!-- 无结果空态：插画 A4-3 已入位（dev-3，2026-12-13）；引导文案「换个关键词试试」 -->
-    <div v-else class="content-card">
-      <EmptyState description="换个关键词试试" image="/assets/empty/search.svg" />
-    </div>
-
-    <!-- 分页器 UI：底部居中，阶段一静态 total=8（TODO 阶段二接后端分页） -->
-    <div class="pager">
+    <!-- 分页器：真实 total（后端 {records,total,page,size}），底部居中 -->
+    <div v-if="total > 0" class="pager">
       <el-pagination
         v-model:current-page="page"
         :page-size="pageSize"
@@ -130,8 +164,7 @@ const resultHint = computed(() =>
 </template>
 
 <style scoped>
-/* 盒模型统一 border-box（index.html 无全局 reset）：
-   卡片宽度由栅格轨道决定：容器内容 1152px → (1152-3×16)/4 = 276px（§2.5，designer 线框修正同步） */
+/* 盒模型统一 border-box：容器内容 1152px → (1152-3×16)/4 = 276px 卡片（§2.5） */
 :where(.cat-tag, .product-card, .ph-sq) {
   box-sizing: border-box;
 }
@@ -167,6 +200,11 @@ const resultHint = computed(() =>
   margin: 0 0 var(--space-4);
 }
 
+/* 加载区最小高度：v-loading 有展示空间，空态不塌陷 */
+.grid-wrap {
+  min-height: 200px;
+}
+
 /* 商品栅格：4 列 gap16（1280 视口下仍 4 列，§2.5） */
 .grid-products {
   display: grid;
@@ -191,13 +229,18 @@ const resultHint = computed(() =>
   border-color: var(--color-primary-border);
 }
 
-/* 方形占位图（1:1）：卡片内去虚线边框，仅保留底部分隔线（线框 home.html） */
+/* 方形图区（1:1）：真实图 object-fit cover；占位块去虚线边框仅留底部分隔线 */
 .ph-sq {
   aspect-ratio: 1 / 1;
   width: 100%;
   border: none;
   border-bottom: 1px solid var(--divider);
   border-radius: 0;
+}
+.card-img {
+  display: block;
+  object-fit: cover;
+  background: var(--bg-surface);
 }
 
 /* 卡片文字区：名 14px 单行省略 + 价格主色（¥12px + 数字 20px/600，§2.3） */

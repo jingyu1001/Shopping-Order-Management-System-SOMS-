@@ -1,9 +1,9 @@
 <script setup>
 // ==========================================================================
-// P02 注册页（布局设计 v1.0 §5 P02 / 线框 register.html，dev-2 边界）
+// P02 注册页 —— 阶段二：接 POST /api/auth/register（契约 v1.0 §1.1，dev-2 边界）
 // 与登录页同构：浅灰底全屏居中 400px 白卡片，独立极简页不套 FrontLayout。
-// 阶段一：静态结构 + 即时表单校验 + 预留接口调用（后端 POST /api/auth/register 阶段二实现）。
-// 用户名重复等由后端 400 提示（拦截器统一 ElMessage），不做 mock 成功。
+// 请求体含 confirmPassword（契约必填）；昵称缺省/空串时后端取 username。
+// 注册成功不发 token：ElMessage 成功 → 跳 /login；后端 400 文案（「用户名已被注册」等）拦截器原样展示。
 // ==========================================================================
 import { reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
@@ -17,7 +17,7 @@ const formRef = ref(null)
 const loading = ref(false)
 const form = reactive({ username: '', password: '', confirmPassword: '', nickname: '' })
 
-// 即时校验规则（布局 P02：用户名 4~20 位字母数字下划线；密码 6~20 位；两次一致；昵称可选）
+// 即时校验规则（契约 §1.1：用户名 4~20 位字母数字下划线；密码 6~20 位；两次一致；昵称≤30 可选）
 const rules = {
   username: [
     { required: true, message: '请输入用户名', trigger: 'blur' },
@@ -44,7 +44,6 @@ const rules = {
       trigger: 'blur'
     }
   ],
-  // 昵称可选：schema.sql user.nickname VARCHAR(30)
   nickname: [{ max: 30, message: '昵称不超过 30 字', trigger: 'blur' }]
 }
 
@@ -58,7 +57,7 @@ watch(
   }
 )
 
-// 提交：校验通过 → 调注册接口 → 成功提示并跳登录页（布局 P02）
+// 提交：校验通过 → 注册（含 confirmPassword）→ 成功提示并跳登录页（不发 token）
 async function onSubmit() {
   if (!formRef.value) return
   try {
@@ -68,7 +67,12 @@ async function onSubmit() {
   }
   loading.value = true
   try {
-    const payload = { username: form.username.trim(), password: form.password }
+    // 契约 v1.0 §1.1：confirmPassword 必填；nickname 缺省/空串时后端取 username
+    const payload = {
+      username: form.username.trim(),
+      password: form.password,
+      confirmPassword: form.confirmPassword
+    }
     if (form.nickname.trim()) {
       payload.nickname = form.nickname.trim()
     }
@@ -76,8 +80,8 @@ async function onSubmit() {
     ElMessage.success('注册成功，请登录')
     router.push('/login')
   } catch {
-    // 失败提示已由 http.js 拦截器统一处理（用户名重复等后端 400 msg），不重复弹错；
-    // 阶段一后端未实现，调用必然失败，属预期行为，不做 mock 成功
+    // 失败提示已由 http.js 拦截器按契约 msg 原样展示（「用户名已被注册」/字段校验消息），
+    // 不重复弹错、不做 mock 成功
   } finally {
     loading.value = false
   }

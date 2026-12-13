@@ -114,7 +114,10 @@ const router = createRouter({
   routes
 })
 
-// 全局前置守卫（架构 §5：登录态 / ADMIN 角色）
+// 全局前置守卫（架构 §5：登录态 / ADMIN 角色；阶段二真实化）
+// 只消费 user store：requiresAuth 读 store.token（isLoggedIn），requiresAdmin 读 store.isAdmin
+// （role 已由 setUser 归一化为字符串，架构 v1.2 §7.1；守卫内禁止数值判断）
+// 刷新恢复：main.js 挂载后持 token 调 /api/auth/me 校验，401 由拦截器清 token 跳登录
 router.beforeEach((to) => {
   const user = useUserStore()
   // 后台：未登录 → 登录页；顾客误入 → 403 提示并跳首页（布局 §3.2）

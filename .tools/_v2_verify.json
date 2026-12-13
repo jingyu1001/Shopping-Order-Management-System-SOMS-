@@ -1,0 +1,162 @@
+{
+ "cup_pad_seam": {
+  "row_jump_max": 0.0,
+  "row_jump_at": 0,
+  "col_jump_max": 79.83,
+  "col_jump_at": 298,
+  "rowmed_min": 246.3,
+  "rowmed_max": 246.3,
+  "colmed_min": 65.3,
+  "colmed_max": 247.0,
+  "pad_color": "#F7F7F5",
+  "bottle_bottom_rows": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "uniq_bg_colors": 1
+ },
+ "kb_cand_leftedge": {
+  "dark_frac_col0_6": 45.1,
+  "y_span": [
+   100,
+   557
+  ],
+  "rows_with_dark_pct": 45.6
+ },
+ "kb_raw_leftedge": {
+  "dark_frac_col0_6": 30.2,
+  "y_span": [
+   600,
+   1514
+  ],
+  "rows_with_dark_pct": 30.2
+ },
+ "pb_leftband": {
+  "shadow_frac": 5.0,
+  "y_span": [
+   321,
+   390
+  ],
+  "col0_L_profile": [
+   251.0,
+   251.0,
+   251.0,
+   251.0,
+   200.3,
+   245.0,
+   248.0,
+   247.0,
+   244.0,
+   244.0
+  ],
+  "col8_L_profile": [
+   251.0,
+   250.0,
+   251.0,
+   252.0,
+   245.0,
+   246.0,
+   247.0,
+   244.0,
+   245.0,
+   244.0
+  ],
+  "col60_L_profile": [
+   251.0,
+   252.0,
+   252.0,
+   252.0,
+   252.0,
+   251.0,
+   201.3,
+   247.0,
+   245.0,
+   244.0
+  ]
+ },
+ "pb_raw_leftband": {
+  "shadow_frac": 0.0,
+  "topband_shadow_frac": 7.9
+ },
+ "pens_bottom": {
+  "dark_frac": 0.0,
+  "green_frac": 0.0,
+  "L_min": 205.3,
+  "L_med": 217.3,
+  "rowL": [
+   218.3,
+   218.3,
+   218.0,
+   217.3,
+   217.3,
+   217.3,
+   217.3,
+   217.0,
+   217.0,
+   216.3,
+   216.3,
+   216.3
+  ]
+ },
+ "pens_raw_bottom": {
+  "dark_frac": 6.6,
+  "L_med": 211.0
+ },
+ "org_edges": {
+  "top8_darkfrac": 1.4,
+  "bot8_darkfrac": 1.9,
+  "bot8_Lmin": 99.7,
+  "bot_rows_L": [
+   223.0,
+   223.0,
+   223.0,
+   223.0,
+   223.0,
+   223.0,
+   223.0,
+   223.0
+  ]
+ },
+ "org_raw_bottom": {
+  "darkfrac": 0.0,
+  "L_med": 220.3
+ },
+ "epd_edges": {
+  "left6_darkfrac": 0.0,
+  "right6_darkfrac": 0.0,
+  "top6_frac": 27.7,
+  "bot6_frac": 100.0,
+  "rowL_gradient": [
+   232.0,
+   230.2,
+   232.3,
+   233.3,
+   228.3,
+   220.3,
+   211.3,
+   211.0
+  ]
+ },
+ "coffb_bottom": {
+  "bot6_frac": 49.8,
+  "warm_pct": 21.27,
+  "rowL_gradient": [
+   189.0,
+   192.3,
+   193.0,
+   195.7,
+   199.3,
+   200.3,
+   204.3,
+   223.3
+  ]
+ }
+}

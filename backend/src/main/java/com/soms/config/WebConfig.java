@@ -1,18 +1,24 @@
 package com.soms.config;
 
+import com.soms.interceptor.JwtInterceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * Web 配置：CORS（架构 §9，开发期允许前端 dev server 两个来源）
- *
- * <p>阶段二在此注册 JwtInterceptor（本阶段不做认证拦截）。</p>
+ * Web 配置：CORS + JWT 拦截器注册（架构 §9，契约 §0）
  *
  * @author dev-1
  */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
+
+    private final JwtInterceptor jwtInterceptor;
+
+    public WebConfig(JwtInterceptor jwtInterceptor) {
+        this.jwtInterceptor = jwtInterceptor;
+    }
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
@@ -22,5 +28,11 @@ public class WebConfig implements WebMvcConfigurer {
                 .allowedHeaders("*")
                 .allowCredentials(true)
                 .maxAge(3600);
+    }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        // 拦截全部 /api/**；白名单在 JwtInterceptor 内部按路径+方法判定
+        registry.addInterceptor(jwtInterceptor).addPathPatterns("/api/**");
     }
 }

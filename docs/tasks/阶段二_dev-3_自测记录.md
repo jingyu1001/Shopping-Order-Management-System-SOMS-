@@ -1,0 +1,62 @@
+# 阶段二 · dev-3 自测记录（认证工程化 + 后台管理页）
+
+> 记录人：dev-3 ｜ 任务单：`docs/tasks/阶段二_任务单_dev-3_前端工程化与后台.md`
+> 依据：阶段二接口契约 v1.0（字段级）、架构 v1.2 §7.1、布局 §3.2/P11/P12
+> 状态：**进行中**（api/store/后台两页已落地，待 dev-2 视图齐后统一 build + DQ 自测）
+> 最后更新：2026-12-13
+
+## 1. 交付清单进度（任务单 §1）
+
+| # | 项 | 状态 | 说明 |
+|---|---|---|---|
+| 1 | http.js 认证启用 | ✅ | 阶段一已实现并沿用：Bearer 读 store.token；401→logout→/login?redirect=；其余 ElMessage(msg)+reject；网络友好提示 |
+| 2 | api 模块全量 | ✅ | auth.js（register/login/getMe）、product.js（getCategories/getProducts/getProductDetail）、admin/category.js（list/create/update/delete）、admin/product.js（list/get/create/update/updateStatus/delete）、user.js（getProfile/updateProfile/updatePassword）——字段/路径/错误语义严格按契约 v1.0 |
+| 3 | userStore 收敛 + /me 刷新恢复 | ✅ | setUser 唯一归一化点（1/'1'→ADMIN、0/'0'→CUSTOMER、字符串透传）；isAdmin getter 数值兼容已删（=role==='ADMIN'）；setLogin({token,user,userInfo}) 兼容契约形状与阶段一 dev-2 签名；main.js 挂载后持 token 调 getMe→setUser，401 拦截器清 token |
+| 4 | 守卫真实化 | ✅ | requiresAuth 读 store.isLoggedIn(token)、requiresAdmin 读 store.isAdmin（归一化字符串）；顾客入 /admin→403 提示跳 /；未登录→/login?redirect=；守卫内零数值判断 |
+| 5 | CategoryManage（P11） | ✅ | PageTable 壳全量不分页；列 ID/名/排序/商品数/创建时间/操作；新增/编辑对话框（名 1~30、排序 0~9999）；删除二次确认；400 引用拦截/重名文案拦截器原样展示 |
+| 6 | ProductManage（P12） | ✅ | 筛选（关键词≤50/分类/状态）+查询/重置；表格缩略图 48px（加载失败灰占位）/名/分类/价格右对齐两位小数/库存/Switch/创建时间/操作；Switch PUT status 幂等、失败不写值自动回滚；编辑回显走 GET /admin/products/{id}（含下架+description）；删除二次确认+订单引用拦截文案；分页 size=10 |
+| 7 | AdminLayout 真实化 | ✅ | 菜单激活随路由（既有）；面包屑当前页真实标题+首项可点回 /admin；昵称读 store（/me 恢复后自动更新）；退出清 token 跳登录 |
+| 8 | Dashboard/OrderManage/UserManage 占位保留 | ✅ | 未动（阶段四） |
+| 9 | 素材入位 | ⏳ | 商品图等 vision-2 核验+designer 核对闭环（仓库根 assets/products/ 当前为空，artist 重找中）；入位后自动显示，不阻塞 |
+
+## 2. 已执行自测（免申请项）
+
+| # | 项目 | 方法 | 结果 |
+|---|---|---|---|
+| 1 | 3 个改动 .vue 静态编译 | compiler-sfc parse+compileScript+compileTemplate | ✅ AdminLayout/CategoryManage/ProductManage 全过 |
+| 2 | 8 个 .js 语法 | node --check | ✅ main/user store/auth/product/user/admin×2/router 全过 |
+| 3 | 统一 build（第一次） | npm run build | ❌→✅ 集成问题：dev-2 Home.vue 旧文件引用 '@/api/catalog'（时序差）；知会后 dev-2 修正 import 为 '@/api/product'，复跑通过（6.42s，零集成问题） |
+| 5 | 统一 build（dev-2 五项修正后） | npm run build | ✅ 6.42s；home-seeds.js 删除零残留；chunk 口径与阶段一一致 |
+| 4 | 契约面同步 dev-2 | send_message 逐条 | ✅ 模块名/函数名/setLogin 双兼容/setUser 提供/http.js 不变 |
+
+## 3. DQ 自测预案（待 dev-1 交付后执行，与 dev-2 串行）
+
+后端状态（dev-1 同步）：阶段二接口预计 40~60 分钟交付；8080 当前空闲无常驻进程；库已就绪（schema v1.1、CR-04 在库、admin/demo 真实哈希、基线 2/4/8/1、无 SOMSTEST 残留）。
+
+- 启动方式（DQ 内由我启动，结束按 PID 停）：`C:\Users\ASUS\.jdks\ms-21.0.9\bin\java.exe -jar backend\target\soms-backend-0.1.0.jar`（勿用 PATH 默认 java 1.8）
+- 资源申请写清：5173 + 浏览器 + 8080（由我启动）+ MySQL 写（SOMSTEST 纪律）；≤15 分钟
+- **命名纪律（dev-1 提醒）**：注册用户名正则不含连字符 → 测试用户用 `SOMSTEST_xxx`（下划线）；分类/商品名可用 `SOMSTEST-` 前缀
+- 顺序：dev-2 先申请（其视图侧已就绪），释放后通知我 → 我申请 → 批准才启动
+- 自测清单（任务单 §2）：
+  1. admin/admin123 登录 → 跳 /admin（role=ADMIN 字符串）
+  2. 分类 CRUD：新增 SOMSTEST-分类 → 编辑改名/排序 → 重名 400 文案 → 删除（空分类成功；有商品分类 400 引用拦截文案原样）
+  3. 商品 CRUD：新增 SOMSTEST-商品（价格/库存/分类校验）→ 编辑回显（含 description、下架商品可查）→ 删除（无订单引用成功）
+  4. 上下架 Switch：即时生效、幂等（重复同状态 200）、失败回滚 UI（可断网模拟）
+  5. 顾客 demo 登录访问 /admin → 403 提示跳 /；顾客 token 调 /api/admin/** → 403「无管理员权限」
+  6. 未登录访问 /admin、/profile → /login?redirect=；伪造 token → 401 清 token 跳登录
+  7. 刷新恢复：登录后 F5 → /me 恢复昵称/角色
+  8. 颜色纪律复查：无渐变/无自定义彩色（截图像素分析复用阶段一方法）
+  9. 清理：删除 SOMSTEST_ 用户与 SOMSTEST- 分类/商品，恢复基线 2/4/8/1；停 5173/8080（按 PID）/浏览器 → 【释放】
+
+## 3.1 待执行
+
+- [x] dev-2 视图齐后统一 npm run build（✅ 6.42s）
+- [ ] dev-1 交付通知 → dev-2 DQ 释放 → 我申请 DQ 执行上述清单
+- [ ] 素材入位（vision-2+designer 闭环后）
+- [ ] 交 tester 抄送 lead
+
+## 4. 备注
+
+- 测试数据纪律：DQ 自测写库只用 SOMSTEST- 前缀，结束清理恢复基线（种子 2 用户/4 分类/8 商品/1 地址）。
+- role 口径：store 外零数值判断（守卫/AdminLayout/两管理页均只消费 store.isAdmin/userInfo）。
+- 不 git commit；注释简体中文；未引入清单外依赖。
