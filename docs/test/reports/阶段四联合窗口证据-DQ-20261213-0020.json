@@ -1,0 +1,62 @@
+﻿{
+    "dq":  "DQ-20261213-0020",
+    "startedAt":  "2026-12-13T18:21:11.9311797+08:00",
+    "steps":  [
+                  {
+                      "step":  "fixSeedStock",
+                      "from":  99,
+                      "to":  100,
+                      "scope":  "id=1 only"
+                  },
+                  {
+                      "step":  "baseline0",
+                      "counts":  "3,4,8,1,0,0,0",
+                      "customers":  2,
+                      "hash":  3,
+                      "stocks":  "100,50,200,300,150,80,500,120",
+                      "id284Hash":  "$2a$10$h/G.1Qe7ltTCCJdUGiU5I.osz1716PqXxeulsT/h0Ve.m9icDPpPu",
+                      "residue":  0,
+                      "expectedBaselineOk":  true
+                  },
+                  {
+                      "step":  "mvn",
+                      "tests":  "101/101",
+                      "jacocoPct":  96.06
+                  },
+                  {
+                      "step":  "backendApi",
+                      "exit":  1,
+                      "json":  "C:\\Users\\ASUS\\Desktop\\Shopping Order Management System（SOMS）\\docs\\test\\reports\\阶段四后端API测试结果-DQ-20261213-0020.json"
+                  },
+                  {
+                      "step":  "frontendCdp",
+                      "exit":  1,
+                      "json":  "C:\\Users\\ASUS\\Desktop\\Shopping Order Management System（SOMS）\\docs\\test\\reports\\阶段四前端集成测试结果-DQ-20261213-0020.json"
+                  },
+                  {
+                      "step":  "baseline1",
+                      "counts":  "3,4,8,1,0,0,0",
+                      "customers":  2,
+                      "hash":  3,
+                      "stocks":  "100,50,200,300,150,80,500,120",
+                      "id284Hash":  "$2a$10$h/G.1Qe7ltTCCJdUGiU5I.osz1716PqXxeulsT/h0Ve.m9icDPpPu",
+                      "residue":  0,
+                      "checks":  {
+                                     "countsEqual":  true,
+                                     "customersEqual":  true,
+                                     "hashEqual":  true,
+                                     "stocksSeed":  true,
+                                     "id284Intact":  true,
+                                     "residueZero":  true
+                                 }
+                  }
+              ],
+    "pass":  false,
+    "error":  "存在失败项（API exit=1 / FE exit=1），走缺陷单流程，详见结果 JSON",
+    "endedAt":  "2026-12-13T18:23:24.2292198+08:00",
+    "elapsedMinutes":  2.2,
+    "baselineOk":  true,
+    "apiExit":  1,
+    "feExit":  1,
+    "jacocoPct":  96.06
+}

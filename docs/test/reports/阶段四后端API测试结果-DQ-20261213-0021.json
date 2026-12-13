@@ -1,0 +1,519 @@
+{
+  "dq": "DQ-20261213-0021",
+  "kind": "阶段四后端API黑盒",
+  "base": "http://127.0.0.1:8080",
+  "run": "6060",
+  "user": "SOMSTEST_um6060",
+  "custId": 410,
+  "adminSampleId": 411,
+  "insertedProductId": 884,
+  "time": "2026-12-13T10:24:56.137Z",
+  "total": 22,
+  "pass": 22,
+  "fail": 0,
+  "b0": {
+    "users": 3,
+    "customers": 2,
+    "categories": 4,
+    "products": 8,
+    "addresses": 1,
+    "orders": 0,
+    "orderItems": 0,
+    "cartItems": 0,
+    "validHash": 3,
+    "stocks": "100,50,200,300,150,80,500,120",
+    "id284": "284|user|大鲸鱼|0|1|$2a$10$h/G.1Qe7ltTCCJdUGiU5I.osz1716PqXxeulsT/h0Ve.m9icDPpPu",
+    "somstestUsers": 0,
+    "somstestProducts": 0,
+    "somstestCategories": 0,
+    "somstestOrders": 0
+  },
+  "results": [
+    {
+      "id": "BASE0",
+      "name": "窗口初动态基线快照",
+      "pass": true,
+      "detail": {
+        "users": 3,
+        "customers": 2,
+        "categories": 4,
+        "products": 8,
+        "addresses": 1,
+        "orders": 0,
+        "orderItems": 0,
+        "cartItems": 0,
+        "validHash": 3,
+        "stocks": "100,50,200,300,150,80,500,120",
+        "id284": "284|user|大鲸鱼|0|1|$2a$10$h/G.1Qe7ltTCCJdUGiU5I.osz1716PqXxeulsT/h0Ve.m9icDPpPu",
+        "somstestUsers": 0,
+        "somstestProducts": 0,
+        "somstestCategories": 0,
+        "somstestOrders": 0
+      }
+    },
+    {
+      "id": "S1",
+      "name": "统计基线/空库边界（API↔独立 SQL，动态基线）",
+      "pass": true,
+      "detail": {
+        "api": {
+          "todayOrderCount": 0,
+          "todaySales": 0,
+          "totalOrderCount": 0,
+          "totalSales": 0,
+          "productCount": 8,
+          "userCount": 2,
+          "statusDistribution": [
+            {
+              "status": 0,
+              "count": 0
+            },
+            {
+              "status": 10,
+              "count": 0
+            },
+            {
+              "status": 20,
+              "count": 0
+            },
+            {
+              "status": 30,
+              "count": 0
+            },
+            {
+              "status": 40,
+              "count": 0
+            }
+          ]
+        },
+        "sql": {
+          "todayOrderCount": 0,
+          "todaySales": 0,
+          "totalOrderCount": 0,
+          "totalSales": 0,
+          "productCount": 8,
+          "userCount": 2,
+          "statusDistribution": [
+            {
+              "status": 0,
+              "count": 0
+            },
+            {
+              "status": 10,
+              "count": 0
+            },
+            {
+              "status": 20,
+              "count": 0
+            },
+            {
+              "status": 30,
+              "count": 0
+            },
+            {
+              "status": 40,
+              "count": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "SETUP",
+      "name": "SQL 管理员样本构造（role=1）",
+      "pass": true,
+      "detail": {
+        "adminSampleId": 411
+      }
+    },
+    {
+      "id": "SETUP",
+      "name": "SQL 下架商品样本构造（status=0）",
+      "pass": true,
+      "detail": {
+        "insertedProductId": 884
+      }
+    },
+    {
+      "id": "A01",
+      "name": "权限：无 token 401 / 顾客 403（契约 §0）",
+      "pass": true,
+      "detail": {
+        "noToken": 401,
+        "customer": 403
+      }
+    },
+    {
+      "id": "A02",
+      "name": "列表九字段/零哈希/排序/动态 total（契约 §1.1）",
+      "pass": true,
+      "detail": {
+        "total": 5,
+        "records": 5,
+        "sqlUsers": 5
+      }
+    },
+    {
+      "id": "A03",
+      "name": "keyword：trim≤20 / username OR nickname 模糊（含主人账号 TC-UM-011 搜索段）",
+      "pass": true,
+      "detail": {
+        "id284Hits": true,
+        "keyword21": 400,
+        "percentLiteral": 0
+      }
+    },
+    {
+      "id": "A04",
+      "name": "role/status 筛选与非法值 400（契约 §1.1）",
+      "pass": true,
+      "detail": {
+        "customer": 3,
+        "admin": 2,
+        "badRole": "角色值非法",
+        "badStatus": "状态值非法"
+      }
+    },
+    {
+      "id": "A05",
+      "name": "分页边界 page≥1 / size 1~50（契约 §1.1）",
+      "pass": true,
+      "detail": {
+        "page0": 400,
+        "size0": 400,
+        "size51": 400,
+        "page2": 2
+      }
+    },
+    {
+      "id": "A06",
+      "name": "禁用→登录 403→列表反映（TC-UM-002）",
+      "pass": true,
+      "detail": {
+        "login403": "账号已被禁用，请联系管理员",
+        "listStatus": 0,
+        "oldTokenStillValid": true
+      }
+    },
+    {
+      "id": "A07",
+      "name": "启用恢复→登录 200（TC-UM-003）",
+      "pass": true,
+      "detail": {
+        "login": 200
+      }
+    },
+    {
+      "id": "A08",
+      "name": "守卫链按序：id 非法/404/管理员目标/幂等（TC-UM-004/005）",
+      "pass": true,
+      "detail": {
+        "invalidId": 400,
+        "notFound": 404,
+        "adminTarget": 400,
+        "self": 400,
+        "idempotent": true,
+        "adminStatus": 1
+      }
+    },
+    {
+      "id": "A09",
+      "name": "其他管理员样本禁用/启用均拒+登录仍可用（TC-UM-006）",
+      "pass": true,
+      "detail": {
+        "login": "ok",
+        "disabled": 400,
+        "enabled": 400
+      }
+    },
+    {
+      "id": "A10",
+      "name": "DELETE 不提供：探针仅记录+用户仍在（契约硬边界）",
+      "pass": true,
+      "detail": {
+        "probeHttp": 200,
+        "probeCode": 500,
+        "probeMsg": "服务器繁忙，请稍后重试",
+        "stillExists": 1
+      }
+    },
+    {
+      "id": "A11",
+      "name": "id=284 主人账号：列表/筛选可见且零写操作（TC-UM-011 搜索段）",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "role": "CUSTOMER",
+        "status": 1,
+        "snapshot": "一致"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "SQL 造数订单（0/10/20/30/40 + 昨下单今支付反例）",
+      "pass": true,
+      "detail": {
+        "inserted": 6,
+        "orderNos": [
+          "SOMSTEST-STAT6060-00",
+          "SOMSTEST-STAT6060-10",
+          "SOMSTEST-STAT6060-20",
+          "SOMSTEST-STAT6060-30",
+          "SOMSTEST-STAT6060-40",
+          "SOMSTEST-STAT6060-yx"
+        ]
+      }
+    },
+    {
+      "id": "S3",
+      "name": "统计七字段造数同时点对账（API↔SQL 全等，TC-STAT-008）",
+      "pass": true,
+      "detail": {
+        "api": {
+          "todayOrderCount": 5,
+          "todaySales": 99.99,
+          "totalOrderCount": 6,
+          "totalSales": 166.65,
+          "productCount": 9,
+          "userCount": 3,
+          "statusDistribution": [
+            {
+              "status": 0,
+              "count": 1
+            },
+            {
+              "status": 10,
+              "count": 1
+            },
+            {
+              "status": 20,
+              "count": 2
+            },
+            {
+              "status": 30,
+              "count": 1
+            },
+            {
+              "status": 40,
+              "count": 1
+            }
+          ]
+        },
+        "sql": {
+          "todayOrderCount": 5,
+          "todaySales": 99.99,
+          "totalOrderCount": 6,
+          "totalSales": 166.65,
+          "productCount": 9,
+          "userCount": 3,
+          "statusDistribution": [
+            {
+              "status": 0,
+              "count": 1
+            },
+            {
+              "status": 10,
+              "count": 1
+            },
+            {
+              "status": 20,
+              "count": 2
+            },
+            {
+              "status": 30,
+              "count": 1
+            },
+            {
+              "status": 40,
+              "count": 1
+            }
+          ]
+        },
+        "todayAll": 166.65,
+        "excluded": 66.66
+      }
+    },
+    {
+      "id": "S4",
+      "name": "时间轴反例：昨下单今支付不计今日销售额、计累计（契约 §2.1 定稿）",
+      "pass": true,
+      "detail": {
+        "todaySales": 99.99,
+        "totalSales": 166.65,
+        "crossDayPaid": 66.66,
+        "pastSales": 66.66
+      }
+    },
+    {
+      "id": "S5",
+      "name": "userCount 仅 CUSTOMER（不含管理员）/productCount 含下架（契约 §2.1）",
+      "pass": true,
+      "detail": {
+        "userCount": 3,
+        "role1": 2,
+        "totalUsers": 5,
+        "productCount": 9
+      }
+    },
+    {
+      "id": "C1",
+      "name": "级联清理（仅 SOMSTEST 双前缀+本窗口订单前缀）",
+      "pass": true,
+      "detail": {
+        "cleanupRows": [
+          "stat_orders_item",
+          "stat_orders",
+          "stat_product",
+          "stat_category",
+          "test_cart",
+          "test_addr",
+          "test_user"
+        ],
+        "residue": {
+          "users": 0,
+          "products": 0,
+          "categories": 0,
+          "orders": 0
+        }
+      }
+    },
+    {
+      "id": "S6",
+      "name": "清理后统计复归动态基线（TC-STAT-010）",
+      "pass": true,
+      "detail": {
+        "api": {
+          "todayOrderCount": 0,
+          "todaySales": 0,
+          "totalOrderCount": 0,
+          "totalSales": 0,
+          "productCount": 8,
+          "userCount": 2,
+          "statusDistribution": [
+            {
+              "status": 0,
+              "count": 0
+            },
+            {
+              "status": 10,
+              "count": 0
+            },
+            {
+              "status": 20,
+              "count": 0
+            },
+            {
+              "status": 30,
+              "count": 0
+            },
+            {
+              "status": 40,
+              "count": 0
+            }
+          ]
+        },
+        "sql": {
+          "todayOrderCount": 0,
+          "todaySales": 0,
+          "totalOrderCount": 0,
+          "totalSales": 0,
+          "productCount": 8,
+          "userCount": 2,
+          "statusDistribution": [
+            {
+              "status": 0,
+              "count": 0
+            },
+            {
+              "status": 10,
+              "count": 0
+            },
+            {
+              "status": 20,
+              "count": 0
+            },
+            {
+              "status": 30,
+              "count": 0
+            },
+            {
+              "status": 40,
+              "count": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "name": "窗口末基线三重复核 + id=284 完整性（SM4-D01/TC-UM-011 收尾）",
+      "pass": true,
+      "detail": {
+        "b0": {
+          "users": 3,
+          "customers": 2,
+          "categories": 4,
+          "products": 8,
+          "addresses": 1,
+          "orders": 0,
+          "orderItems": 0,
+          "cartItems": 0,
+          "validHash": 3,
+          "stocks": "100,50,200,300,150,80,500,120",
+          "id284": "284|user|大鲸鱼|0|1|$2a$10$h/G.1Qe7ltTCCJdUGiU5I.osz1716PqXxeulsT/h0Ve.m9icDPpPu",
+          "somstestUsers": 0,
+          "somstestProducts": 0,
+          "somstestCategories": 0,
+          "somstestOrders": 0
+        },
+        "b1": {
+          "users": 3,
+          "customers": 2,
+          "categories": 4,
+          "products": 8,
+          "addresses": 1,
+          "orders": 0,
+          "orderItems": 0,
+          "cartItems": 0,
+          "validHash": 3,
+          "stocks": "100,50,200,300,150,80,500,120",
+          "id284": "284|user|大鲸鱼|0|1|$2a$10$h/G.1Qe7ltTCCJdUGiU5I.osz1716PqXxeulsT/h0Ve.m9icDPpPu",
+          "somstestUsers": 0,
+          "somstestProducts": 0,
+          "somstestCategories": 0,
+          "somstestOrders": 0
+        }
+      }
+    }
+  ],
+  "cleanupRows": [
+    [
+      "stat_orders_item",
+      ""
+    ],
+    [
+      "stat_orders",
+      ""
+    ],
+    [
+      "stat_product",
+      ""
+    ],
+    [
+      "stat_category",
+      ""
+    ],
+    [
+      "test_cart",
+      ""
+    ],
+    [
+      "test_addr",
+      ""
+    ],
+    [
+      "test_user",
+      ""
+    ]
+  ]
+}

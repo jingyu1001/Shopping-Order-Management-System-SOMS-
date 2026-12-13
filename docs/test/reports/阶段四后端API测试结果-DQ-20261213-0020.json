@@ -1,0 +1,36 @@
+{
+  "dq": "DQ-20261213-0020",
+  "kind": "阶段四后端API黑盒",
+  "fatal": true,
+  "total": 2,
+  "pass": 1,
+  "fail": 1,
+  "results": [
+    {
+      "id": "BASE0",
+      "name": "窗口初动态基线快照",
+      "pass": true,
+      "detail": {
+        "users": 3,
+        "customers": 2,
+        "categories": 4,
+        "products": 8,
+        "addresses": 1,
+        "orders": 0,
+        "orderItems": 0,
+        "cartItems": 0,
+        "validHash": 3,
+        "stocks": "100,50,200,300,150,80,500,120",
+        "id284": "284|user|大鲸鱼|0|1|$2a$10$h/G.1Qe7ltTCCJdUGiU5I.osz1716PqXxeulsT/h0Ve.m9icDPpPu"
+      }
+    },
+    {
+      "id": "FATAL",
+      "name": "执行异常",
+      "pass": false,
+      "detail": {
+        "error": "Error: 窗口初应无 SOMSTEST 残留/订单（dev-3 清理前提）：users=undefined products=undefined orders=0\n    at assert (file:///C:/Users/ASUS/Desktop/Shopping%20Order%20Management%20System%EF%BC%88SOMS%EF%BC%89/docs/test/scripts/%E9%98%B6%E6%AE%B5%E5%9B%9B_%E5%90%8E%E7%AB%AFAPI%E6%B5%8B%E8%AF%95.mjs:45:41)\n    at file:///C:/Users/ASUS/Desktop/Shopping%20Order%20Management%20System%EF%BC%88SOMS%EF%BC%89/docs/test/scripts/%E9%98%B6%E6%AE%B5%E5%9B%9B_%E5%90%8E%E7%AB%AFAPI%E6%B5%8B%E8%AF%95.mjs:165:3\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)"
+      }
+    }
+  ]
+}

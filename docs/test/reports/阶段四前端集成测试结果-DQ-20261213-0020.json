@@ -1,0 +1,220 @@
+{
+  "dq": "DQ-20261213-0020",
+  "kind": "阶段四前端集成",
+  "fe": "http://127.0.0.1:5173",
+  "api": "http://127.0.0.1:8080",
+  "run": "db02",
+  "users": {
+    "U1": "SOMSTEST_uidb02",
+    "U2": "SOMSTEST_uxdb02",
+    "u2Id": 409
+  },
+  "product": 883,
+  "catId": 59,
+  "orderIds": [],
+  "time": "2026-12-13T10:23:17.431Z",
+  "total": 13,
+  "pass": 7,
+  "fail": 6,
+  "results": [
+    {
+      "id": "SETUP",
+      "name": "API 构造态就绪（U1/U2/分类/商品）",
+      "pass": true,
+      "detail": {
+        "U1": "SOMSTEST_uidb02",
+        "U2": "SOMSTEST_uxdb02",
+        "catId": 59,
+        "P1": 883
+      }
+    },
+    {
+      "id": "F01",
+      "name": "前台页面冒烟（登录/注册/首页/详情/购物车/结算/订单/个人中心）",
+      "pass": false,
+      "detail": {
+        "error": "/checkout 页面内容过短：{\"path\":\"/checkout\",\"title\":\"SOMS 购物订单管理系统\",\"len\":0}"
+      }
+    },
+    {
+      "id": "F02",
+      "name": "空态三素材 + 地址空态（契约 §3.2 打磨）",
+      "pass": true,
+      "detail": {
+        "cart": {
+          "svg": true,
+          "text": true,
+          "btn": true
+        },
+        "orders": {
+          "svg": true,
+          "text": true,
+          "btn": true
+        },
+        "search": {
+          "svg": true,
+          "text": true
+        },
+        "addr": {
+          "empty": true,
+          "text": true,
+          "btn": true
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "name": "图片失败灰占位（4 类缺图商品「暂无图片」）",
+      "pass": true,
+      "detail": {
+        "placeholders": 5,
+        "text": 5,
+        "cards": 9
+      }
+    },
+    {
+      "id": "F04",
+      "name": "仪表盘 6 卡 + 状态分布与 API 对账（TC-STAT-009）",
+      "pass": true,
+      "detail": {
+        "cards": [
+          {
+            "label": "今日订单",
+            "value": "0"
+          },
+          {
+            "label": "今日销售额",
+            "value": "¥0.00"
+          },
+          {
+            "label": "累计订单",
+            "value": "0"
+          },
+          {
+            "label": "累计销售额",
+            "value": "¥0.00"
+          },
+          {
+            "label": "商品总数",
+            "value": "9"
+          },
+          {
+            "label": "用户总数",
+            "value": "4"
+          }
+        ],
+        "dist": [
+          {
+            "name": "待支付",
+            "count": "0",
+            "barW": "0%"
+          },
+          {
+            "name": "已支付",
+            "count": "0",
+            "barW": "0%"
+          },
+          {
+            "name": "已发货",
+            "count": "0",
+            "barW": "0%"
+          },
+          {
+            "name": "已完成",
+            "count": "0",
+            "barW": "0%"
+          },
+          {
+            "name": "已取消",
+            "count": "0",
+            "barW": "0%"
+          }
+        ],
+        "api": [
+          0,
+          0,
+          0,
+          0,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "id": "F05",
+      "name": "用户管理列表/筛选/管理员行无按钮/主人账号行无按钮（TC-UM-001/TC-UM-011）",
+      "pass": false,
+      "detail": {
+        "error": "用户列表行数应 ≥3（新基线）：0"
+      }
+    },
+    {
+      "id": "F06",
+      "name": "禁用→登录 403→启用恢复（UI 闭环，TC-UM-002/003）+ 消息盒中文 locale",
+      "pass": true,
+      "detail": {
+        "disableMsg": "确定禁用用户「SOMSTEST_uxdb02」？禁用后该用户下次登录将被拒绝。",
+        "login403": "账号已被禁用，请联系管理员",
+        "enableLogin": 200
+      }
+    },
+    {
+      "id": "F07",
+      "name": "EP 按需引入全组件回归（下拉/对话框/开关/分页/v-loading/中文 locale/样式覆盖）",
+      "pass": false,
+      "detail": {
+        "error": "el-switch/el-table 渲染异常：{\"n\":0,\"table\":0}"
+      }
+    },
+    {
+      "id": "F08",
+      "name": "防重复提交 loading：加购/支付严格双击 + 登录现实双击",
+      "pass": false,
+      "detail": {
+        "error": "页内求值异常：\"TypeError: Cannot read properties of undefined (reading 'click')\\n    at <anonymous>:1:107\\n    at <anonymous>:1:129\""
+      }
+    },
+    {
+      "id": "F09",
+      "name": "错误文案回归：错误密码/防枚举/顾客 403/401 清 token（契约 §3.1）",
+      "pass": false,
+      "detail": {
+        "error": "页内求值异常：\"TypeError: Cannot read properties of null (reading 'click')\\n    at <anonymous>:1:39\""
+      }
+    },
+    {
+      "id": "F10",
+      "name": "颜色纪律 + EP 派生色/令牌覆盖（按需引入后不回退）",
+      "pass": false,
+      "detail": {
+        "error": "页内求值异常：\"TypeError: Cannot read properties of null (reading 'click')\\n    at <anonymous>:1:39\""
+      }
+    },
+    {
+      "id": "F11",
+      "name": "console 零意外错误 + 5173 代理锚点",
+      "pass": true,
+      "detail": {
+        "consoleErrors": 0,
+        "netErrors": 0,
+        "health": 200
+      }
+    },
+    {
+      "id": "F12",
+      "name": "主人账号 id=284 网络零写断言（TC-UM-011 前端段）",
+      "pass": true,
+      "detail": {
+        "writes284": 0,
+        "deletes": 0,
+        "totalRequests": 190
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "netErrors": [],
+  "netSummary": {
+    "total": 190,
+    "user284Writes": 0
+  }
+}
