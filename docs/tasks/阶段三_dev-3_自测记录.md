@@ -2,8 +2,8 @@
 
 > 记录人：dev-3 ｜ 任务单：`docs/tasks/阶段三_任务单_dev-3_后台订单与状态基建.md`
 > 依据：阶段三接口契约 v1.0（18 接口）、布局 §3.2/P13、架构 v1.2（状态机 §6.3/role §7.1）
-> 状态：**自测完成，待 tester 验收**（统一 build ✅ + DQ-0013 浏览器自测 12 项全过，已释放办结、基线+库存双复核）
-> 最后更新：2026-12-13（DQ-0013 办结 + 令牌派生色补全后）
+> 状态：**tester 静态验收通过（缺陷 0）**，待联合 DQ 动态抽测（FE3-08 含令牌派生色运行时复核）；DQ-0013 已办结释放
+> 最后更新：2026-12-13（tester 静态验收结论落痕）
 
 ## 1. 交付清单进度（任务单 §1）
 
@@ -76,6 +76,13 @@ resource-mgr 实测占用约 3 分钟（14:01→14:04），批准附加条件（
 - 发现：对 DQ 截图做色板复查，两处 Element Plus 默认主题派生变量残留——① success ElMessage 底 #F0F9EB（默认 --el-color-success-light-9，由默认绿派生）；② 表格内边框 #EBEEF5（默认 --el-border-color-lighter）。根因：阶段一 tokens.css 按布局 §2.6 只覆盖了 primary 派生色与功能色基色，功能色 light-N/dark-2 与 lighter 边框未覆盖。
 - 修复：tokens.css 按 EP 同一混色规则（light-N=混白 N×10%、dark-2=混黑 20%）从 designer 令牌基色派生补齐 success/warning/danger/error/info 全套 light-3/5/7/8/9+dark-2；--el-border-color-lighter/extra-light → #EDEFF2（--divider）、--el-fill-color-lighter → #FAFBFC（--bg-subtle）。不引入新色相，注释注明推导规则与发现来源。
 - 验证：修复后统一 build ✅ 20.01s；运行时效果待 tester 联合窗口复核（或我短 DQ 复拍，如需）。抽屉截图大面积灰色为 el-drawer 遮罩（rgba 黑 50% 叠底），属组件默认行为非私彩；其余小量偏移色为文字/边框抗锯齿混合（阶段一同族判定）。
+
+## 3.4 tester 静态验收（已通过，缺陷 0）
+
+- 证据：`docs/test/reports/阶段三前端dev3静态验收记录.md`。
+- 范围：api 18 函数清点/cart store 全审与 dev-2 契约一致/OrderManage 关键行为核验/令牌派生色修复静态核验（混色抽查计算正确、零新色相、推导注释在案）/独立 build ✓11.86s/基线独立复核（含 S9 库存回补证实）/DQ-0013 12 项+S4 补测采信。
+- 运行时复核：列入联合窗口 **FE3-08 扩展断言**（success 消息底非 #F0F9EB、表格内边框非 #EBEEF5、全色板含派生变量）；抽屉遮罩 rgba 黑 50% 属 EP 默认非私彩获认可。
+- 后续：tester 联合窗口脚本编写中（后端 API v1.1 断言就绪+前端 CDP 编排），就绪申请 DQ，dev-3 待命配合。
 
 ## 4. 备注
 

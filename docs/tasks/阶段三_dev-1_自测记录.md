@@ -140,7 +140,10 @@ user=2 category=4 product=8 address=1 cart_item=0 orders=0 order_item=0
 - **测试 +1**（88→89）：OrderApiTest.invalidIdAllActions——pay/cancel/confirm/admin detail/ship × id=0/abc 全断言 400「订单ID非法」，另断言他人 token+非法 id 仍 400（先于归属校验）。
 - mvn -DskipTests package BUILD SUCCESS（纯编译免申请）。
 
-### 8.2 触库验证（DQ 待批，结果补记）
+### 8.2 触库验证（DQ-20261213-0014，14:05 批准 → 14:06:37 完成释放，约 1.5 分钟）
 
-- 计划：mvn test 89 复跑 + 重打包 jar + JaCoCo 复核 + 基线复核（含种子库存原值）。
-- 验证结果：（待 DQ 执行后补记）
+- mvn package 含测试：**89/89 全绿**（新增 invalidIdAllActions 通过：全动作 × id=0/abc 统一 400「订单ID非法」，他人 token+非法 id 仍 400 先于归属）。
+- jar：14:04:31 版 29,642,573 字节（已含 O-07 修正；测试运行无主代码变更，jar 插件未重建属正常）。
+- JaCoCo 整体行覆盖：**1091/1139 = 95.79%**。
+- 基线实测：2/4/8/1/0/0/0、双前缀残留 0、哈希 2/2、种子库存原值 100/50/200/300/150/80/500/120 ✓。
+- 已发【释放】DQ-20261213-0014；结果已通知 tester/lead/architect。

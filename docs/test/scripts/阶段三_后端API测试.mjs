@@ -54,9 +54,9 @@ const statusOf = (oid) => parseInt(sql(`SELECT status FROM orders WHERE id=${oid
 let adminToken = '', u1 = '', u2 = '', t1 = '', t2 = '', id1 = null, id2 = null
 let addr1 = null, addr2 = null, catId = null
 let p1 = null, p2 = null, pRace = null   // p1 库存10价19.90 / p2 库存5价9.90 / pRace 库存1价5.00
-const extraProducts = []                 // 50 种上限构造
-const orderIds = []                      // 全部测试订单（清理用）
-const addrIds = []
+let extraProducts = []                   // 50 种上限构造
+let orderIds = []                        // 全部测试订单（清理用）
+let addrIds = []
 
 async function addCart(token, productId, quantity = 1) {
   const r = await api('POST', '/api/cart/items', { token, body: { productId, quantity } })
@@ -97,6 +97,9 @@ try {
   const al = await login('admin', 'admin123')
   assert(al.code === 200, 'admin 登录失败')
   adminToken = al.data.token
+  // 前置基线必须在构造任何测试数据之前核验
+  const base0 = sql("SELECT (SELECT COUNT(*) FROM user),(SELECT COUNT(*) FROM category),(SELECT COUNT(*) FROM product),(SELECT COUNT(*) FROM address),(SELECT COUNT(*) FROM cart_item),(SELECT COUNT(*) FROM orders),(SELECT COUNT(*) FROM order_item);").split('\t').join(',')
+  assert(base0 === '2,4,8,1,0,0,0', '前置基线不符：' + base0)
   u1 = P + 'o1' + RUN; u2 = P + 'o2' + RUN
   assert((await reg(u1)).code === 200 && (await reg(u2)).code === 200, '注册失败')
   id1 = (await login(u1)).data.user.userId; id2 = (await login(u2)).data.user.userId
@@ -115,8 +118,6 @@ try {
     assert(r.code === 200, '地址构造失败：' + r.raw); addrIds.push(r.data.id); return r.data.id
   }
   addr1 = await mkAddr(t1, '测试一号'); addr2 = await mkAddr(t2, '测试二号')
-  const base0 = sql("SELECT (SELECT COUNT(*) FROM user),(SELECT COUNT(*) FROM category),(SELECT COUNT(*) FROM product),(SELECT COUNT(*) FROM address),(SELECT COUNT(*) FROM cart_item),(SELECT COUNT(*) FROM orders),(SELECT COUNT(*) FROM order_item);").split('\t').join(',')
-  assert(base0 === '2,4,8,1,0,0,0', '前置基线不符：' + base0)
   record('SETUP', '构造态就绪（2 用户/1 分类/3 商品/2 地址）', true, { u1, u2, p1, p2, pRace, catId })
 
   // ---- TC-ADDR 地址 ----
@@ -247,6 +248,8 @@ try {
     assert(r51.code === 400 && r51.msg === '购物车商品种类已达上限（50种）', '51 种文案不符：' + r51.raw)
     const again = await api('POST', '/api/cart/items', { token: t2, body: { productId: extraProducts[0], quantity: 2 } })
     assert(again.code === 200 && again.data.quantity === 3, '达上限后已有品累加应放行')
+    // 清空 u2 购物车（50 种构造数据），避免后续加购撞种类上限
+    sql(`DELETE FROM cart_item WHERE user_id=${id2};`)
     return { kinds: 50, r51: r51.msg, accumulateAtCap: again.data.quantity }
   })
 
@@ -312,17 +315,21 @@ try {
     assert(page0.code === 400, 'page=0 未拒')
     const empty = await api('POST', '/api/orders', { token: t1, body: { addressId: addr1, cartItemIds: [] } })
     assert(empty.code === 400 && empty.msg === '请至少选择一件商品', '空购物车文案不符')
-    const badAddr = await api('POST', '/api/orders', { token: t1, body: { addressId: addr2, cartItemIds: [await addCart(t1, p1, 1)] } })
+    const badAddrCart = await addCart(t1, p1, 1)
+    const badAddr = await api('POST', '/api/orders', { token: t1, body: { addressId: addr2, cartItemIds: [badAddrCart] } })
     assert(badAddr.code === 400 && badAddr.msg === '收货地址不存在', '他人地址下单应 400：' + badAddr.raw)
+    await api('DELETE', `/api/cart/items/${badAddrCart}`, { token: t1 })  // 清残留，避免与后续加购累加干扰断言
     const cOwn = await addCart(t1, p1, 1)
     const badCart = await api('POST', '/api/orders', { token: t2, body: { addressId: addr2, cartItemIds: [cOwn] } })
     assert(badCart.code === 400 && badCart.msg === '购物车条目不存在或已失效', '他人购物车项文案不符：' + badCart.raw)
-    // 去重语义：重复 id 只扣一次
+    // 去重语义：重复 id 只扣一次（按该项实际数量）
     const sBefore = stockOf(p1)
     const dup = await mkOrder(t1, addr1, [cOwn, cOwn])
     assert(dup.code === 200 && stockOf(p1) === sBefore - 1, '去重后应只扣一次：' + (sBefore - stockOf(p1)))
-    const longRemark = await api('POST', '/api/orders', { token: t1, body: { addressId: addr1, cartItemIds: [await addCart(t1, p1, 1)], remark: '测'.repeat(201) } })
+    const remarkCart = await addCart(t1, p1, 1)
+    const longRemark = await api('POST', '/api/orders', { token: t1, body: { addressId: addr1, cartItemIds: [remarkCart], remark: '测'.repeat(201) } })
     assert(longRemark.code === 400, 'remark 201 未拒')
+    await api('DELETE', `/api/cart/items/${remarkCart}`, { token: t1 })
     return { filter: list.data.records.length, dupDeduct: sBefore - stockOf(p1) }
   })
   await check('TC-ORD-006/007', '归属 404 防探测/顾客 admin 403', async () => {
@@ -357,6 +364,8 @@ try {
 
   // ---- 非法流转全矩阵 16 条 ----
   await check('TC-ORD-M01~M16', '非法流转全矩阵 409 统一文案+状态不变', async () => {
+    //  replenish：前面用例已消耗 p1 库存，矩阵构造 5 单前补回
+    await api('PUT', `/api/admin/products/${p1}`, { token: adminToken, body: { categoryId: catId, name: D + '商品A' + RUN, price: 19.90, stock: 50 } })
     const o0 = await toState(t1, addr1, 0)
     const o10 = await toState(t1, addr1, 10)
     const o20 = await toState(t1, addr1, 20)
@@ -414,8 +423,11 @@ try {
     return rounds
   })
   await check('TC-RACE-002', '库存不足整体失败+缺货商品名+无部分下单', async () => {
-    await api('PUT', `/api/admin/products/${p2}`, { token: adminToken, body: { categoryId: catId, name: D + '商品B' + RUN, price: 9.90, stock: 1 } })
+    await api('PUT', `/api/admin/products/${p1}`, { token: adminToken, body: { categoryId: catId, name: D + '商品A' + RUN, price: 19.90, stock: 10 } })
+    // 先充足库存加购，再降库存构造不足（加购校验会拦超库存加购——契约正确行为，E6 同族教训）
+    await api('PUT', `/api/admin/products/${p2}`, { token: adminToken, body: { categoryId: catId, name: D + '商品B' + RUN, price: 9.90, stock: 5 } })
     const ca = await addCart(t1, p1, 1), cb = await addCart(t1, p2, 2)
+    await api('PUT', `/api/admin/products/${p2}`, { token: adminToken, body: { categoryId: catId, name: D + '商品B' + RUN, price: 9.90, stock: 1 } })
     const s1 = stockOf(p1)
     const ordersBefore = sql('SELECT COUNT(*) FROM orders;')
     const r = await mkOrder(t1, addr1, [ca, cb])
@@ -428,6 +440,7 @@ try {
     return { msg: r.msg, noPartial: true }
   })
   await check('TC-RACE-005×3轮', '并发守卫回查区分（修复点②）', async () => {
+    await api('PUT', `/api/admin/products/${p1}`, { token: adminToken, body: { categoryId: catId, name: D + '商品A' + RUN, price: 19.90, stock: 20 } })
     const rounds = []
     for (let round = 1; round <= 3; round++) {
       const r = await freshOrder(t1, addr1, [[p1, 1]])
@@ -460,6 +473,7 @@ try {
 
   // ---- TC-SNAP 快照 ----
   await check('TC-SNAP-001~004', '改价/改名/下架/删地址后历史订单不变', async () => {
+    await api('PUT', `/api/admin/products/${p1}`, { token: adminToken, body: { categoryId: catId, name: D + '商品A' + RUN, price: 19.90, stock: 10 } })
     const r = await freshOrder(t1, addr1, [[p1, 1]])
     assert(r.code === 200)
     const oid = r.data.orderId
@@ -505,13 +519,15 @@ try {
     assert(all.code === 200 && all.data.size === 10, '后台默认 size 非 10')
     const rec = all.data.records[0]
     assert(rec.username !== undefined && rec.userId !== undefined, '后台列表缺联查字段')
-    const target = all.data.records.find((o) => o.id === mainOrder)
-    const byNo = await api('GET', `/api/admin/orders?orderNo=${target.orderNo}`, { token: adminToken })
+    // mainOrder 可能被后续订单挤出首页——经顾客详情取 orderNo 精确定位
+    const mine = await api('GET', `/api/orders/${mainOrder}`, { token: t1 })
+    const targetNo = mine.data.orderNo
+    const byNo = await api('GET', `/api/admin/orders?orderNo=${targetNo}`, { token: adminToken })
     assert(byNo.data.total === 1 && byNo.data.records[0].id === mainOrder, 'orderNo 精确筛选不符')
-    const partial = await api('GET', `/api/admin/orders?orderNo=${target.orderNo.slice(0, 10)}`, { token: adminToken })
+    const partial = await api('GET', `/api/admin/orders?orderNo=${targetNo.slice(0, 10)}`, { token: adminToken })
     assert(partial.data.total === 0, 'orderNo 部分串不应命中（精确匹配）')
-    const byUser = await api('GET', `/api/admin/orders?username=${u1.slice(0, 8)}`, { token: adminToken })
-    assert(byUser.data.records.length > 0 && byUser.data.records.every((o) => o.username === u1), 'username 模糊筛选不符')
+    const byUser = await api('GET', `/api/admin/orders?username=${u1.slice(0, 11)}&size=50`, { token: adminToken })
+    assert(byUser.data.records.length > 0 && byUser.data.records.every((o) => o.username === u1), 'username 模糊筛选不符（前缀须唯一命中 u1）')
     const noUser = await api('GET', '/api/admin/orders?username=zzz不存在zzz', { token: adminToken })
     assert(noUser.data.total === 0, '无匹配用户应空 records')
     const det = await api('GET', `/api/admin/orders/${mainOrder}`, { token: adminToken })
@@ -534,7 +550,7 @@ try {
     sql(`DELETE FROM category WHERE name LIKE 'SOMSTEST-%';`)
     const counts = sql("SELECT (SELECT COUNT(*) FROM user),(SELECT COUNT(*) FROM category),(SELECT COUNT(*) FROM product),(SELECT COUNT(*) FROM address),(SELECT COUNT(*) FROM cart_item),(SELECT COUNT(*) FROM orders),(SELECT COUNT(*) FROM order_item);").split('\t').join(',')
     assert(counts === '2,4,8,1,0,0,0', '基线未恢复：' + counts)
-    const stocks = sql('SELECT stock FROM product ORDER BY id;').split('\n').join(',')
+    const stocks = sql('SELECT stock FROM product ORDER BY id;').trim().split(/\r?\n/).join(',')
     assert(stocks === SEED_STOCKS, '种子库存非原值：' + stocks)
     const hash = sql("SELECT COUNT(*) FROM user WHERE password_hash LIKE '$2a$%' AND CHAR_LENGTH(password_hash)=60 AND password_hash NOT LIKE '%PLACEHOLDER%';")
     assert(hash === '2', '种子哈希异常')
