@@ -1,0 +1,289 @@
+{
+  "dq": "DQ-20261213-0005",
+  "base": "http://127.0.0.1:5173",
+  "time": "2026-12-13T03:49:50.865Z",
+  "total": 12,
+  "pass": 12,
+  "fail": 0,
+  "results": [
+    {
+      "id": "F1",
+      "name": "/login 渲染与令牌",
+      "pass": true,
+      "detail": {
+        "w": 400,
+        "radius": "8px",
+        "border": "1px solid",
+        "cardBg": "rgb(255, 255, 255)",
+        "pageBg": "rgb(245, 246, 248)",
+        "btnBg": "rgb(61, 107, 153)",
+        "btnText": "登 录",
+        "title": "登录 SOMS",
+        "logoOk": true
+      }
+    },
+    {
+      "id": "F2",
+      "name": "/login 空提交内联校验",
+      "pass": true,
+      "detail": {
+        "errs": [
+          "请输入用户名",
+          "请输入密码"
+        ],
+        "loginReqs": 0
+      }
+    },
+    {
+      "id": "F3",
+      "name": "/login 提交失败友好提示",
+      "pass": true,
+      "detail": {
+        "msgs": [
+          "服务器内部错误"
+        ],
+        "path": "/login",
+        "tokenEmpty": true,
+        "loading": false
+      }
+    },
+    {
+      "id": "F4",
+      "name": "/register 即时校验链",
+      "pass": true,
+      "detail": {
+        "s1": [
+          "4~20 位字母、数字、下划线"
+        ],
+        "s2": [
+          "4~20 位字母、数字、下划线",
+          "密码长度 6~20 位"
+        ],
+        "s3": [
+          "4~20 位字母、数字、下划线",
+          "密码长度 6~20 位",
+          "两次输入的密码不一致"
+        ],
+        "s4": [
+          "4~20 位字母、数字、下划线"
+        ],
+        "s5": []
+      }
+    },
+    {
+      "id": "F5",
+      "name": "/ 首页外壳与商品栅格",
+      "pass": true,
+      "detail": {
+        "headerH": 64,
+        "headerPos": "sticky",
+        "containerMax": "1200px",
+        "cols": 4,
+        "gap": "16px",
+        "cardW": 276,
+        "count": 8,
+        "tags": [
+          "全部",
+          "数码电子",
+          "家居生活",
+          "图书文具",
+          "食品饮料"
+        ],
+        "pager": true,
+        "names": [
+          "无线蓝牙耳机",
+          "机械键盘 87 键",
+          "便携充电宝 10000mAh",
+          "简约运动水壶 750ml",
+          "桌面收纳盒三件套",
+          "软件工程导论（第7版）",
+          "中性笔 0.5mm 十支装",
+          "挂耳咖啡 20 包混合装"
+        ],
+        "priceText": "199.00",
+        "priceSize": "20px",
+        "priceWeight": "600",
+        "priceColor": "rgb(61, 107, 153)",
+        "firstHref": "/product/1",
+        "footer": true
+      }
+    },
+    {
+      "id": "F6",
+      "name": "分类过滤与搜索链路",
+      "pass": true,
+      "detail": {
+        "cat": [
+          "/?categoryId=1",
+          3
+        ],
+        "kw": [
+          1,
+          "关键词「耳机」 · 共 1 件结果"
+        ],
+        "empty": [
+          0,
+          "换个关键词试试"
+        ],
+        "topbar": [
+          "/?keyword=%E9%94%AE%E7%9B%98",
+          1
+        ]
+      }
+    },
+    {
+      "id": "F7",
+      "name": "未登录守卫 redirect",
+      "pass": true,
+      "detail": [
+        [
+          "/cart",
+          "/login?redirect=/cart"
+        ],
+        [
+          "/checkout",
+          "/login?redirect=/checkout"
+        ],
+        [
+          "/orders",
+          "/login?redirect=/orders"
+        ],
+        [
+          "/orders/1",
+          "/login?redirect=/orders/1"
+        ],
+        [
+          "/profile",
+          "/login?redirect=/profile"
+        ],
+        [
+          "/admin",
+          "/login?redirect=/admin"
+        ]
+      ]
+    },
+    {
+      "id": "F8",
+      "name": "占位视图与双外壳",
+      "pass": true,
+      "detail": {
+        "pages": [
+          [
+            "/product/1",
+            "商品详情"
+          ],
+          [
+            "/cart",
+            "购物车"
+          ],
+          [
+            "/checkout",
+            "确认订单"
+          ],
+          [
+            "/orders",
+            "我的订单"
+          ],
+          [
+            "/orders/1",
+            "订单详情"
+          ],
+          [
+            "/profile",
+            "个人中心"
+          ]
+        ],
+        "customer403": [
+          "/",
+          [
+            "无权限访问后台管理（403）"
+          ]
+        ],
+        "admin": {
+          "sidebar": true,
+          "menus": 5,
+          "sidebarW": "208px",
+          "sidebarOuter": 208,
+          "logoH": 56,
+          "headerH": 56,
+          "crumb": "后台/仪表盘/"
+        }
+      }
+    },
+    {
+      "id": "F9",
+      "name": "未匹配路由兜底 redirect /",
+      "pass": true,
+      "detail": {
+        "final": "/"
+      }
+    },
+    {
+      "id": "F10",
+      "name": "运行时颜色纪律",
+      "pass": true,
+      "detail": [
+        [
+          "/",
+          {
+            "gradients": 0,
+            "violations": [],
+            "violationCount": 0
+          }
+        ],
+        [
+          "/login",
+          {
+            "gradients": 0,
+            "violations": [],
+            "violationCount": 0
+          }
+        ],
+        [
+          "/register",
+          {
+            "gradients": 0,
+            "violations": [],
+            "violationCount": 0
+          }
+        ]
+      ]
+    },
+    {
+      "id": "F11",
+      "name": "console 无意外错误",
+      "pass": true,
+      "detail": {
+        "consoleErrors": 0,
+        "netErrors": 0
+      }
+    },
+    {
+      "id": "F12",
+      "name": "5173 代理 → 8080 锚点",
+      "pass": true,
+      "detail": {
+        "health": {
+          "code": 200,
+          "msg": "成功",
+          "data": {
+            "app": "soms",
+            "status": "up",
+            "time": "2026-12-13 11:49:50"
+          }
+        },
+        "dbCheck": {
+          "code": 200,
+          "msg": "成功",
+          "data": {
+            "db": "up",
+            "product": "MySQL",
+            "version": "8.0.44"
+          }
+        }
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "netErrors": []
+}

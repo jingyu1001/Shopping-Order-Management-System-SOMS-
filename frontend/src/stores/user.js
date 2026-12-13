@@ -23,7 +23,10 @@ export const useUserStore = defineStore('user', {
   }),
   getters: {
     isLoggedIn: (state) => !!state.token,
-    // 兼容两种口径：库内 TINYINT 1=管理员；或后端映射字符串 'ADMIN'（阶段二与 architect 定稿）
+    // role 口径已定稿（架构 v1.2 §7.1，lead 授权裁定）：对外/JWT/VO 一律字符串 'CUSTOMER'/'ADMIN'。
+    // 本 getter 的数值兼容（1/'ADMIN'）为阶段一过渡；阶段二按任务单收敛为 setUser 归一化函数
+    // （1/'1'→'ADMIN'、0/'0'→'CUSTOMER'，归一化后 state.role 恒字符串，isAdmin = role==='ADMIN'）。
+    // 纪律：组件/路由守卫只消费本 getter，不得自行做数值判断（当前已合规）。
     isAdmin: (state) => state.userInfo?.role === 1 || state.userInfo?.role === 'ADMIN',
     nickname: (state) => state.userInfo?.nickname || state.userInfo?.username || ''
   },

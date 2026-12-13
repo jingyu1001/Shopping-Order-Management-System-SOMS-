@@ -74,7 +74,7 @@
 
 - tokens.css：§2.1 基础令牌名与 wf.css 一致 + §2.6 --el-* 映射 + 间距/字号/外壳尺寸令牌；全局助手类 .page-title / .content-card / .img-placeholder 已复用。
 - http.js：code=200 resolve 整个 Result{code,msg,data}；非 200 拦截器 ElMessage+reject，组件 catch 不重复弹错；401 自动清 token 跳登录；网络错误友好提示（B3 实证）。
-- user store：`setLogin({token,userInfo})`、getter isLoggedIn/isAdmin/nickname；isAdmin 兼容 role===1 与 'ADMIN'（阶段二前由 architect 定稿口径）。
+- user store：`setLogin({token,userInfo})`、getter isLoggedIn/isAdmin/nickname。**role 口径已定稿**（architect 经 lead 授权，架构 v1.2 §7.1）：DB 维持 TINYINT 0/1，JWT/VO/前端一律字符串 'CUSTOMER'/'ADMIN'，store 为唯一归一化点，isAdmin=role==='ADMIN'；组件/守卫只消费 store。我的 Login.vue/FrontLayout.vue 本就只读 store.isAdmin（无自行数值判断）；`data.userInfo || data.user` 字段名兜底按 dev-3 知会保留至阶段二任务单内收敛。
 - EmptyState：prop description + 可选 image + 默认插槽（已用）。
 - 路由：14 条固定懒加载路径；requiresAuth=cart/checkout/orders/orders/:id/profile；/admin/** 需 ADMIN（B10 实证）。
 - api/auth.js 注释字段名已由 dev-3 统一为 userInfo；Login.vue 保留 `data.userInfo || data.user` 双兼容作阶段二防御。

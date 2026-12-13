@@ -89,6 +89,14 @@ function onCommand(command) {
 </template>
 
 <style scoped>
+/* BUG-S1-001（F8）修复：后台外壳盒模型统一 border-box——
+   根因：默认 content-box 下 56px 内容高 + 1px 下边框 = 57px 外高、208px 内容宽 + 1px 右边框 = 209px 外宽，
+   且 admin-main margin-left 208 与侧栏外宽 209 产生 1px 搭接。
+   修复后：顶栏外高精确 56px、侧栏外宽精确 208px（含边框），与布局 §2.5 规格一致。
+   采用 tester 建议的 :where 低优先级 reset，与 FrontLayout 同族修正对齐。 */
+:where(.admin-layout, .admin-sidebar, .admin-logo, .admin-header, .admin-content) {
+  box-sizing: border-box;
+}
 .admin-layout {
   min-height: 100vh;
 }
@@ -97,7 +105,7 @@ function onCommand(command) {
   top: 0;
   left: 0;
   bottom: 0;
-  width: var(--admin-sidebar-w);
+  width: var(--admin-sidebar-w); /* 外宽 208px 含右侧 1px 边框（border-box，见顶部 reset） */
   background: var(--bg-surface);
   border-right: 1px solid var(--border);
   display: flex;
@@ -105,7 +113,7 @@ function onCommand(command) {
   z-index: 10;
 }
 .admin-logo {
-  height: var(--admin-header-h);
+  height: var(--admin-header-h); /* 外高 56px 含底部 1px 分隔线（border-box） */
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -152,7 +160,7 @@ function onCommand(command) {
   margin-left: var(--admin-sidebar-w);
 }
 .admin-header {
-  height: var(--admin-header-h);
+  height: var(--admin-header-h); /* 外高精确 56px 含下边框 1px（border-box，BUG-S1-001） */
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
   display: flex;

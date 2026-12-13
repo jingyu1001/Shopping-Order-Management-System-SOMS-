@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # SOMS 阶段一 · 后端动态测试脚本（tester）
 # 依据：docs/test/阶段一测试计划.md v0.2 §3.1/§7、总览 §4 验收锚点
 # 铁律：本脚本【只能在 resource-mgr 批准 DQ 窗口内执行】。
@@ -13,6 +13,7 @@ param(
   [string]$DqId
 )
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8   # mysql/java 中文输出按 UTF-8 解码，防 mojibake 断言误判
 if ($DqId -notmatch '^DQ-\d{8}-\d{4}$') { throw "DqId 格式非法（须为 resource-mgr 批准编号，如 DQ-20261213-0003）。未获批准不得执行！" }
 
 $ws      = "C:\Users\ASUS\Desktop\Shopping Order Management System（SOMS）"
@@ -30,8 +31,10 @@ function Assert([bool]$Cond, [string]$Name, [string]$Detail) {
   if ($Cond) { Write-Host "[PASS] $Name — $Detail" } else { Write-Host "[FAIL] $Name — $Detail" -ForegroundColor Red; throw "断言失败：$Name" }
 }
 function Sql([string]$Query) {
+  $ErrorActionPreference = 'Continue'   # PS5.1：native stderr（密码警告）在 EAP=Stop 下会抛终止错误，函数作用域内放宽
   $out = & $mysql --host=127.0.0.1 --user=root --password=123456 --default-character-set=utf8mb4 -N -B -e $Query 2>$null
-  if ($LASTEXITCODE -ne 0) { throw "mysql 查询失败（exit=$LASTEXITCODE）：$Query" }
+  $code = $LASTEXITCODE
+  if ($code -ne 0) { throw "mysql 查询失败（exit=$code）：$Query" }
   return $out
 }
 function Wait-Port([int]$Port, [bool]$Up, [int]$TimeoutSec = 60) {
@@ -47,11 +50,18 @@ function Wait-Port([int]$Port, [bool]$Up, [int]$TimeoutSec = 60) {
 function Start-App([string]$Tag) {
   $stdout = Join-Path $backend "target\app-tester-$Tag-stdout.log"
   $stderr = Join-Path $backend "target\app-tester-$Tag-stderr.log"
-  $p = Start-Process -FilePath $java -ArgumentList '-jar', "`"$jar`"" -WorkingDirectory $backend `
+  $p = Start-Process -FilePath $java -ArgumentList '-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8', '-jar', "`"$jar`"" -WorkingDirectory $backend `
        -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru -WindowStyle Hidden
   $script:appPid = $p.Id
   Set-Content -Path (Join-Path $backend 'target\app-tester.pid') -Value $p.Id
   if (-not (Wait-Port 8080 $true 60)) { throw "应用 $Tag 启动超时（60s 未监听 8080），PID=$($p.Id)" }
+  # 等 Runner 执行完毕：Boot 3 中端口监听/Started 日志均早于 callRunners，须等 SeedPasswordRunner 两条日志
+  $deadline = (Get-Date).AddSeconds(30)
+  while ((Get-Date) -lt $deadline) {
+    $c = Get-Content $stdout -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+    if ($c -and ([regex]::Matches($c, 'SeedPasswordRunner')).Count -ge 2) { break }
+    Start-Sleep -Milliseconds 300
+  }
   return $stdout
 }
 function Stop-App {
@@ -93,22 +103,24 @@ try {
 
   # ---- 2. SM-B02 首次启动 + Runner 重置（方案 b） ----
   $log1 = Start-App 'run1'
-  $content1 = Get-Content $log1 -Raw
+  $content1 = Get-Content $log1 -Raw -Encoding UTF8
   Assert ($content1 -match 'Started SomsApplication') 'SM-B02a 启动成功' '日志含 Started SomsApplication'
   Assert ($content1 -match '种子密码重置：用户 admin' ) 'SM-D03a Runner 重置 admin' '占位符→真实 BCrypt（影响 1 行）'
   Assert ($content1 -match '种子密码重置：用户 demo' ) 'SM-D03b Runner 重置 demo' '占位符→真实 BCrypt（影响 1 行）'
 
   # ---- 3. SM-B03 /api/health 契约 ----
   $h = Invoke-WebRequest -Uri 'http://127.0.0.1:8080/api/health' -UseBasicParsing
-  $hj = $h.Content | ConvertFrom-Json
-  Assert ($h.StatusCode -eq 200 -and $hj.code -eq 200 -and $hj.msg -eq '成功') 'SM-B03a health HTTP200/code200/msg成功' $h.Content
+  $hJson = [System.Text.Encoding]::UTF8.GetString($h.RawContentStream.ToArray())   # PS5.1 默认 ISO-8859-1 解码会 mojibake，显式 UTF-8
+  $hj = $hJson | ConvertFrom-Json
+  Assert ($h.StatusCode -eq 200 -and $hj.code -eq 200 -and $hj.msg -eq '成功') 'SM-B03a health HTTP200/code200/msg成功' $hJson
   Assert ($hj.data.app -eq 'soms' -and $hj.data.status -eq 'up') 'SM-B03b health data.app/status' "app=$($hj.data.app) status=$($hj.data.status)"
   Assert ($hj.data.time -match '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$') 'SM-B03c health time 格式' "time=$($hj.data.time)"
 
   # ---- 4. SM-B04 /api/db-check 契约（真实触库） ----
   $d = Invoke-WebRequest -Uri 'http://127.0.0.1:8080/api/db-check' -UseBasicParsing
-  $dj = $d.Content | ConvertFrom-Json
-  Assert ($d.StatusCode -eq 200 -and $dj.code -eq 200) 'SM-B04a db-check HTTP200/code200' $d.Content
+  $dJson = [System.Text.Encoding]::UTF8.GetString($d.RawContentStream.ToArray())
+  $dj = $dJson | ConvertFrom-Json
+  Assert ($d.StatusCode -eq 200 -and $dj.code -eq 200) 'SM-B04a db-check HTTP200/code200' $dJson
   Assert ($dj.data.db -eq 'up' -and $dj.data.product -eq 'MySQL' -and $dj.data.version -eq '8.0.44') 'SM-B04b db-check data 契约' "db=$($dj.data.db) product=$($dj.data.product) version=$($dj.data.version)"
   $hashOk = Sql "SELECT COUNT(*) FROM soms.user WHERE password_hash LIKE '\$2a\$%' AND CHAR_LENGTH(password_hash)=60 AND password_hash NOT LIKE '%PLACEHOLDER%';"
   Assert ([int]$hashOk -eq 2) 'SM-D03c 库内哈希恢复合法' "$hashOk/2 为 \$2a\$ 60 字符非占位"
@@ -116,17 +128,20 @@ try {
   # ---- 5. Runner 幂等：二次启动应跳过重置 ----
   Stop-App
   $log2 = Start-App 'run2'
-  $content2 = Get-Content $log2 -Raw
+  $content2 = Get-Content $log2 -Raw -Encoding UTF8
   Assert ($content2 -match '跳过重置（幂等）') 'SM-D03d 二次启动 Runner 幂等跳过' '日志含「跳过重置（幂等）」'
   Assert ($content2 -notmatch '种子密码重置：用户') 'SM-D03e 二次启动无重置动作' '无「种子密码重置」日志'
   $d2 = Invoke-WebRequest -Uri 'http://127.0.0.1:8080/api/db-check' -UseBasicParsing
-  Assert (($d2.Content | ConvertFrom-Json).data.db -eq 'up') 'SM-B04c 二次启动 db-check 仍 up' $d2.Content
+  $d2Json = [System.Text.Encoding]::UTF8.GetString($d2.RawContentStream.ToArray())
+  Assert (($d2Json | ConvertFrom-Json).data.db -eq 'up') 'SM-B04c 二次启动 db-check 仍 up' $d2Json
   Stop-App
 
   # ---- 6. mvn test 复跑（触库，DQ 内）+ JaCoCo 重建核验 ----
   Push-Location $backend
   $testLog = Join-Path $reports 'mvn-test-tester.log'
+  $ErrorActionPreference = 'Continue'   # PS5.1 下 native stderr 经 2>&1 会抛 NativeCommandError，mvn 段放宽
   mvn -B test 2>&1 | Tee-Object -FilePath $testLog | Select-Object -Last 5
+  $ErrorActionPreference = 'Stop'
   $testRaw = Get-Content $testLog -Raw
   Pop-Location
   Assert ($testRaw -match 'BUILD SUCCESS') 'MVN-TEST a BUILD SUCCESS' '见 mvn-test-tester.log'
