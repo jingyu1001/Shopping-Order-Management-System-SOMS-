@@ -1,0 +1,16 @@
+{
+  "_comment": "vision-2 · r6 送核规格模板。artist 送核消息到位后，把每件填进 items[] 即可跑：python .tools/vision2_r6.py .tools/_v2_r6_spec.json",
+  "_chain_ops": "crop{box:[x0,y0,x1,y1]} · lift{target|f} · lut{pts:[[v,o]...]} · pad{canvas,color?,paste?} · resize{size}；src 前缀 raw:/cand: 消歧（同名文件两处都有）",
+  "_required_per_item": "artist 须给：deliver 文件名、raw 源名、category、完整 chain（源+裁窗元组+LUT折点或系数+是否pad+画布色）；缺 chain 则 C 关无法复现，只能跑 A/B/D/E/F/G/H",
+  "items": [
+    {"name": "keyboard（示例·待artist确认源）", "deliver": "", "raw": "", "category": "keyboard",
+     "chain": null,
+     "_note": "键缝 margin≥5% 自筛先过；无牌空白键帽源；若背景本身 L≥235 则不做 lift 避免 clip"},
+    {"name": "powerbank（示例）", "deliver": "", "raw": "", "category": "powerbank", "chain": null,
+     "_note": "blank no-cable；蓝线 sat>0.30 占比须 <2%"},
+    {"name": "se-book（示例）", "deliver": "", "raw": "", "category": "se-book", "chain": null,
+     "_note": "封面/书脊无可读文字；主体四边在框内"},
+    {"name": "coffee（示例）", "deliver": "", "raw": "", "category": "coffee", "chain": null,
+     "_note": "胶囊盖面无印刷文字；若合格→CR-05 变体生效条件成立，报 lead"}
+  ]
+}

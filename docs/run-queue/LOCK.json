@@ -1,1 +1,1 @@
-{"status":"free","holder":null,"dq":null,"grantedAt":null,"expiresAt":null,"queue":[],"notes":"主人体验保留实例保护生效中：8080（java pid=30952）/5173（node pid=12512）为 DQ-20261213-0016 就绪后保留供主人体验的实例（主人自用，非代理调试）。任何代理后续申请涉及停这两个进程，须先报 lead 批准（沿用主人稳定实例保护口径）。3306 为主人常驻 MySQL 基线。"}
+{"status":"free","holder":null,"dq":null,"grantedAt":null,"expiresAt":null,"queue":[],"notes":"主人保留实例保护已于 2026-12-13 15:17 因主人指令解除（lead 按 PID 停止 java 30952/node 12512，resource-mgr 实测 8080/5173/9222 FREE）。3306（pid=18880 mysqld）为主人常驻 MySQL 基线，保留未动，不算违规。阶段四调试申请照旧 FIFO 受理，无保留实例冲突。"}
