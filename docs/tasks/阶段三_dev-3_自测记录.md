@@ -14,7 +14,7 @@
 | 3 | OrderManage（P13） | ✅ | 筛选（订单号精确≤32/用户名模糊≤20/状态下拉）+查询/重置；表格（订单号/用户名/金额右对齐两位小数/OrderStatusTag/下单时间/操作）；发货按钮仅 status===10 行；分页 size=10；详情抽屉右 480px（状态头+纵向时间线[已取消两节点]+用户与地址快照+商品快照清单[图失败灰占位]+金额主色 20px）；抽屉底部按状态发货；发货二次确认→POST ship；409→拦截器统一文案+刷新列表与抽屉 |
 | 4 | OrderStatusTag 复用核验 | ✅ | 阶段一组件 prop=status(0/10/20/30/40)→五色 class（tokens.css），本阶段 OrderManage 列表+抽屉真实数据驱动；前后台同一组件 |
 | 5 | AdminLayout | ✅ | 订单管理菜单激活态随路由（isActive 前缀匹配既有）；Dashboard/UserManage 占位保留（阶段四） |
-| 6 | 素材补图入位 | ⏳ | 现 4/8（cup/organizer/earphone/pens 已闭环）；keyboard/powerbank/se-book/coffee 等 artist 网络恢复补图 + designer 正式指令，兜底灰占位覆盖 |
+| 6 | 素材补图入位 | ✅ 收轮 | **4/8 摄影定稿 + 4 类灰占位为最终态**（lead 15:55 收轮裁定，阶段四/五不阻塞，网络全面恢复后再议重试）；重试轮无新定稿、留痕表无需新增；README 状态已按 artist 口径更新，探针证据见台账 §3.1 |
 
 ## 2. 已执行自测（免申请项）
 

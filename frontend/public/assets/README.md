@@ -19,7 +19,7 @@
 | A1 Logo（`brand/logo.svg` / `logo.png`） | ✅ 已入位（artist 自绘原创，designer 核验通过，lead 批准）；AdminLayout 侧栏已引用，`index.html` 无关 |
 | A2 favicon（`brand/favicon.png` 32×32 / `favicon-16.png` 16×16） | ✅ 已入位；`index.html` 已指向，开发占位 favicon.svg 已删除 |
 | A5 默认头像（`brand/avatar-default.svg`） | ✅ 已入位（designer 核验 PASS，lead 批准，2026-12-13）；个人中心/顶栏引用属 dev-2 边界，已知会 |
-| A3 商品图 ×8（`products/`） | 🔄 **已入位 4/8：cup / organizer / earphone / pens**（均 designer 正式指令+台账 §2 齐全；cup 为 lead 裁定 A 口径闭环）；**缺 4 类 keyboard/powerbank/se-book/coffee 灰占位并行**（lead 裁定报缺不阻塞阶段二；artist 网络恢复再试缺项）；文件名不得改 |
+| A3 商品图 ×8（`products/`） | ✅ **4/8 摄影定稿（cup/organizer/earphone/pens）+ 4 类灰占位最终态**（keyboard/powerbank/se-book/coffee；lead 15:55 收轮裁定，阶段四/五不阻塞，网络全面恢复后再议重试）；重试轮探针证据见台账 §3.1，designer 风格裁定留痕（87 键 TKL 硬门槛等）未来重试适用；文件名不得改 |
 | A4 空态插画 ×3（`empty/cart.svg`、`order.svg`、`search.svg`） | ✅ 已入位（designer 核验 PASS，lead 批准，2026-12-13）；EmptyState 经 image prop 引用：空购物车=/assets/empty/cart.svg、无订单=/assets/empty/order.svg、无搜索结果=/assets/empty/search.svg |
 | 来源与许可留痕 | ✅ artist 台账已落盘（2026-12-13），本 README 下方已复制留痕；权威台账以仓库根 `assets/来源与许可.md` 为准 |
 
