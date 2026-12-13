@@ -1,0 +1,50 @@
+# Java / Maven / IDEA
+target/
+*.class
+*.jar
+!docs/**/*.jar
+*.war
+.idea/
+*.iml
+*.iws
+out/
+logs/
+*.log
+
+# Node / Vue / VSCode
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+coverage/
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时与运行时产物
+.tmp/
+uploads/tmp/
+*.blend1
+__pycache__/
+
+# 素材过程稿（废稿/原图/候选，不入仓库；最终素材与许可记录入仓库）
+assets/_raw/
+assets/_rejected/
+assets/_cand/
+.tools/_cand/
+.tools/_raw/
+# ============ 作业文档与开发过程资料（本地保留，不入库） ============
+/docs/
+/.tools/
+/assets/
+/PROJECT-STATE.md
+软件工程实训报告*.docx
+软件工程实训报告*.pdf
+软件工程实训报告模板.docx
+~$*
+
+# IDE
+.vscode/

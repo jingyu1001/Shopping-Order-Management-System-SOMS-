@@ -1,0 +1,77 @@
+/* ==========================================================================
+ SOMS 前台共享样式
+ 用途：登录/注册同构卡片等前台共享样式，由 Login.vue / Register.vue 按需引入。
+ 纪律：颜色一律 var(--*) 设计令牌（tokens.css 由 main.js 全局引入）；
+ 禁止渐变、禁止私自彩色值；静态卡片 1px 边框 + 无阴影。
+ 修正记录（2026-12-13）：盒模型 border-box（卡片外宽恰 400px）；Logo 素材 A1 入位换 img。
+ ==========================================================================*/
+
+/* 登录/注册：浅灰底全屏垂直水平居中（独立极简页，不套 FrontLayout）*/
+.auth-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-page);
+  padding: var(--space-5);
+}
+
+/* 400px 白卡片：1px 边框 + 8px 圆角
+ border-box 保证含 padding/边框的外宽恰为 400px*/
+.auth-card {
+  box-sizing: border-box;
+  width: 400px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+/* 品牌区：Logo 素材 A1*/
+.auth-brand {
+  text-align: center;
+  margin-bottom: var(--space-5);
+}
+.auth-brand .logo-img {
+  display: block;
+  height: 40px;
+  width: auto;
+  margin: 0 auto;
+}
+.auth-brand .sub {
+  font-size: var(--font-size-sm);
+  color: var(--text-placeholder);
+  margin-top: var(--space-1);
+}
+
+/* 卡片标题：「登录 SOMS / 注册 SOMS」20px/600*/
+.auth-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  margin: 0 0 var(--space-5);
+  color: var(--text-primary);
+}
+
+/* 底部引导链接行：13px 次要色*/
+.auth-foot {
+  text-align: center;
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* 通栏主按钮*/
+.auth-submit {
+  width: 100%;
+}
+
+/* 表单标签：顶部对齐 13px 次要色（线框 login/register.html 的 label 样式）*/
+.auth-card .el-form-item__label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  padding-bottom: var(--space-2);
+  line-height: 1.5;
+}

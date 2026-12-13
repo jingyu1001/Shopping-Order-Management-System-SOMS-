@@ -1,0 +1,13 @@
+# Maven 构建产物
+target/
+
+# IDEA 工程文件（IDEA Open backend/ 时自动生成，不入库）
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VSCode / 系统杂项
+.vscode/
+.DS_Store
+Thumbs.db

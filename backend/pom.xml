@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SOMS 购物订单管理系统 · 后端 Maven 工程（阶段一脚手架）
+  依据：docs/architecture/架构设计.md v1.1 §2/§4、docs/tasks/阶段一_任务单_dev-1_后端脚手架.md
+  打开方式：IntelliJ IDEA 直接 Open backend/ 即可识别并运行 SomsApplication
+  构建要求：JDK 21（JAVA_HOME 已指向 C:\Users\ASUS\.jdks\ms-21.0.9；PATH 默认 java 是 1.8，勿用）
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Spring Boot 父工程：统一管理依赖版本 -->
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.3.5</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>com.soms</groupId>
+  <artifactId>soms-backend</artifactId>
+  <version>0.1.0</version>
+  <name>soms-backend</name>
+  <description>SOMS 购物订单管理系统 · 后端（阶段一脚手架：health / db-check 锚点）</description>
+
+  <properties>
+    <java.version>21</java.version>
+    <mybatis-plus.version>3.5.9</mybatis-plus.version>
+    <jjwt.version>0.12.6</jjwt.version>
+    <jacoco.version>0.8.12</jacoco.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!-- Web：REST JSON -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- 参数校验（@Valid / jakarta.validation） -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+
+    <!-- MyBatis-Plus：Boot3 专用 starter（含 spring-boot-starter-jdbc / JdbcTemplate） -->
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+      <version>${mybatis-plus.version}</version>
+    </dependency>
+
+    <!-- MP 3.5.9 官方伴生模块：分页插件 PaginationInnerInterceptor 必需
+         （lead 2026-12-13 批准，属已批准 starter 的技术性补全，架构 §2 已补记） -->
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-jsqlparser</artifactId>
+      <version>${mybatis-plus.version}</version>
+    </dependency>
+
+    <!-- MySQL 驱动：版本由 Boot 管理 -->
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <!-- 密码加密：仅用 BCryptPasswordEncoder，不引入 spring-security 全家桶 -->
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-crypto</artifactId>
+    </dependency>
+
+    <!-- Lombok：实体/DTO 减样板代码 -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- JWT 三件套（阶段二启用，按任务单先引入） -->
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-api</artifactId>
+      <version>${jjwt.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-impl</artifactId>
+      <version>${jjwt.version}</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-jackson</artifactId>
+      <version>${jjwt.version}</version>
+      <scope>runtime</scope>
+    </dependency>
+
+    <!-- 测试：JUnit5 + MockMvc + Mockito -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- 可执行 jar：mvn package 后 java -jar target/soms-backend-0.1.0.jar -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <excludes>
+            <exclude>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+            </exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+
+      <!-- JaCoCo：prepare-agent 挂探针；report 绑定 test 阶段，mvn test 即出覆盖率报告。
+           环境 workaround（2026-12-13 实测）：本工程路径含中文与全角括号，JaCoCo agent 的
+           destfile 经 -javaagent 传递后无法在中文路径落盘（ASCII/8.3 短路径对照实验证实），
+           故 exec 数据文件放 ${user.home}/.soms-build/（纯 ASCII）；HTML/CSV 报告仍生成在
+           target/site/jacoco/（report 在 Maven 进程内执行，不受该限制）。 -->
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>${jacoco.version}</version>
+        <configuration>
+          <destFile>${user.home}/.soms-build/jacoco.exec</destFile>
+          <dataFile>${user.home}/.soms-build/jacoco.exec</dataFile>
+        </configuration>
+        <executions>
+          <execution>
+            <id>jacoco-prepare-agent</id>
+            <goals>
+              <goal>prepare-agent</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>jacoco-report</id>
+            <phase>test</phase>
+            <goals>
+              <goal>report</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
