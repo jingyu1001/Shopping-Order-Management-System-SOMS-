@@ -1,0 +1,66 @@
+﻿{
+    "dq":  "DQ-20261213-0022",
+    "phase":  "Api",
+    "startedAt":  "2026-12-13T18:41:42.1273684+08:00",
+    "steps":  [
+                  {
+                      "step":  "baseline0",
+                      "counts":  "3,4,8,1,0,0,0",
+                      "customers":  2,
+                      "hash":  3,
+                      "stocks":  "100,50,200,300,150,80,500,120",
+                      "id284Hash":  "$2a$10$h/G.1Qe7ltTCCJdUGiU5I.osz1716PqXxeulsT/h0Ve.m9icDPpPu",
+                      "residue":  0,
+                      "expectedBaselineOk":  true
+                  },
+                  {
+                      "step":  "mvn",
+                      "tests":  "101/101",
+                      "jacocoPct":  96.06
+                  },
+                  {
+                      "step":  "api2",
+                      "exit":  0,
+                      "json":  "C:\\Users\\ASUS\\Desktop\\Shopping Order Management System（SOMS）\\docs\\test\\reports\\阶段五后端集成_阶段二接口结果-DQ-20261213-0022.json"
+                  },
+                  {
+                      "step":  "api3",
+                      "exit":  0,
+                      "json":  "C:\\Users\\ASUS\\Desktop\\Shopping Order Management System（SOMS）\\docs\\test\\reports\\阶段五后端集成_阶段三接口结果-DQ-20261213-0022.json"
+                  },
+                  {
+                      "step":  "api4",
+                      "exit":  0,
+                      "json":  "C:\\Users\\ASUS\\Desktop\\Shopping Order Management System（SOMS）\\docs\\test\\reports\\阶段五后端集成_阶段四接口结果-DQ-20261213-0022.json"
+                  },
+                  {
+                      "step":  "baseline1",
+                      "counts":  "3,4,8,1,0,0,0",
+                      "customers":  2,
+                      "hash":  3,
+                      "stocks":  "100,50,200,300,150,80,500,120",
+                      "id284Hash":  "$2a$10$h/G.1Qe7ltTCCJdUGiU5I.osz1716PqXxeulsT/h0Ve.m9icDPpPu",
+                      "residue":  0,
+                      "checks":  {
+                                     "countsEqual":  true,
+                                     "customersEqual":  true,
+                                     "hashEqual":  true,
+                                     "stocksSeed":  true,
+                                     "id284Intact":  true,
+                                     "residueZero":  true
+                                 }
+                  }
+              ],
+    "exits":  {
+                  "api2":  0,
+                  "api3":  0,
+                  "api4":  0
+              },
+    "pass":  true,
+    "error":  null,
+    "jacocoPct":  96.06,
+    "mvnLog":  "C:\\Users\\ASUS\\Desktop\\Shopping Order Management System（SOMS）\\docs\\test\\reports\\mvn-package-tester-s5-joint-DQ-20261213-0022.log",
+    "endedAt":  "2026-12-13T18:43:03.1517186+08:00",
+    "elapsedMinutes":  1.4,
+    "baselineOk":  true
+}

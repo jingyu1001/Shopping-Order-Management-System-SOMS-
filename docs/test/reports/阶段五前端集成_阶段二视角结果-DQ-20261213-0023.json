@@ -1,0 +1,230 @@
+{
+  "dq": "DQ-20261213-0023",
+  "base": "http://127.0.0.1:5173",
+  "testUser": "SOMSTEST_cdp0560",
+  "time": "2026-12-13T10:48:52.874Z",
+  "total": 15,
+  "pass": 15,
+  "fail": 0,
+  "results": [
+    {
+      "id": "G1",
+      "name": "/login 渲染与令牌",
+      "pass": true,
+      "detail": {
+        "w": 400,
+        "radius": "8px",
+        "btnBg": "rgb(61, 107, 153)",
+        "title": "登录 SOMS",
+        "pageBg": "rgb(245, 246, 248)"
+      }
+    },
+    {
+      "id": "G2",
+      "name": "/login 空提交内联校验",
+      "pass": true,
+      "detail": [
+        "请输入用户名",
+        "请输入密码"
+      ]
+    },
+    {
+      "id": "G4",
+      "name": "/register 真实注册闭环（不发 token）",
+      "pass": true,
+      "detail": {
+        "user": "SOMSTEST_cdp0560",
+        "url": "/login",
+        "tokenEmpty": true
+      }
+    },
+    {
+      "id": "G3",
+      "name": "/login 错密码防枚举文案",
+      "pass": true,
+      "detail": {
+        "msgs": [
+          "用户名或密码错误"
+        ]
+      }
+    },
+    {
+      "id": "G5",
+      "name": "/login 成功闭环（token/昵称/跳转）",
+      "pass": true,
+      "detail": {
+        "url": "/",
+        "role": "CUSTOMER",
+        "nick": "CDP测试同学"
+      }
+    },
+    {
+      "id": "G6",
+      "name": "/ 首页真实 API 数据",
+      "pass": true,
+      "detail": {
+        "count": 8,
+        "names": [
+          "挂耳咖啡 20 包混合装",
+          "中性笔 0.5mm 十支装",
+          "软件工程导论（第7版）",
+          "桌面收纳盒三件套",
+          "简约运动水壶 750ml",
+          "便携充电宝 10000mAh",
+          "机械键盘 87 键",
+          "无线蓝牙耳机"
+        ],
+        "tags": [
+          "全部",
+          "数码电子",
+          "家居生活",
+          "图书文具",
+          "食品饮料"
+        ],
+        "pager": true,
+        "imgs": 4,
+        "ph": 4,
+        "hint": ""
+      }
+    },
+    {
+      "id": "G7",
+      "name": "分类过滤/搜索/空态",
+      "pass": true,
+      "detail": {
+        "cat": [
+          "/?categoryId=1",
+          3
+        ],
+        "kw": [
+          1,
+          "关键词「耳机」 · 共 1 件结果"
+        ],
+        "empty": [
+          0,
+          "换个关键词试试"
+        ]
+      }
+    },
+    {
+      "id": "G8",
+      "name": "守卫/顾客 403/ADMIN 登录",
+      "pass": true,
+      "detail": {
+        "guarded": [
+          "/cart",
+          "/checkout",
+          "/orders",
+          "/orders/1",
+          "/profile",
+          "/admin"
+        ],
+        "customer403": "/",
+        "adminUrl": "/admin"
+      }
+    },
+    {
+      "id": "G9",
+      "name": "后台分类/商品页真实数据",
+      "pass": true,
+      "detail": {
+        "cat": {
+          "rows": 4,
+          "title": "分类管理",
+          "crumb": "后台/分类管理/"
+        },
+        "prod": {
+          "rows": 8,
+          "switches": 8,
+          "total": "共 8 条"
+        }
+      }
+    },
+    {
+      "id": "G10",
+      "name": "个人中心渲染/退出清 token",
+      "pass": true,
+      "detail": {
+        "title": "个人中心",
+        "uname": "SOMSTEST_cdp0560",
+        "tabs": 3
+      }
+    },
+    {
+      "id": "G11",
+      "name": "未匹配路由兜底 /",
+      "pass": true,
+      "detail": "/"
+    },
+    {
+      "id": "G12",
+      "name": "运行时颜色纪律",
+      "pass": true,
+      "detail": [
+        [
+          "/",
+          {
+            "gradients": 0,
+            "violationCount": 0,
+            "violations": []
+          }
+        ],
+        [
+          "/login",
+          {
+            "gradients": 0,
+            "violationCount": 0,
+            "violations": []
+          }
+        ],
+        [
+          "/register",
+          {
+            "gradients": 0,
+            "violationCount": 0,
+            "violations": []
+          }
+        ],
+        [
+          "/admin/products",
+          {
+            "gradients": 0,
+            "violationCount": 0,
+            "violations": []
+          }
+        ]
+      ]
+    },
+    {
+      "id": "G13",
+      "name": "console 无意外错误",
+      "pass": true,
+      "detail": {
+        "consoleErrors": 0,
+        "netErrors": 0
+      }
+    },
+    {
+      "id": "G14",
+      "name": "5173 代理 → 8080 锚点",
+      "pass": true,
+      "detail": {
+        "health": 200,
+        "db": 200
+      }
+    },
+    {
+      "id": "G15",
+      "name": "遗留数值 role 刷新恢复收敛（O-05）",
+      "pass": true,
+      "detail": {
+        "legacyRole": 1,
+        "afterMe": "ADMIN",
+        "adminAccess": "/admin",
+        "note": "初始快照数值 role 在 /me 前的首跳守卫行为属过渡期边缘（O-05），收敛后正常"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "netErrors": []
+}

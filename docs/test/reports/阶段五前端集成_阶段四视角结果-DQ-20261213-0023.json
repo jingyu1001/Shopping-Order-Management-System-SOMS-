@@ -1,0 +1,317 @@
+{
+  "dq": "DQ-20261213-0023",
+  "kind": "阶段四前端集成",
+  "fe": "http://127.0.0.1:5173",
+  "api": "http://127.0.0.1:8080",
+  "run": "b8b7",
+  "users": {
+    "U1": "SOMSTEST_uib8b7",
+    "U2": "SOMSTEST_uxb8b7",
+    "u2Id": 500
+  },
+  "product": 1056,
+  "catId": 72,
+  "orderIds": [
+    410
+  ],
+  "time": "2026-12-13T10:50:58.341Z",
+  "total": 13,
+  "pass": 13,
+  "fail": 0,
+  "results": [
+    {
+      "id": "SETUP",
+      "name": "API 构造态就绪（U1/U2/分类/商品）",
+      "pass": true,
+      "detail": {
+        "U1": "SOMSTEST_uib8b7",
+        "U2": "SOMSTEST_uxb8b7",
+        "catId": 72,
+        "P1": 1056
+      }
+    },
+    {
+      "id": "F01",
+      "name": "前台页面冒烟（登录/注册/首页/详情/购物车/结算/订单/个人中心）",
+      "pass": true,
+      "detail": [
+        {
+          "path": "/",
+          "title": "首页 · SOMS",
+          "len": 395,
+          "newErrors": 0
+        },
+        {
+          "path": "/product/1056",
+          "title": "商品详情 · SOMS",
+          "len": 169,
+          "newErrors": 0
+        },
+        {
+          "path": "/cart",
+          "title": "购物车 · SOMS",
+          "len": 80,
+          "newErrors": 0
+        },
+        {
+          "path": "/checkout",
+          "title": "确认订单 · SOMS",
+          "len": 84,
+          "newErrors": 0
+        },
+        {
+          "path": "/orders",
+          "title": "我的订单 · SOMS",
+          "len": 98,
+          "newErrors": 0
+        },
+        {
+          "path": "/profile",
+          "title": "个人中心 · SOMS",
+          "len": 132,
+          "newErrors": 0
+        },
+        {
+          "path": "/login",
+          "title": "登录 · SOMS",
+          "len": 33,
+          "newErrors": 0
+        },
+        {
+          "path": "/register",
+          "title": "注册 · SOMS",
+          "len": 43,
+          "newErrors": 0
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "空态三素材 + 地址空态（契约 §3.2 打磨）",
+      "pass": true,
+      "detail": {
+        "cart": {
+          "svg": true,
+          "text": true,
+          "btn": true
+        },
+        "orders": {
+          "svg": true,
+          "text": true,
+          "btn": true
+        },
+        "search": {
+          "svg": true,
+          "text": true
+        },
+        "addr": {
+          "empty": true,
+          "text": true,
+          "btn": true
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "name": "图片失败灰占位（4 类缺图商品「暂无图片」）",
+      "pass": true,
+      "detail": {
+        "placeholders": 9,
+        "text": 9,
+        "cards": 12
+      }
+    },
+    {
+      "id": "F04",
+      "name": "仪表盘 6 卡 + 状态分布与 API 对账（TC-STAT-009）",
+      "pass": true,
+      "detail": {
+        "cards": [
+          {
+            "label": "今日订单",
+            "value": "2"
+          },
+          {
+            "label": "今日销售额",
+            "value": "¥200.00"
+          },
+          {
+            "label": "累计订单",
+            "value": "2"
+          },
+          {
+            "label": "累计销售额",
+            "value": "¥200.00"
+          },
+          {
+            "label": "商品总数",
+            "value": "14"
+          },
+          {
+            "label": "用户总数",
+            "value": "6"
+          }
+        ],
+        "dist": [
+          {
+            "name": "待支付",
+            "count": "0",
+            "barW": "0%"
+          },
+          {
+            "name": "已支付",
+            "count": "0",
+            "barW": "0%"
+          },
+          {
+            "name": "已发货",
+            "count": "1",
+            "barW": "100%"
+          },
+          {
+            "name": "已完成",
+            "count": "0",
+            "barW": "0%"
+          },
+          {
+            "name": "已取消",
+            "count": "1",
+            "barW": "100%"
+          }
+        ],
+        "api": [
+          2,
+          200,
+          2,
+          200,
+          14,
+          6
+        ]
+      }
+    },
+    {
+      "id": "F05",
+      "name": "用户管理列表/筛选/管理员行无按钮/主人账号行无按钮（TC-UM-001/TC-UM-011）",
+      "pass": true,
+      "detail": {
+        "baseRows": 7,
+        "total": "共 7 条",
+        "adminBtns": [],
+        "ownerBtns": [
+          "禁用"
+        ],
+        "put284": 0
+      }
+    },
+    {
+      "id": "F06",
+      "name": "禁用→登录 403→启用恢复（UI 闭环，TC-UM-002/003）+ 消息盒中文 locale",
+      "pass": true,
+      "detail": {
+        "disableMsg": "确定禁用用户「SOMSTEST_uxb8b7」？禁用后该用户下次登录将被拒绝。",
+        "login403": "账号已被禁用，请联系管理员",
+        "enableLogin": 200
+      }
+    },
+    {
+      "id": "F07",
+      "name": "EP 按需引入全组件回归（下拉/对话框/开关/分页/v-loading/中文 locale/样式覆盖）",
+      "pass": true,
+      "detail": {
+        "dropdown": [
+          "顾客",
+          "管理员",
+          "正常",
+          "禁用",
+          "10条/页",
+          "20条/页",
+          "50条/页"
+        ],
+        "dialog": "新增分类",
+        "switch": 1,
+        "pager": "共 7 条",
+        "loadingMask": 1
+      }
+    },
+    {
+      "id": "F08",
+      "name": "防重复提交 loading：加购/支付严格双击 + 登录现实双击",
+      "pass": true,
+      "detail": {
+        "addReqs": 1,
+        "addMid": {
+          "loading": true,
+          "disabled": true
+        },
+        "payReqs": 1,
+        "payMid": {
+          "loading": true,
+          "disabled": true
+        },
+        "loginReqs": 1,
+        "payOrderId": 410
+      }
+    },
+    {
+      "id": "F09",
+      "name": "错误文案回归：错误密码/防枚举/顾客 403/401 清 token（契约 §3.1）",
+      "pass": true,
+      "detail": {
+        "wrongPwd": "ok",
+        "enumeration": "ok",
+        "customer403": "/",
+        "invalidTokenRedirect": "/login?redirect=/"
+      }
+    },
+    {
+      "id": "F10",
+      "name": "颜色纪律 + EP 派生色/令牌覆盖（按需引入后不回退）",
+      "pass": true,
+      "detail": {
+        "successBg": "rgb(237, 242, 237)",
+        "primaryBg": "rgb(61, 107, 153)",
+        "tableBorder": "rgb(237, 239, 242)",
+        "pages": [
+          [
+            "/",
+            0
+          ],
+          [
+            "/admin",
+            0
+          ],
+          [
+            "/admin/users",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "F11",
+      "name": "console 零意外错误 + 5173 代理锚点",
+      "pass": true,
+      "detail": {
+        "consoleErrors": 0,
+        "netErrors": 0,
+        "health": 200
+      }
+    },
+    {
+      "id": "F12",
+      "name": "主人账号 id=284 网络零写断言（TC-UM-011 前端段）",
+      "pass": true,
+      "detail": {
+        "writes284": 0,
+        "deletes": 0,
+        "totalRequests": 1110
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "netErrors": [],
+  "netSummary": {
+    "total": 1110,
+    "user284Writes": 0
+  }
+}

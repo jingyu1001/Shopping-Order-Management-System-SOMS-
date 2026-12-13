@@ -1,0 +1,169 @@
+{
+  "dq": "DQ-20261213-0023",
+  "fe": "http://127.0.0.1:5173",
+  "user": "SOMSTEST_cdp500e",
+  "orderIds": [
+    408,
+    409
+  ],
+  "products": {
+    "PA": 1051,
+    "PB": 1052,
+    "PC": 1053,
+    "PD": 1054,
+    "PE": 1055
+  },
+  "catId": 71,
+  "time": "2026-12-13T10:49:41.882Z",
+  "total": 12,
+  "pass": 12,
+  "fail": 0,
+  "results": [
+    {
+      "id": "SETUP",
+      "name": "API 构造态就绪",
+      "pass": true,
+      "detail": {
+        "USER": "SOMSTEST_cdp500e",
+        "PA": 1051,
+        "PB": 1052,
+        "PC": 1053,
+        "PD": 1054,
+        "PE": 1055,
+        "catId": 71,
+        "addrId": 512
+      }
+    },
+    {
+      "id": "H1",
+      "name": "UI 登录+徽标 Σquantity",
+      "pass": true,
+      "detail": {
+        "url": "/",
+        "badge": "2"
+      }
+    },
+    {
+      "id": "H2",
+      "name": "购物车改数量/删除/合计",
+      "pass": true,
+      "detail": {
+        "rows0": 1,
+        "badge3": "3",
+        "rows1": 0,
+        "badge0": null
+      }
+    },
+    {
+      "id": "H3",
+      "name": "失效三口径标灰/勾选禁用",
+      "pass": true,
+      "detail": {
+        "rows": 4,
+        "pc": true,
+        "pd": true,
+        "peGray": false
+      }
+    },
+    {
+      "id": "H4",
+      "name": "结算页下单闭环",
+      "pass": true,
+      "detail": {
+        "url": "/orders/408",
+        "order1": 408,
+        "badgeAfter": "4"
+      }
+    },
+    {
+      "id": "H5",
+      "name": "UI 支付+已支付隐藏取消（硬验收点）",
+      "pass": true,
+      "detail": {
+        "paid": true,
+        "cancelHidden": true,
+        "ops": []
+      }
+    },
+    {
+      "id": "H6",
+      "name": "列表按钮映射+UI 取消",
+      "pass": true,
+      "detail": {
+        "paidBtns": [],
+        "pendingBtns": [
+          "立即支付",
+          "取消订单"
+        ],
+        "cancelled": 40
+      }
+    },
+    {
+      "id": "H7",
+      "name": "OrderManage 列表/抽屉480/UI 发货",
+      "pass": true,
+      "detail": {
+        "rows": 2,
+        "filtered": 2,
+        "drawerW": 480,
+        "shipped": 20
+      }
+    },
+    {
+      "id": "H8",
+      "name": "顾客 403/守卫回归",
+      "pass": true,
+      "detail": {
+        "guest": "/login?redirect=/cart",
+        "customer403": "/"
+      }
+    },
+    {
+      "id": "H9",
+      "name": "颜色纪律+EP 派生色复核",
+      "pass": true,
+      "detail": {
+        "pages": [
+          [
+            "/",
+            0
+          ],
+          [
+            "/login",
+            0
+          ],
+          [
+            "/cart",
+            0
+          ],
+          [
+            "/orders",
+            0
+          ]
+        ],
+        "successBg": "rgb(237, 242, 237)",
+        "tableBorder": "rgb(237, 239, 242)"
+      }
+    },
+    {
+      "id": "H10",
+      "name": "console 无意外错误",
+      "pass": true,
+      "detail": {
+        "consoleErrors": 0,
+        "netErrors": 0
+      }
+    },
+    {
+      "id": "H11",
+      "name": "5173 代理→8080 锚点",
+      "pass": true,
+      "detail": {
+        "health": 200,
+        "db": 200
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "netErrors": []
+}

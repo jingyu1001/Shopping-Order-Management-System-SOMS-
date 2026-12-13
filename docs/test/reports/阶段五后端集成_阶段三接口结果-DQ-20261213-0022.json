@@ -1,0 +1,298 @@
+{
+  "dq": "DQ-20261213-0022",
+  "phase": "阶段五集成-阶段三接口",
+  "base": "http://127.0.0.1:8080",
+  "time": "2026-12-13T10:42:52.269Z",
+  "total": 23,
+  "pass": 23,
+  "fail": 0,
+  "results": [
+    {
+      "id": "BASE0",
+      "name": "窗口初动态基线",
+      "pass": true,
+      "detail": {
+        "counts": "3,4,8,1,0,0,0",
+        "stocks": "100,50,200,300,150,80,500,120",
+        "id284": "284|user|大鲸鱼|0|1|$2a$10$h/G.1Qe7ltTCCJdU"
+      }
+    },
+    {
+      "id": "SETUP",
+      "name": "构造态就绪（2 用户/1 分类/3 商品/2 地址）",
+      "pass": true,
+      "detail": {
+        "u1": "SOMSTEST_o15b2d",
+        "u2": "SOMSTEST_o25b2d",
+        "p1": 990,
+        "p2": 991,
+        "pRace": 992,
+        "catId": 68
+      }
+    },
+    {
+      "id": "TC-ADDR-001/005",
+      "name": "地址 CRUD 校验/归属 404/全量更新",
+      "pass": true,
+      "detail": {
+        "bad": 400,
+        "own": [
+          404,
+          404,
+          404
+        ]
+      }
+    },
+    {
+      "id": "TC-ADDR-003",
+      "name": "默认唯一事务三入口/幂等/并发设默认",
+      "pass": true,
+      "detail": {
+        "afterPost": "1",
+        "afterConcurrent": "1"
+      }
+    },
+    {
+      "id": "TC-ADDR-002",
+      "name": "地址上限 20 定稿文案",
+      "pass": true,
+      "detail": {
+        "count": "20",
+        "msg": "收货地址数量已达上限（20条）"
+      }
+    },
+    {
+      "id": "TC-ADDR-004",
+      "name": "删默认不补设",
+      "pass": true,
+      "detail": {
+        "deleted": "490",
+        "defaultsAfter": "0"
+      }
+    },
+    {
+      "id": "TC-CART-001",
+      "name": "加购/累加/库存上限文案",
+      "pass": true,
+      "detail": {
+        "merged": 3,
+        "over": "超出库存上限（当前库存10）"
+      }
+    },
+    {
+      "id": "TC-CART-003/004/005",
+      "name": "valid 三口径/下架拒绝/改数量/归属 404",
+      "pass": true,
+      "detail": {
+        "validLowStock": true,
+        "delistedMsg": "商品已下架，请删除该条目",
+        "own": [
+          404,
+          404
+        ]
+      }
+    },
+    {
+      "id": "TC-CART-002",
+      "name": "种类上限 50（已有品累加放行）",
+      "pass": true,
+      "detail": {
+        "kinds": 50,
+        "r51": "购物车商品种类已达上限（50种）",
+        "accumulateAtCap": 3
+      }
+    },
+    {
+      "id": "TC-ORD-001",
+      "name": "下单七步后置断言（总额/订单号/双快照/扣库存/删购物车）",
+      "pass": true,
+      "detail": {
+        "orderNo": "20261213184244187914",
+        "total": 79.5,
+        "stockAfter": [
+          7,
+          3
+        ]
+      }
+    },
+    {
+      "id": "TC-ORD-002/003/004+009",
+      "name": "正链 pay→ship→confirm+时间线+详情结构",
+      "pass": true,
+      "detail": {
+        "chain": [
+          10,
+          20,
+          30
+        ],
+        "timeline": {
+          "createdAt": "2026-12-13 18:42:44",
+          "payTime": "2026-12-13 18:42:44",
+          "shipTime": "2026-12-13 18:42:44",
+          "finishTime": "2026-12-13 18:42:44",
+          "cancelTime": null
+        }
+      }
+    },
+    {
+      "id": "TC-ORD-005",
+      "name": "取消回补库存逐项实证（多商品单）",
+      "pass": true,
+      "detail": {
+        "before": [
+          7,
+          3
+        ],
+        "restored": [
+          7,
+          3
+        ]
+      }
+    },
+    {
+      "id": "TC-ORD-008/010",
+      "name": "列表筛选/装配字段/下单参数校验",
+      "pass": true,
+      "detail": {
+        "filter": 1,
+        "dupDeduct": 1
+      }
+    },
+    {
+      "id": "TC-ORD-006/007",
+      "name": "归属 404 防探测/顾客 admin 403",
+      "pass": true,
+      "detail": {
+        "detail": 404,
+        "pay": 404,
+        "admin": 403
+      }
+    },
+    {
+      "id": "TC-ORD-011（契约 v1.1 §0）",
+      "name": "订单路径 ID 非法统一 400 先于归属/状态（全 6 路径×非数字/≤0）",
+      "pass": true,
+      "detail": {
+        "checked": 18
+      }
+    },
+    {
+      "id": "TC-ORD-M01~M16",
+      "name": "非法流转全矩阵 409 统一文案+状态不变",
+      "pass": true,
+      "detail": {
+        "matrix16": 16,
+        "notFound": 404
+      }
+    },
+    {
+      "id": "TC-RACE-001×3轮",
+      "name": "并发抢最后一件（修复点①实时库存断言）",
+      "pass": true,
+      "detail": [
+        {
+          "round": 1,
+          "failMsg": "库存不足：SOMSTEST-抢购5b2d（当前库存0）",
+          "stock": 0
+        },
+        {
+          "round": 2,
+          "failMsg": "库存不足：SOMSTEST-抢购5b2d（当前库存0）",
+          "stock": 0
+        },
+        {
+          "round": 3,
+          "failMsg": "库存不足：SOMSTEST-抢购5b2d（当前库存0）",
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "id": "TC-RACE-002",
+      "name": "库存不足整体失败+缺货商品名+无部分下单",
+      "pass": true,
+      "detail": {
+        "msg": "库存不足：SOMSTEST-商品B5b2d（当前库存1）",
+        "noPartial": true
+      }
+    },
+    {
+      "id": "TC-RACE-005×3轮",
+      "name": "并发守卫回查区分（修复点②）",
+      "pass": true,
+      "detail": {
+        "rounds": [
+          {
+            "round": 1,
+            "codes": [
+              200,
+              409
+            ],
+            "final": 10
+          },
+          {
+            "round": 2,
+            "codes": [
+              200,
+              409
+            ],
+            "final": 10
+          },
+          {
+            "round": 3,
+            "codes": [
+              200,
+              409
+            ],
+            "final": 10
+          }
+        ],
+        "deleted": [
+          404,
+          404
+        ]
+      }
+    },
+    {
+      "id": "TC-SNAP-001~004",
+      "name": "改价/改名/下架/删地址后历史订单不变",
+      "pass": true,
+      "detail": {
+        "oldPrice": 19.9,
+        "newOrderTotal": 999
+      }
+    },
+    {
+      "id": "TC-ADM-008a/b",
+      "name": "删除被订单引用商品 400/仅购物车引用清理",
+      "pass": true,
+      "detail": {
+        "blocked": "该商品存在历史订单，无法删除，建议改为下架",
+        "cartCleanup": true
+      }
+    },
+    {
+      "id": "TC-AORD-001/002/003",
+      "name": "后台筛选/详情/发货守卫",
+      "pass": true,
+      "detail": {
+        "exact": 1,
+        "partial": 0,
+        "fuzzy": 16,
+        "detail": "SOMSTEST_o15b2d"
+      }
+    },
+    {
+      "id": "CLEANUP",
+      "name": "级联清理+基线断言（含种子库存原值）",
+      "pass": true,
+      "detail": {
+        "counts": "3,4,8,1,0,0,0",
+        "stocks": "100,50,200,300,150,80,500,120",
+        "residue": "0",
+        "hash": "3",
+        "id284Intact": true
+      }
+    }
+  ]
+}
