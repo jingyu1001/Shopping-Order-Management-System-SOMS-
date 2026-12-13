@@ -46,7 +46,7 @@ onMounted(async () => {
   }
 })
 
-// 登录态与角色（getter 由 dev-3 user store 提供，兼容 role 数字/字符串两种口径）
+// 登录态与角色（只消费 dev-3 user store getter；role 经 setUser 归一化恒字符串 CUSTOMER/ADMIN）
 const isLogin = computed(() => userStore.isLoggedIn)
 const displayName = computed(() => userStore.nickname || '用户')
 const isAdmin = computed(() => userStore.isAdmin)
@@ -59,8 +59,7 @@ function onSearch() {
   router.push({ path: '/', query: kw ? { keyword: kw } : {} })
 }
 
-// 分类下拉：点击跳首页带 categoryId（布局 §3.1；阶段一首页用种子本地过滤）
-// TODO 阶段二：分类数据改 GET /api/categories
+// 分类下拉：点击跳首页带 categoryId（布局 §3.1；分类数据已接 GET /api/categories）
 function onCategory(id) {
   router.push({ path: '/', query: { categoryId: String(id) } })
 }
@@ -121,7 +120,7 @@ function onUserCommand(cmd) {
           <el-button @click="onSearch">搜索</el-button>
         </div>
 
-        <!-- 购物车入口：文字 + 主色小圆点徽标（阶段一静态 0） -->
+        <!-- 购物车入口：文字 + 主色小圆点徽标（阶段二恒 0，阶段三接 cart store） -->
         <router-link to="/cart" class="front-cart">
           购物车<span class="badge">{{ cartCount }}</span>
         </router-link>

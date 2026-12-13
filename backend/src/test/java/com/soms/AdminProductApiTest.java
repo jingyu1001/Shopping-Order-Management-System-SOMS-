@@ -216,6 +216,24 @@ class AdminProductApiTest extends AbstractApiTest {
     }
 
     @Test
+    @DisplayName("CR-07：后台列表 keyword 通配符同样转义为字面量（含下架商品）")
+    void keywordWildcardsLiteralAdmin() throws Exception {
+        String token = adminToken();
+        insertTestProduct("SOMSTEST-后台百分%Off", 0, 1);
+
+        JsonNode pct = performJson(MockMvcRequestBuilders.get("/api/admin/products")
+                .param("keyword", "%")
+                .header("Authorization", "Bearer " + token)).path("data");
+        assertEquals(1, pct.path("total").asLong(), "后台 % 按字面匹配（含下架），不得匹配全表");
+        assertEquals("SOMSTEST-后台百分%Off", pct.path("records").get(0).path("name").asText());
+
+        JsonNode und = performJson(MockMvcRequestBuilders.get("/api/admin/products")
+                .param("keyword", "_")
+                .header("Authorization", "Bearer " + token)).path("data");
+        assertEquals(0, und.path("total").asLong(), "无字面 _ 商品时应为空");
+    }
+
+    @Test
     @DisplayName("路径参数非数字 → 400 通用提示；JSON 语法错误 → 400")
     void malformedRequests() throws Exception {
         String token = adminToken();

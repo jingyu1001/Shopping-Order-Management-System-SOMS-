@@ -55,11 +55,40 @@
 - 我的 http.js/两管理页均原样展示后端 msg（拦截器统一），前端预校验文案与后端文案独立不冲突。
 - DQ 顺序：dev-2 已正式申请在前（12:1x），其释放通知我后我即提【调试申请】。
 
-## 3.2 待执行
+## 3.2 DQ-20261213-0008 浏览器自测结果（12:17 批准，窗口内释放办结）
+
+方法：双服务自启（JDK21 jar + vite）+ Edge headless CDP（Node 内置 WebSocket 脚本，无新依赖）+ API 断言 + MySQL 只读复核。
+证据：`docs/tasks/阶段二_dev-3_自测截图/dq8-results.json`（首跑 18 项）、`dq8-retest-results.json`（修正补测 4 项）、截图 dq8-{admin-dashboard,category-list,product-list,admin-restored,category-blocked,product-switch}.png。
+
+| 项 | 断言 | 结果 |
+|---|---|---|
+| S0 | 双服务就绪（health/5173） | ✅ |
+| S1 | 未登录 /admin → /login?redirect=/admin | ✅ |
+| S2 | admin/admin123 登录 → /admin，5 菜单，昵称「系统管理员」 | ✅ |
+| S3 | 分类列表基线 4 行 | ✅ |
+| S4 | 新增 SOMSTEST-分类A（排序 99）→ 5 行 | ✅ |
+| S5 | 重名 → 400「分类名已存在」原样展示，对话框保持 | ✅ |
+| S6 | 编辑回显+改名 → 列表更新 | ✅ |
+| S7 | 删除空分类（二次确认）→ 回 4 行 | ✅ |
+| S8R | 删除有商品分类 → 400「该分类下存在商品，无法删除，请先移除或转移商品」原样 | ✅（首跑 FAIL 为脚本旧 MessageBox 残留误判，补测实证） |
+| S9 | 商品列表 8 行「共 8 条」size=10 | ✅ |
+| S10R | Switch 下架→上架即时生效并还原（is-checked 翻转+「已下架」「已上架」消息） | ✅（首跑 aria 属性取错+旧消息未清，补测实证；幂等由 dev-1 冒烟覆盖） |
+| S11 | 编辑回显 = GET /admin/products/{id}（name/price/stock/description/imageUrl 逐项相等，含下架可查） | ✅ |
+| S12 | UI 对话框新增 SOMSTEST-商品T（分类下拉/价格 9.90/库存 5）→ 9 行 | ✅ |
+| S13R | 删除商品（二次确认）→ 回 8 行 | ✅（首跑脚本确认框时序误判，补测实证） |
+| S14 | 顾客 demo 入 /admin → 「无权限访问后台管理（403）」跳 / | ✅ |
+| S15 | 伪造 token → /me 401 清 token 跳 /login?redirect= | ✅ |
+| S16 | 登录后刷新 → /me 恢复昵称「系统管理员」 | ✅ |
+| S17R | 基线复核：分类 4/商品 8/双前缀 SOMSTEST 零残留 | ✅ |
+
+清理与停进程实测：users=2/addresses=1/cart=0/orders=0（只读 SELECT）；SOMSTEST-分类A/A改 UI 删除、SOMSTEST-商品T(id=40) 删除；java 按 PID 停、vite 停、Edge 16 进程清零；8080/5173/9222 FINAL 均无监听。【释放】已发 resource-mgr 办结。
+首跑 3 个 FAIL 均为**自测脚本断言缺陷**（非产品缺陷），修正后 4/4 实证通过；如实留痕不掩盖。
+
+## 3.3 待执行
 
 - [x] dev-2 视图齐后统一 npm run build（✅ 6.42s）
 - [x] dev-1 交付确认 + 文案清单备妥
-- [ ] dev-2 DQ 释放 → 我申请 DQ 执行 §3 清单
+- [x] DQ-0008 浏览器自测 18 项全过 + 清理 + 释放办结
 - [ ] 素材入位（cup 已闭环 1/8；r4 四张等正式指令；三张灰占位 lead 已裁）
 - [ ] 交 tester 抄送 lead
 

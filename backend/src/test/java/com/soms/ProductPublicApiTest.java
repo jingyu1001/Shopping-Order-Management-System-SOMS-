@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.soms.entity.Product;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -150,5 +151,26 @@ class ProductPublicApiTest extends AbstractApiTest {
 
         JsonNode list = getJson("/api/products?size=50", null).path("data");
         assertEquals(8, list.path("total").asLong(), "公开列表仅上架，下架不入列");
+    }
+
+    @Test
+    @DisplayName("CR-07：keyword 通配符 %/_ 转义为字面量，不匹配全表")
+    void keywordWildcardsLiteral() throws Exception {
+        insertTestProduct("SOMSTEST-百分50%Off", 1, 1);
+        insertTestProduct("SOMSTEST-下划线_Name", 1, 1);
+
+        // 搜 % 只命中名字含字面 % 的商品（种子 8 商品名无 %/_）
+        JsonNode pct = performJson(MockMvcRequestBuilders.get("/api/products").param("keyword", "%")).path("data");
+        assertEquals(1, pct.path("total").asLong(), "% 应按字面匹配，不得匹配全表");
+        assertEquals("SOMSTEST-百分50%Off", pct.path("records").get(0).path("name").asText());
+
+        // 搜 _ 只命中名字含字面 _ 的商品
+        JsonNode und = performJson(MockMvcRequestBuilders.get("/api/products").param("keyword", "_")).path("data");
+        assertEquals(1, und.path("total").asLong(), "_ 应按字面匹配");
+        assertEquals("SOMSTEST-下划线_Name", und.path("records").get(0).path("name").asText());
+
+        // 组合子串 50% 仍按字面匹配
+        JsonNode combo = performJson(MockMvcRequestBuilders.get("/api/products").param("keyword", "50%")).path("data");
+        assertEquals(1, combo.path("total").asLong());
     }
 }

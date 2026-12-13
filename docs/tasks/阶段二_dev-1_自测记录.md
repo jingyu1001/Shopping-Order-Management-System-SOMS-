@@ -87,7 +87,7 @@ SOMSTEST 残留=0（含 PLACEHOLDER 检查=0）  合法 $2a$ 60 字符哈希=2
 
 ## 4. 设计决策备忘（契约未明说处的实现口径）
 
-1. **500 文案分路径**：契约 §1.1/§1.2/§2.3 定稿「服务器繁忙，请稍后重试」，而阶段一 db-check 已验收文案为「服务器内部错误」（契约未指定）。GlobalExceptionHandler 兜底按请求路径区分：`/api/auth/**` 与 `/api/products/**` → 繁忙文案；其余（含 /api/db-check、/api/admin/**、/api/user/**）→ 服务器内部错误。阶段一行为零变化，阶段二契约逐字满足。
+1. **500 文案分路径（O-03 定稿对齐版）**：契约 §0 O-03 定稿「/api/health、/api/db-check 维持阶段一行为零变化；其余业务接口统一『服务器繁忙，请稍后重试』」。GlobalExceptionHandler 兜底仅对两个阶段一锚点返回「服务器内部错误」，**其余全部业务接口（含 admin/user）返回「服务器繁忙，请稍后重试」**。初版实现曾按 §1.1/§1.2/§2.3 局部文案将 admin/user 归入旧文案，tester 静态核验指出与 §0 定稿不符（定稿晚于实现，不判缺陷），已于 CR-07 同批修正（见 §8.3）。
 2. **商品详情非数字 id**：ProductController 局部 @ExceptionHandler(MethodArgumentTypeMismatchException) → 400「商品ID非法」（契约 §2.3）；后台同类型错误走全局 400「参数类型不正确」（契约未定稿，合理兜底）。
 3. **JSON 语法错误/缺失** → 全局 400「请求体格式不正确」（契约未定稿，合理兜底）；query 类型不匹配中文提示见 messages.properties。
 4. **PUT 商品全量更新**：MP updateById 忽略 null，改用 LambdaUpdateWrapper 显式 set 实现「未提交可选字段置缺省」（description=null 可落库）。
@@ -121,8 +121,8 @@ SOMSTEST 残留=0（含 PLACEHOLDER 检查=0）  合法 $2a$ 60 字符哈希=2
 | 新旧密码相同 | 400 | 新密码不能与旧密码相同 |
 | 手机号/邮箱格式 | 400 | 手机号格式不正确 / 邮箱格式不正确 |
 | 昵称超长 | 400 | 昵称不能超过30个字符 |
-| 认证/公开商品 500 | 500 | 服务器繁忙，请稍后重试 |
-| 其余路径 500 | 500 | 服务器内部错误 |
+| 阶段一锚点（/api/health、/api/db-check）500 | 500 | 服务器内部错误 |
+| 其余全部业务接口 500（含 auth/products/admin/user，O-03 定稿） | 500 | 服务器繁忙，请稍后重试 |
 
 ## 6. 联调指引（dev-2/dev-3）
 
@@ -139,3 +139,32 @@ SOMSTEST 残留=0（含 PLACEHOLDER 检查=0）  合法 $2a$ 60 字符哈希=2
 2. R-01（yml 口令外置）：实训接受硬编码，阶段五交付清单列已知限制（lead 口径）。
 3. 阶段三复用点：cart_item 清理逻辑已实现；OrderItem 实体/Mapper 已就绪；订单状态机/防超卖属阶段三。
 4. JaCoCo exec 竞态提示见 §3.2；tester 复跑 mvn test 后如覆盖率异常，单独重跑 mvn jacoco:report。
+
+## 8. CR-07 增补（keyword 通配符转义，2026-12-13 中午 lead 派单）
+
+> 背景：tester 静态验收 Q-01 提出 LIKE 通配符未转义（搜「%」匹配全表）；lead 裁定采 A，
+> architect/lead 落契约 CR-07（§2.2/§4.1：用户输入通配符 %/_ 须转义为字面量，按字面子串匹配）。
+
+### 8.1 实现（已完成，mvn test-compile BUILD SUCCESS）
+
+- `ProductServiceImpl.normalizeKeyword`：trim/长度校验后转义 `\→\\`、`%→\%`、`_→\_`
+  （MySQL LIKE 默认转义符 `\`，随 MP `.like()` 预编译参数生效，等价 `ESCAPE '\'`）。
+- **公开列表与后台列表共用该入口**（`AdminProductServiceImpl` 复用调用），一处修改两处生效。
+- 单测 +2（总用例 51→53）：
+  - `ProductPublicApiTest.keywordWildcardsLiteral`：搜 % 命中 1 条字面 % 商品、搜 _ 命中 1 条字面 _ 商品、组合「50%」字面匹配（种子 8 商品名无 %/_，不误命中）。
+  - `AdminProductApiTest.keywordWildcardsLiteralAdmin`：后台含下架商品同断言。
+- O-03 对齐再 +2（总用例 53→55）：`O03BusyMessageTest`（@MockBean 模拟 Mapper 故障，不触库）——auth 路径与 admin 路径未处理异常均 500「服务器繁忙，请稍后重试」；阶段一锚点旧文案回归由 HealthControllerDbDownTest 维持。
+- O-02 顺手关闭：application.yml 头注释更新为阶段二/架构 v1.2/契约 v1.0（含 CR-07）。
+- 契约 §0 O-03（500 分路径）已由 lead 补记，与 §4.1 实现口径一致。
+
+### 8.2 触库验证（DQ-20261213-0009，待 dev-3 DQ-0008 释放后执行）
+
+- 计划：mvn test 55 用例复跑（CR-07 转义 ×2 + O-03 繁忙文案 ×2 + 原 51）+ 重打包 jar（dev-3 停进程后覆盖，防运行中文件锁）+ JaCoCo 复核 + 基线复核。
+- 验证结果：（待 DQ-0009 执行后补记）
+
+### 8.3 O-03 定稿对齐修正（tester 静态核验提出，随 CR-07 同批处理）
+
+- 契约 §0 L20 定稿：/api/health、/api/db-check 维持阶段一行为零变化；**其余业务接口统一「服务器繁忙，请稍后重试」**。
+- 初版实现将 admin/user 归入「服务器内部错误」与定稿不符（定稿晚于实现，tester 不判缺陷）；已修正 GlobalExceptionHandler：仅两个阶段一锚点保留旧文案，其余全部业务接口繁忙文案。§4.1/§5 表述已同步更正。
+- 阶段一回归不受影响：HealthControllerDbDownTest 断言 /api/db-check →「服务器内部错误」维持通过。
+- tester 计划新增 ST-11 按定稿断言（health/db-check 旧文案回归 + 其余业务接口繁忙文案），联合窗口抽测。

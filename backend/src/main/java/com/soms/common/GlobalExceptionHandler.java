@@ -18,9 +18,8 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
  * → 400 + 首条字段错误；路径参数类型不匹配 → 400；请求体不可读 → 400；
  * 其余异常 → 500，日志记栈、响应不泄露内部细节。</p>
  *
- * <p>500 文案按契约分路径：/api/auth/** 与 /api/products/**（公开商品）契约定稿
- * 「服务器繁忙，请稍后重试」（契约 §1.1/§1.2/§2.3）；其余路径（含阶段一 /api/db-check
- * 与后台管理接口）维持「服务器内部错误」，保证阶段一已验收行为不变。</p>
+ * <p>500 文案按契约 §0 O-03 定稿分路径：/api/health、/api/db-check 维持阶段一行为零变化
+ * （「服务器内部错误」）；**其余业务接口统一「服务器繁忙，请稍后重试」**，响应不泄内部细节。</p>
  *
  * @author dev-1
  */
@@ -29,7 +28,7 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    /** 契约 §1/§2.3 定稿的 500 文案（认证与公开商品路径） */
+    /** 契约 §0 O-03 定稿：其余业务接口统一的 500 文案 */
     private static final String MSG_BUSY = "服务器繁忙，请稍后重试";
 
     /** 业务异常：按异常携带的业务码返回 */
@@ -69,13 +68,14 @@ public class GlobalExceptionHandler {
         return Result.fail(ResultCode.BAD_REQUEST.getCode(), "请求体格式不正确");
     }
 
-    /** 兜底异常：500，日志记录完整堆栈，响应只给通用提示（不泄内部细节）；文案按契约分路径 */
+    /** 兜底异常：500，日志记录完整堆栈，响应只给通用提示（不泄内部细节）；文案按契约 §0 O-03 定稿分路径 */
     @ExceptionHandler(Exception.class)
     public Result<Void> handleException(Exception e, HttpServletRequest request) {
         log.error("未处理异常", e);
         String path = request.getRequestURI();
-        boolean busyPath = path != null && (path.startsWith("/api/auth/") || path.startsWith("/api/products"));
+        // 仅阶段一两个锚点维持旧文案，其余业务接口统一繁忙文案（O-03 定稿）
+        boolean phase1Anchor = "/api/health".equals(path) || "/api/db-check".equals(path);
         return Result.fail(ResultCode.INTERNAL_ERROR.getCode(),
-                busyPath ? MSG_BUSY : ResultCode.INTERNAL_ERROR.getMsg());
+                phase1Anchor ? ResultCode.INTERNAL_ERROR.getMsg() : MSG_BUSY);
     }
 }

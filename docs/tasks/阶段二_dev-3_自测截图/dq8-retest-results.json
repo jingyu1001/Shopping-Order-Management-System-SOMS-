@@ -1,0 +1,46 @@
+{
+  "dq": "DQ-20261213-0008",
+  "results": [
+    {
+      "name": "S8R 删除有商品分类 → 400 引用拦截文案原样",
+      "pass": true,
+      "detail": {
+        "catName": "数码电子",
+        "msg": "该分类下存在商品，无法删除，请先移除或转移商品",
+        "rows": 4
+      }
+    },
+    {
+      "name": "S10R Switch 下架→上架即时生效并还原",
+      "pass": true,
+      "detail": {
+        "before": true,
+        "flip1": true,
+        "m1": "已下架",
+        "flip2": true,
+        "m2": "已上架",
+        "restored": true
+      }
+    },
+    {
+      "name": "S13R 删除商品（二次确认）→ 回 8 行",
+      "pass": true,
+      "detail": {
+        "createdCode": 200,
+        "deleted": true,
+        "rows": 8,
+        "msg": "商品已删除"
+      }
+    },
+    {
+      "name": "S17R 基线复核 分类4/商品8/零SOMSTEST残留",
+      "pass": true,
+      "detail": {
+        "categories": 4,
+        "products": 8,
+        "somC": 0,
+        "somP": 0
+      }
+    }
+  ]
+}
