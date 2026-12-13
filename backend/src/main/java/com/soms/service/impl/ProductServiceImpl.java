@@ -75,7 +75,12 @@ public class ProductServiceImpl implements ProductService {
         return ProductDetailVO.from(product, category == null ? null : category.getName());
     }
 
-    /** keyword trim；超 50 字符 400；空串视为不筛选（返回 null） */
+    /**
+     * keyword trim；超 50 字符 400；空串视为不筛选（返回 null）。
+     * CR-07（契约 §2.2/§4.1）：用户输入通配符 %/_ 转义为字面量，按字面子串匹配。
+     * MySQL LIKE 默认转义符为 \，先转义 \ 自身再转义 %/_，随 MP .like() 预编译参数生效；
+     * 公开列表与后台列表共用本方法（AdminProductServiceImpl 复用），两处同时生效。
+     */
     static String normalizeKeyword(String keyword) {
         if (keyword == null) {
             return null;
@@ -84,7 +89,10 @@ public class ProductServiceImpl implements ProductService {
         if (trimmed.length() > 50) {
             throw new BusinessException(ResultCode.BAD_REQUEST, "搜索关键词不能超过50个字符");
         }
-        return trimmed.isEmpty() ? null : trimmed;
+        if (trimmed.isEmpty()) {
+            return null;
+        }
+        return trimmed.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
     /** 批量联查分类名（避免 N+1） */

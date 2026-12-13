@@ -1,0 +1,221 @@
+[
+  {
+    "id": "C1",
+    "name": "注册成功跳登录不发token",
+    "pass": true,
+    "detail": {
+      "msg": "注册成功，请登录",
+      "token": ""
+    }
+  },
+  {
+    "id": "C2",
+    "name": "重复用户名文案",
+    "pass": true,
+    "detail": {
+      "msg": "用户名已被注册"
+    }
+  },
+  {
+    "id": "C3",
+    "name": "防枚举同文案",
+    "pass": true,
+    "detail": {
+      "m1": "用户名或密码错误",
+      "m2": "用户名或密码错误"
+    }
+  },
+  {
+    "id": "C6",
+    "name": "禁用403文案",
+    "pass": true,
+    "detail": {
+      "msg": "账号已被禁用，请联系管理员"
+    }
+  },
+  {
+    "id": "C4",
+    "name": "CUSTOMER登录回首页",
+    "pass": true,
+    "detail": {
+      "nick": "测试同学",
+      "token": true,
+      "role": "CUSTOMER"
+    }
+  },
+  {
+    "id": "C7",
+    "name": "首页真实分类商品+CR-04",
+    "pass": true,
+    "detail": {
+      "tags": [
+        "全部",
+        "数码电子",
+        "家居生活",
+        "图书文具",
+        "食品饮料"
+      ],
+      "count": 8,
+      "c4name": "简约运动水壶 750ml",
+      "placeholders": 7,
+      "imgs": 1,
+      "pager": true
+    }
+  },
+  {
+    "id": "C8",
+    "name": "过滤搜索空态",
+    "pass": true,
+    "detail": {
+      "hint": "关键词「耳机」 · 共 1 件结果",
+      "empty": "换个关键词试试"
+    }
+  },
+  {
+    "id": "C9",
+    "name": "详情页结构",
+    "pass": false,
+    "detail": {
+      "crumb": "首页/数码电子/无线蓝牙耳机",
+      "price": "199.00",
+      "priceSize": "28px",
+      "meta": "分类：数码电子有货（剩余 100 件）",
+      "desc": true,
+      "stepper": true,
+      "btn": "加入购物车"
+    }
+  },
+  {
+    "id": "C10",
+    "name": "已登录加购阶段二口径",
+    "pass": true,
+    "detail": {
+      "msg": "购物车功能将在阶段三开放"
+    }
+  },
+  {
+    "id": "C12",
+    "name": "404/400空态+返回",
+    "pass": true,
+    "detail": {
+      "m1": "商品不存在或已下架",
+      "backBtn": true,
+      "m2": "商品ID非法"
+    }
+  },
+  {
+    "id": "C13",
+    "name": "资料部分更新+顶栏同步",
+    "pass": true,
+    "detail": {
+      "before": {
+        "uname": "SOMSTEST_d2u",
+        "nick": "测试同学"
+      },
+      "msg": "资料已更新",
+      "headerNick": "测试同学二号",
+      "payload": {
+        "nickname": "测试同学二号"
+      }
+    }
+  },
+  {
+    "id": "C14",
+    "name": "手机校验与空串清空",
+    "pass": true,
+    "detail": {
+      "err": "手机号格式不正确",
+      "p1": {
+        "phone": "13800001111"
+      },
+      "p2": {
+        "phone": ""
+      },
+      "phoneNow": ""
+    }
+  },
+  {
+    "id": "C15",
+    "name": "改密错误路径",
+    "pass": true,
+    "detail": {
+      "m1": "旧密码错误",
+      "fe": "新密码不能与旧密码相同"
+    }
+  },
+  {
+    "id": "C16a",
+    "name": "改密成功清token跳登录",
+    "pass": true,
+    "detail": {
+      "m2": "密码已修改，请重新登录",
+      "token": ""
+    }
+  },
+  {
+    "id": "C16b",
+    "name": "旧密码失效新密码可登",
+    "pass": true,
+    "detail": {
+      "m3": "用户名或密码错误"
+    }
+  },
+  {
+    "id": "C17",
+    "name": "用户菜单与退出",
+    "pass": true,
+    "detail": {
+      "ph": "该页面将在后续阶段实现",
+      "token": "",
+      "loginLink": true,
+      "path": "/"
+    }
+  },
+  {
+    "id": "C11",
+    "name": "游客加购引导+回跳",
+    "pass": true,
+    "detail": {
+      "u": "/login?redirect=/product/1"
+    }
+  },
+  {
+    "id": "C5",
+    "name": "ADMIN登录跳后台",
+    "pass": true,
+    "detail": {
+      "path": "/admin"
+    }
+  },
+  {
+    "id": "C18",
+    "name": "游客守卫",
+    "pass": true,
+    "detail": {
+      "u": "/login?redirect=/cart"
+    }
+  },
+  {
+    "id": "C19",
+    "name": "颜色纪律复查",
+    "pass": true,
+    "detail": {
+      "/": {
+        "bad": [],
+        "grad": 0
+      },
+      "/login": {
+        "bad": [],
+        "grad": 0
+      },
+      "/register": {
+        "bad": [],
+        "grad": 0
+      },
+      "/product/1": {
+        "bad": [],
+        "grad": 0
+      }
+    }
+  }
+]
