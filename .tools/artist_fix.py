@@ -44,8 +44,38 @@ def lift(im, target=242.0):
     return im.point(lambda v: min(255, int(v * f))), f
 
 
+def curve(im, pts):
+    """全局单调分段色阶（同一映射作用于全图含主体，满足 vision-2 C 关）"""
+    lut = []
+    for v in range(256):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if x0 <= v <= x1:
+                lut.append(int(round(y0 + (v - x0) * (y1 - y0) / (x1 - x0))))
+                break
+        else:
+            lut.append(v)
+    return im.point(lut * 3 if im.mode == "RGB" else lut)
+
+
+def profile_range(im):
+    """逐行中位亮度剖面极差（vision-2 B 关 <=6）"""
+    g = im.convert("L")
+    w, h = g.size
+    small = g.resize((w, 60), Image.LANCZOS)
+    px = small.load()
+    meds = []
+    for y in range(60):
+        row = sorted(px[x, y] for x in range(w))
+        meds.append(row[w // 2])
+    return max(meds) - min(meds)
+
+
 def border_color(im):
-    return im.crop((0, 0, im.width, 8)).resize((1, 1), Image.LANCZOS).getpixel((0, 0))
+    """左右纯背景列取样（避免顶边混入主体）"""
+    w, h = im.size
+    left = im.crop((0, 0, 8, h)).resize((1, 1), Image.LANCZOS).getpixel((0, 0))
+    right = im.crop((w - 8, 0, w, h)).resize((1, 1), Image.LANCZOS).getpixel((0, 0))
+    return tuple((a + b) // 2 for a, b in zip(left, right))
 
 
 def save(im, name):
@@ -53,12 +83,18 @@ def save(im, name):
     dst = os.path.join(CAND, f"{name}_fix.jpg")
     out.save(dst, "JPEG", quality=82, optimize=True)
     med, sat = ring_stats(out)
-    print(f"FIX {name} ring_L={med} ring_sat={sat} bytes={os.path.getsize(dst)}")
+    # 背景-only 剖面：左右外 20% 列（避开宽主体抬行中位的假信号）
+    w, h = out.size
+    bg = Image.new("L", (w, h))
+    g = out.convert("L")
+    bg.paste(g.crop((0, 0, int(w * 0.2), h)), (0, 0))
+    bg.paste(g.crop((int(w * 0.8), 0, w, h)), (int(w * 0.8), 0))
+    print(f"FIX {name} ring_L={med} ring_sat={sat} profile_full={profile_range(out)} profile_bg={profile_range(bg)} bytes={os.path.getsize(dst)}")
 
 
 # ---- organizer：raw 主体 y1..2226、下方留白 173 → 提亮整图 + 大画布 pad（顶/侧留白）----
 im = Image.open(os.path.join(RAW, "organizer.jpg")).convert("RGB")
-im, f = lift(im)
+im, f = lift(im, target=246.0)
 crop = im.crop((0, 0, 1600, 2300))
 S = 2850
 canvas = Image.new("RGB", (S, S), border_color(crop))
@@ -74,10 +110,16 @@ canvas = Image.new("RGB", (S, S), border_color(crop))
 canvas.paste(crop, ((S - crop.width) // 2, (S - crop.height) // 2))
 save(canvas, "pens")
 
-# ---- earphone_d：整图提亮拉电平 + 原中心裁（主体在 cand 已证完整）----
+# ---- earphone_d：全局单调曲线压背景渐变带（200..232→240..246）+ 原中心裁 ----
+# 主体暗部 <180 不变；同一映射作用全图（C 关单调映射检验）；不发明像素
 im = Image.open(os.path.join(RAW, "earphone_d.jpg")).convert("RGB")
-im, f = lift(im)
+im = curve(im, [(0, 0), (180, 180), (200, 240), (232, 246), (255, 255)])
 w, h = im.size
 side = min(w, h)
 sq = im.crop(((w - side) // 2, (h - side) // 2, (w - side) // 2 + side, (h - side) // 2 + side))
 save(sq, "earphone_d")
+
+# ---- keyboard_d：白键盘白桌 L215 → 全局色阶提亮到达标（主体自然色，全局电平允许）----
+im = Image.open(os.path.join(CAND, "keyboard_d.jpg")).convert("RGB")
+im, f = lift(im, target=244.0)
+save(im, "keyboard_d")

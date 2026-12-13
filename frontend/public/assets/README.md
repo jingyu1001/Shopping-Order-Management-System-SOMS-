@@ -19,7 +19,7 @@
 | A1 Logo（`brand/logo.svg` / `logo.png`） | ✅ 已入位（artist 自绘原创，designer 核验通过，lead 批准）；AdminLayout 侧栏已引用，`index.html` 无关 |
 | A2 favicon（`brand/favicon.png` 32×32 / `favicon-16.png` 16×16） | ✅ 已入位；`index.html` 已指向，开发占位 favicon.svg 已删除 |
 | A5 默认头像（`brand/avatar-default.svg`） | ✅ 已入位（designer 核验 PASS，lead 批准，2026-12-13）；个人中心/顶栏引用属 dev-2 边界，已知会 |
-| A3 商品图 ×8（`products/`） | ⏳ artist 换图源重找中（仓库根 assets/products/ 现有 5/8，缺 cup/organizer/pens）；到位经 designer 核对后入位，文件名不得改 |
+| A3 商品图 ×8（`products/`） | 🔄 **cup.jpg ✅ 入位并全流程闭环（1/8，lead 裁定 A 口径）**；**powerbank/se-book/coffee 三张 lead 裁如实报缺转灰占位**（不阻塞）；r4 批次 organizer/pens/earphone_d/keyboard_d 四张 vision-2 核验中，合格后逐张正式指令入位；文件名不得改 |
 | A4 空态插画 ×3（`empty/cart.svg`、`order.svg`、`search.svg`） | ✅ 已入位（designer 核验 PASS，lead 批准，2026-12-13）；EmptyState 经 image prop 引用：空购物车=/assets/empty/cart.svg、无订单=/assets/empty/order.svg、无搜索结果=/assets/empty/search.svg |
 | 来源与许可留痕 | ✅ artist 台账已落盘（2026-12-13），本 README 下方已复制留痕；权威台账以仓库根 `assets/来源与许可.md` 为准 |
 
@@ -47,4 +47,11 @@
 | empty/order.svg | 自绘原创（160×120 单色线稿） | 同上 | P07 无订单空态 |
 | empty/search.svg | 自绘原创（160×120 单色线稿） | 同上 | P03 搜索无结果空态 |
 
-商品图 ×8：重找中（总监裁定白底棚拍无商标），合格后逐张登记台账、经 designer 核对再入位，届时本表追加。
+### 商品图（逐张追加，权威台账 `assets/来源与许可.md` §2）
+
+| 入位文件 | 来源 | 作者 | 许可 | 获取日期 | 用途位置 |
+|---|---|---|---|---|---|
+| products/cup.jpg | https://images.unsplash.com/photo-1602143407151-7111542de6e8 （Unsplash CDN 直链，实测 200；页面 slug **暂不可得**） | **暂不可得**（artist 一手渠道穷尽；台账 §2「不可得+证据链」如实记录） | Unsplash License（免费可商用，许可明确） | 2026-12-13 | 首页卡片 / 商品详情 / 购物车 / 订单快照；商品名按 CR-04「简约运动水壶 750ml」 |
+
+> ✅ 闭环口径：**lead 已裁定 A 口径闭环（2026-12-13）**——cup.jpg「实名暂不可得+证据链」即闭环，Unsplash License 不强制署名，许可合规不受影响，入位有效（designer 复核 MD5 一致）；阶段二网络恢复后补署名为加分项、不作门槛。
+> 其余 7 张进展：**powerbank / se-book / coffee 三张 lead 已裁「如实报缺转灰占位」**（全站灰占位兜底覆盖，阶段二不阻塞）；r4 批次四张（organizer / pens / earphone_d 返工 / keyboard_d 换源）vision-2 r4 核验中，合格后逐张走「台账 §2 登记+designer 正式指令」入位流程，届时本表追加。拒收留档见台账 §3（r3 四拒：keyboard_b/powerbank/se-book/coffee_b）。

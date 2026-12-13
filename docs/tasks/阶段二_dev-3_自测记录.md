@@ -17,7 +17,7 @@
 | 6 | ProductManage（P12） | ✅ | 筛选（关键词≤50/分类/状态）+查询/重置；表格缩略图 48px（加载失败灰占位）/名/分类/价格右对齐两位小数/库存/Switch/创建时间/操作；Switch PUT status 幂等、失败不写值自动回滚；编辑回显走 GET /admin/products/{id}（含下架+description）；删除二次确认+订单引用拦截文案；分页 size=10 |
 | 7 | AdminLayout 真实化 | ✅ | 菜单激活随路由（既有）；面包屑当前页真实标题+首项可点回 /admin；昵称读 store（/me 恢复后自动更新）；退出清 token 跳登录 |
 | 8 | Dashboard/OrderManage/UserManage 占位保留 | ✅ | 未动（阶段四） |
-| 9 | 素材入位 | ⏳ | 商品图等 vision-2 核验+designer 核对闭环（仓库根 assets/products/ 当前为空，artist 重找中）；入位后自动显示，不阻塞 |
+| 9 | 素材入位 | 🔄 | **cup.jpg 全流程闭环（1/8）**：入位+designer MD5 复核+lead 裁定 A 口径（实名暂不可得+证据链即闭环，补署名作加分项）；README 留痕已同步；**powerbank/se-book/coffee 三张 lead 裁如实报缺转灰占位**（兜底已覆盖，不阻塞）；r4 批次 organizer/pens/earphone_d/keyboard_d 四张 vision-2 核验中，合格后逐张正式指令入位 |
 
 ## 2. 已执行自测（免申请项）
 

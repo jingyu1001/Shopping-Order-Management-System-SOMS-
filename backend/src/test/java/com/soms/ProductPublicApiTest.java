@@ -76,10 +76,13 @@ class ProductPublicApiTest extends AbstractApiTest {
         assertEquals(1, hit.path("total").asLong());
         assertEquals("无线蓝牙耳机", hit.path("records").get(0).path("name").asText());
 
-        JsonNode trimmed = getJson("/api/products?keyword=%20耳机%20", null).path("data");
+        // MockMvc 不解码 URL 中的 %20，trim 场景用 .param 直接传含空格原值
+        JsonNode trimmed = performJson(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                .get("/api/products").param("keyword", " 耳机 ")).path("data");
         assertEquals(1, trimmed.path("total").asLong(), "trim 后等效");
 
-        JsonNode empty = getJson("/api/products?keyword=%20%20", null).path("data");
+        JsonNode empty = performJson(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                .get("/api/products").param("keyword", "  ")).path("data");
         assertEquals(8, empty.path("total").asLong(), "空串视为不筛选");
     }
 
