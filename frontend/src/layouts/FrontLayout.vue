@@ -4,6 +4,10 @@
 // 结构：64px 白底吸顶顶栏 + 1200px 居中容器 router-view + 单行灰字底栏。
 // 登录/注册页不套本外壳（独立极简页，路由由 dev-3 定义）。
 // 阶段一：购物车徽标静态 0、分类下拉取种子常量；登录态读 user store（阶段二生效）。
+// 修正记录（2026-12-13，lead/designer 线框修正同步）：
+//   1) 搜索按钮 flex:none + white-space:nowrap 保单行；输入框 flex:1 min-width:0；
+//   2) 容器 border-box：max-width 1200 含左右 padding 24 → 内容 1152 → 4 列 gap16 卡片 276px；
+//   3) Logo 素材 A1 已入位（dev-3），占位文字换 <img>（高 28px + 站名）。
 // ==========================================================================
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -70,9 +74,9 @@ function onUserCommand(cmd) {
     <!-- 顶栏：64px 白底吸顶，下边框 1px -->
     <header class="front-header">
       <div class="front-container header-inner">
-        <!-- Logo 占位文字：素材 A1 到位后替换为 <img src="/assets/brand/logo.svg">（高 28px，artist→designer→dev-3 入位） -->
+        <!-- Logo：素材 A1 已入位（dev-3，2026-12-13），svg 自带 SOMS 字标，高 28px + 站名（布局 §3.1） -->
         <router-link to="/" class="logo">
-          <span class="mark">SOMS</span>
+          <img src="/assets/brand/logo.svg" alt="SOMS" class="logo-img" />
           <span class="sub">购物订单管理系统</span>
         </router-link>
 
@@ -93,7 +97,7 @@ function onUserCommand(cmd) {
           </el-dropdown>
         </nav>
 
-        <!-- 搜索框：宽 240px（§2.5），回车触发 FR-04 -->
+        <!-- 搜索框：宽 240px（§2.5），回车触发 FR-04；按钮单行不竖排（designer 线框修正同步） -->
         <div class="front-search">
           <el-input
             v-model="keyword"
@@ -119,6 +123,8 @@ function onUserCommand(cmd) {
           </template>
           <el-dropdown v-else trigger="click" @command="onUserCommand">
             <span class="nav-drop">
+              <!-- A5 默认头像（素材已入位；不做上传，布局 P09） -->
+              <img src="/assets/brand/avatar-default.svg" alt="" class="avatar-mini" />
               {{ displayName }}<el-icon class="el-icon--right"><ArrowDown /></el-icon>
             </span>
             <template #dropdown>
@@ -146,6 +152,12 @@ function onUserCommand(cmd) {
 </template>
 
 <style scoped>
+/* 盒模型统一 border-box（index.html 无全局 reset）：
+   容器 max-width 1200 含左右 padding 24 → 内容 1152 → 4 列 gap16 卡片 276px（§2.5，designer 线框修正同步） */
+:where(.front-shell, .front-header, .front-container, .front-search, .front-cart .badge) {
+  box-sizing: border-box;
+}
+
 /* 外壳：浅灰底，flex 纵向布局让底栏贴底（短页面不留大空白） */
 .front-shell {
   min-height: 100vh;
@@ -179,17 +191,16 @@ function onUserCommand(cmd) {
   height: 100%;
 }
 
-/* Logo 占位文字（素材 A1 到位后换图片） */
+/* Logo：A1 素材（svg 含 SOMS 字标），高 28px（布局 §3.1） */
 .logo {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-2);
-  font-weight: 600;
 }
-.logo .mark {
-  color: var(--color-primary);
-  font-size: var(--font-size-lg); /* 20px，线框 22px 的令牌化取值（§9.6 ±4px 容差） */
-  letter-spacing: 1px;
+.logo .logo-img {
+  height: 28px;
+  width: auto;
+  display: block;
 }
 .logo .sub {
   font-size: var(--font-size-xs);
@@ -220,16 +231,23 @@ function onUserCommand(cmd) {
   outline: none;
 }
 
-/* 搜索框：240px（任务单/§2.5），输入框与按钮拼接 */
+/* 搜索框：240px（任务单/§2.5），输入框与按钮拼接；
+   输入框 flex:1 min-width:0，按钮 flex:none + nowrap 保单行（designer 线框修正同步） */
 .front-search {
   display: flex;
   width: 240px;
   margin-left: auto;
 }
+.front-search :deep(.el-input) {
+  flex: 1;
+  min-width: 0;
+}
 .front-search :deep(.el-input__wrapper) {
   border-radius: var(--radius-sm) 0 0 var(--radius-sm);
 }
 .front-search .el-button {
+  flex: none;
+  white-space: nowrap;
   margin-left: -1px;
   border-left: none;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -268,6 +286,13 @@ function onUserCommand(cmd) {
 }
 .front-user .sep {
   color: var(--text-placeholder);
+}
+/* A5 默认头像（顶栏用户菜单，24px 圆形单色） */
+.avatar-mini {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-right: var(--space-1);
 }
 
 /* 内容区：页面上下留白 24 / 48（§2.4） */

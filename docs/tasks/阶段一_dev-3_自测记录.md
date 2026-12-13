@@ -64,8 +64,16 @@
 - [ ] 结束发【释放】DQ-xxxx
 - [ ] 交 tester 验收，抄送 lead
 
-## 4. 遗留与备注
+## 2.3 素材入位（designer 核验 + lead 批准）
 
-- favicon / Logo / 空态插画为占位，artist 素材经 designer 确认后由 dev-3 入位（不阻塞）。
+| # | 项目 | 结果 |
+|---|---|---|
+| 15 | A1 Logo（logo.svg/logo.png）+ A2 favicon（32/16）入位 brand/ | ✅ index.html 切真 favicon、占位 favicon.svg 删除；AdminLayout 侧栏 Logo 高 28px |
+| 16 | A4 空态 ×3（cart/order/search.svg）+ A5 头像入位 | ✅ designer 逐文件核验 PASS；EmptyState image prop 引用路径已注明；dev-2 边界引用已知会 |
+| 17 | 入位后统一 build 复跑 | ✅ 7.08s 通过，public 素材随构建复制 |
+| 18 | 商品图 products/ | ⏳ 仓库根现有 5/8（缺 cup/organizer/pens），等 artist 补齐 + designer 核对；首页灰占位不阻塞 |
+| 19 | 许可留痕 | ✅ artist 台账已落盘（8 件自绘原创+拒收留档）；已复制留痕到 public/assets/README（含 _rejected 不得入位纪律） |
+
+## 4. 遗留与备注
 - role 口径（数字 1 vs 字符串 'ADMIN'）阶段二前需 architect 定稿，当前 store 双兼容。
 - 无 console.log 残留；注释简体中文；未 git commit（lead 统一提交）。

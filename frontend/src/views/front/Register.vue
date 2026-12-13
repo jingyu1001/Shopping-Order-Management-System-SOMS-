@@ -87,9 +87,9 @@ async function onSubmit() {
 <template>
   <div class="auth-page">
     <div class="auth-card">
-      <!-- Logo 占位文字：素材 A1 到位后替换为 <img src="/assets/brand/logo.svg"> -->
+      <!-- Logo：素材 A1 已入位（dev-3，2026-12-13），svg 含 SOMS 字标 -->
       <div class="auth-brand">
-        <div class="mark">SOMS</div>
+        <img src="/assets/brand/logo.svg" alt="SOMS" class="logo-img" />
         <div class="sub">购物订单管理系统</div>
       </div>
       <h1 class="auth-title">注册 SOMS</h1>

@@ -111,9 +111,9 @@ const resultHint = computed(() =>
       </router-link>
     </div>
 
-    <!-- 无结果空态：插画 A4-3 到位后经 EmptyState 的 image 传入；引导文案「换个关键词试试」 -->
+    <!-- 无结果空态：插画 A4-3 已入位（dev-3，2026-12-13）；引导文案「换个关键词试试」 -->
     <div v-else class="content-card">
-      <EmptyState description="换个关键词试试" />
+      <EmptyState description="换个关键词试试" image="/assets/empty/search.svg" />
     </div>
 
     <!-- 分页器 UI：底部居中，阶段一静态 total=8（TODO 阶段二接后端分页） -->
@@ -130,6 +130,12 @@ const resultHint = computed(() =>
 </template>
 
 <style scoped>
+/* 盒模型统一 border-box（index.html 无全局 reset）：
+   卡片宽度由栅格轨道决定：容器内容 1152px → (1152-3×16)/4 = 276px（§2.5，designer 线框修正同步） */
+:where(.cat-tag, .product-card, .ph-sq) {
+  box-sizing: border-box;
+}
+
 /* 分类标签行：激活态主色 + 浅主色底 + 主色浅边框，圆角 4px（布局 P03） */
 .cat-row {
   display: flex;

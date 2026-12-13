@@ -8,7 +8,7 @@ import EmptyState from '@/components/EmptyState.vue'
   <div>
     <h1 class="page-title">我的订单</h1>
     <div class="content-card">
-      <EmptyState description="该页面将在后续阶段实现" />
+      <EmptyState description="该页面将在后续阶段实现" image="/assets/empty/order.svg" />
     </div>
   </div>
 </template>

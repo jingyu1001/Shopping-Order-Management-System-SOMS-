@@ -1,6 +1,6 @@
 -- ============================================================
--- SOMS 购物订单管理系统 · 建库建表 + 种子数据（草案 v1.0）
--- 作者：architect ｜ 日期：2026-12-13
+-- SOMS 购物订单管理系统 · 建库建表 + 种子数据（草案 v1.1）
+-- 作者：architect ｜ 日期：2026-12-13（v1.1：CR-04 产品 id=4 文案改「简约运动水壶 750ml」适配素材，lead 裁定）
 -- 目标环境：MySQL 8.0.44 @ 127.0.0.1:3306（root/123456）
 -- 可重复执行：先 DROP 后 CREATE；种子用 INSERT IGNORE（固定主键）
 -- 执行方式（路径含中文必须加引号；写库前按章程向 resource-mgr 申请）：
@@ -177,7 +177,7 @@ INSERT IGNORE INTO product (id, category_id, name, description, price, stock, im
   (1, 1, '无线蓝牙耳机',   '入耳式，续航 24 小时，蓝牙 5.3。',        199.00, 100, '/assets/products/earphone.jpg', 1),
   (2, 1, '机械键盘 87 键', '热插拔轴体，白光背光，有线连接。',        329.00,  50, '/assets/products/keyboard.jpg', 1),
   (3, 1, '便携充电宝 10000mAh', '22.5W 快充，双口输出，可上飞机。',   129.00, 200, '/assets/products/powerbank.jpg', 1),
-  (4, 2, '简约保温杯 500ml', '316 不锈钢内胆，保温 12 小时。',         59.90, 300, '/assets/products/cup.jpg', 1),
+  (4, 2, '简约运动水壶 750ml', 'Tritan 材质，一键开盖，运动便携。',     59.90, 300, '/assets/products/cup.jpg', 1),
   (5, 2, '桌面收纳盒三件套', '抽屉式分隔，哑光白，书桌整理。',         39.90, 150, '/assets/products/organizer.jpg', 1),
   (6, 3, '软件工程导论（第7版）', '经典教材，实训课程参考书。',        69.00,  80, '/assets/products/se-book.jpg', 1),
   (7, 3, '中性笔 0.5mm 十支装', '速干墨水，黑色，书写顺滑。',          15.00, 500, '/assets/products/pens.jpg', 1),

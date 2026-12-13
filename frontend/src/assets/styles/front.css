@@ -3,10 +3,12 @@
    用途：登录/注册同构卡片等前台共享样式，由 Login.vue / Register.vue 按需引入。
    纪律：颜色一律 var(--*) 设计令牌（tokens.css 由 main.js 全局引入）；
         禁止渐变、禁止私自彩色值；静态卡片 1px 边框 + 无阴影。
+   修正记录（2026-12-13）：盒模型 border-box（卡片外宽恰 400px）；Logo 素材 A1 入位换 img。
    ========================================================================== */
 
 /* 登录/注册：浅灰底全屏垂直水平居中（独立极简页，不套 FrontLayout） */
 .auth-page {
+  box-sizing: border-box;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -15,8 +17,10 @@
   padding: var(--space-5);
 }
 
-/* 400px 白卡片：1px 边框 + 8px 圆角（布局 §2.4：静态卡片无阴影） */
+/* 400px 白卡片：1px 边框 + 8px 圆角（布局 §2.4：静态卡片无阴影）；
+   border-box 保证含 padding/边框的外宽恰为 400px */
 .auth-card {
+  box-sizing: border-box;
   width: 400px;
   background: var(--bg-surface);
   border: 1px solid var(--border);
@@ -24,17 +28,16 @@
   padding: var(--space-6);
 }
 
-/* 品牌区：Logo 占位文字（素材 A1 到位后替换为图片） */
+/* 品牌区：Logo 素材 A1（svg 含 SOMS 字标，dev-3 入位 public/assets/brand/） */
 .auth-brand {
   text-align: center;
   margin-bottom: var(--space-5);
 }
-.auth-brand .mark {
-  font-size: var(--font-size-xxl); /* 28px 登录页品牌字（§2.3） */
-  font-weight: 600;
-  color: var(--color-primary);
-  letter-spacing: 2px;
-  line-height: 1.3;
+.auth-brand .logo-img {
+  display: block;
+  height: 40px;
+  width: auto;
+  margin: 0 auto;
 }
 .auth-brand .sub {
   font-size: var(--font-size-sm);

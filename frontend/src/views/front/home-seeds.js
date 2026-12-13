@@ -19,7 +19,7 @@ export const SEED_PRODUCTS = [
   { id: 1, categoryId: 1, name: '无线蓝牙耳机', price: 199.0, imageUrl: '' },
   { id: 2, categoryId: 1, name: '机械键盘 87 键', price: 329.0, imageUrl: '' },
   { id: 3, categoryId: 1, name: '便携充电宝 10000mAh', price: 129.0, imageUrl: '' },
-  { id: 4, categoryId: 2, name: '简约保温杯 500ml', price: 59.9, imageUrl: '' },
+  { id: 4, categoryId: 2, name: '简约运动水壶 750ml', price: 59.9, imageUrl: '' }, // CR-04（schema v1.1）：文案适配素材，price/图路径不变
   { id: 5, categoryId: 2, name: '桌面收纳盒三件套', price: 39.9, imageUrl: '' },
   { id: 6, categoryId: 3, name: '软件工程导论（第7版）', price: 69.0, imageUrl: '' },
   { id: 7, categoryId: 3, name: '中性笔 0.5mm 十支装', price: 15.0, imageUrl: '' },
