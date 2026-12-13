@@ -5,11 +5,11 @@
   "items": [
     {"name": "keyboard（示例·待artist确认源）", "deliver": "", "raw": "", "category": "keyboard",
      "chain": null,
-     "_note": "键缝 margin≥5% 自筛先过；无牌空白键帽源；若背景本身 L≥235 则不做 lift 避免 clip"},
+     "_note": "G关识图硬门槛：TKL 87键无小键盘，104全尺寸一票否决；图源照片优先/线稿否决/克制扁平有条件(designer栅格和谐)；E关键缝L<180 margin≥5%自筛先过；无牌空白键帽源；若背景本身L≥235则不做lift避免clip"},
     {"name": "powerbank（示例）", "deliver": "", "raw": "", "category": "powerbank", "chain": null,
-     "_note": "blank no-cable；蓝线 sat>0.30 占比须 <2%"},
+     "_note": "无线材；蓝线(sat>0.30且hue200~250)占比须<2%；设备四边在框内"},
     {"name": "se-book（示例）", "deliver": "", "raw": "", "category": "se-book", "chain": null,
-     "_note": "封面/书脊无可读文字；主体四边在框内"},
+     "_note": "封面/书脊完全无字(无书名/作者/出版社标记)；主体四边在框内"},
     {"name": "coffee（示例）", "deliver": "", "raw": "", "category": "coffee", "chain": null,
      "_note": "胶囊盖面无印刷文字；若合格→CR-05 变体生效条件成立，报 lead"}
   ]
