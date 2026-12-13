@@ -20,6 +20,8 @@ const loading = ref(false)
 const selectedIds = ref([])
 const initialized = ref(false)
 const imgFailed = ref({})
+// 阶段四：删除提交期间行级 loading 禁用防重复
+const deletingId = ref(null)
 
 const items = computed(() => cartStore.items)
 // 可结算/可勾选：valid 且库存充足（契约 §2.1）
@@ -91,8 +93,9 @@ async function onQty(row, val) {
   syncSelection()
 }
 
-// 删除：二次确认（布局 §6 危险操作）
+// 删除：二次确认（布局 §6 危险操作）+ 行级 loading 防重复（阶段四）
 async function onDelete(row) {
+  if (deletingId.value !== null) return
   try {
     await ElMessageBox.confirm(`确定从购物车删除「${row.productName}」吗？`, '删除确认', {
       confirmButtonText: '删除',
@@ -102,6 +105,7 @@ async function onDelete(row) {
   } catch {
     return // 用户取消
   }
+  deletingId.value = row.id
   try {
     await deleteCartItem(row.id)
     ElMessage.success('已删除')
@@ -110,6 +114,7 @@ async function onDelete(row) {
   }
   await cartStore.fetchCart().catch(() => {})
   syncSelection()
+  deletingId.value = null
 }
 
 // 去结算：携带勾选 cartItemIds（dev-3 约定 query 传递）
@@ -194,7 +199,15 @@ onMounted(load)
             <!-- 操作：灰字文字按钮 + 二次确认（布局 §6） -->
             <el-table-column label="操作" width="80" align="center">
               <template #default="{ row }">
-                <el-button link class="del-btn" @click="onDelete(row)">删除</el-button>
+                <el-button
+                  link
+                  class="del-btn"
+                  :loading="deletingId === row.id"
+                  :disabled="deletingId !== null"
+                  @click="onDelete(row)"
+                >
+                  删除
+                </el-button>
               </template>
             </el-table-column>
           </el-table>

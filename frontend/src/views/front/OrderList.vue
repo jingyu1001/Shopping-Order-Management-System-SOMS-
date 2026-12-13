@@ -1,6 +1,8 @@
 <script setup>
 // ==========================================================================
 // P07 订单列表 —— 阶段三真实化（契约 v1.0 §3.2/3.4/3.5/3.6，布局 §5 P07）
+// 阶段四打磨：三操作按钮提交期间 loading 禁用防重复（actingId 行级标记，
+// 操作期间全列表操作禁用防并发混淆；服务端幂等/409 兜底不变）。
 // 状态 tabs（全部/0/10/20/30/40）真实筛选分页（size=10）；订单卡片（订单号/时间/
 // OrderStatusTag/首件快照+等n件/共n件合计）；状态按钮映射严格按 P07 表：
 //   待支付=立即支付+取消订单；已支付=无操作；已发货=确认收货；已完成/已取消=仅查看详情。
@@ -30,6 +32,8 @@ const page = ref(1)
 const pageSize = 10 // 订单列表默认 10（契约 §3.2）
 const loading = ref(false)
 const imgFailed = ref({})
+// 阶段四：正在执行操作的订单 id（提交期间 loading 禁用防重复）
+const actingId = ref(null)
 
 async function load() {
   loading.value = true
@@ -56,8 +60,9 @@ function switchTab(value) {
 }
 watch(page, () => load())
 
-// ---------- 三操作（二次确认；409 拦截器提示后刷新） ----------
+// ---------- 三操作（二次确认 + actingId 防重复；409 拦截器提示后刷新） ----------
 async function onPay(row) {
+  if (actingId.value !== null) return
   try {
     await ElMessageBox.confirm(`应付金额 ¥${row.totalAmount.toFixed(2)}，确认支付？`, '模拟收银台', {
       confirmButtonText: '确认支付',
@@ -67,16 +72,19 @@ async function onPay(row) {
   } catch {
     return
   }
+  actingId.value = row.id
   try {
     await payOrder(row.id)
     ElMessage.success('支付成功')
   } catch {
     // 409「订单状态已变化，请刷新后重试」等：拦截器已提示
   }
-  load()
+  await load()
+  actingId.value = null
 }
 
 async function onCancel(row) {
+  if (actingId.value !== null) return
   try {
     await ElMessageBox.confirm('取消后库存回补，不可恢复。确定取消该订单吗？', '取消订单', {
       confirmButtonText: '取消订单',
@@ -86,16 +94,19 @@ async function onCancel(row) {
   } catch {
     return
   }
+  actingId.value = row.id
   try {
     await cancelOrder(row.id)
     ElMessage.success('订单已取消，库存已回补')
   } catch {
     // 拦截器已提示
   }
-  load()
+  await load()
+  actingId.value = null
 }
 
 async function onConfirm(row) {
+  if (actingId.value !== null) return
   try {
     await ElMessageBox.confirm('请确认已收到商品，确认收货后订单完成。', '确认收货', {
       confirmButtonText: '确认收货',
@@ -105,13 +116,15 @@ async function onConfirm(row) {
   } catch {
     return
   }
+  actingId.value = row.id
   try {
     await confirmOrder(row.id)
     ElMessage.success('已确认收货')
   } catch {
     // 拦截器已提示
   }
-  load()
+  await load()
+  actingId.value = null
 }
 
 function goDetail(row) {
@@ -165,14 +178,37 @@ onMounted(load)
               共 {{ o.itemCount }} 件 合计
               <span class="price">¥{{ o.totalAmount.toFixed(2) }}</span>
             </div>
-            <!-- 状态按钮映射（P07 表，硬验收点：已支付后无取消按钮） -->
+            <!-- 状态按钮映射（P07 表，硬验收点：已支付后无取消按钮）；
+                 阶段四：提交期间 loading 禁用防重复 -->
             <div class="ops" @click.stop>
               <template v-if="o.status === 0">
-                <el-button type="primary" size="small" @click="onPay(o)">立即支付</el-button>
-                <el-button size="small" @click="onCancel(o)">取消订单</el-button>
+                <el-button
+                  type="primary"
+                  size="small"
+                  :loading="actingId === o.id"
+                  :disabled="actingId !== null"
+                  @click="onPay(o)"
+                >
+                  立即支付
+                </el-button>
+                <el-button
+                  size="small"
+                  :loading="actingId === o.id"
+                  :disabled="actingId !== null"
+                  @click="onCancel(o)"
+                >
+                  取消订单
+                </el-button>
               </template>
               <span v-else-if="o.status === 10" class="wait-text">等待发货</span>
-              <el-button v-else-if="o.status === 20" type="primary" size="small" @click="onConfirm(o)">
+              <el-button
+                v-else-if="o.status === 20"
+                type="primary"
+                size="small"
+                :loading="actingId === o.id"
+                :disabled="actingId !== null"
+                @click="onConfirm(o)"
+              >
                 确认收货
               </el-button>
               <el-button v-else size="small" @click="goDetail(o)">查看详情</el-button>

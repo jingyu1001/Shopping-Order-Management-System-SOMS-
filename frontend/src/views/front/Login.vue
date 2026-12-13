@@ -38,7 +38,7 @@ const redirect = computed(() => {
 
 // 提交：校验通过 → 登录 → setLogin → 按 role 跳转（只消费 store.isAdmin，不自行数值判断）
 async function onSubmit() {
-  if (!formRef.value) return
+  if (!formRef.value || loading.value) return // loading 守卫：同步双击亦防重复
   try {
     await formRef.value.validate()
   } catch {

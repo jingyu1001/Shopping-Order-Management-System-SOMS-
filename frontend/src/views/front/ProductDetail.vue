@@ -25,6 +25,8 @@ const loading = ref(false)
 const loadError = ref('') // 加载失败文案（后端 msg 原样，空态持久展示）
 const qty = ref(1)
 const imgFailed = ref(false)
+// 阶段四：加购提交期间 loading 禁用防重复
+const adding = ref(false)
 
 async function load() {
   loading.value = true
@@ -51,12 +53,16 @@ async function onAddToCart() {
     router.push({ path: '/login', query: { redirect: `/product/${route.params.id}` } })
     return
   }
+  if (adding.value) return
+  adding.value = true
   try {
     await addCartItem({ productId: product.value.id, quantity: qty.value })
     ElMessage.success('已加入购物车')
     await cartStore.fetchCart() // 徽标 +数量（dev-3 契约调用点）
   } catch {
     // 超库存/已下架/种类上限等：拦截器已按契约 msg 提示
+  } finally {
+    adding.value = false
   }
 }
 
@@ -120,7 +126,8 @@ onMounted(load)
               type="primary"
               size="large"
               class="add-btn"
-              :disabled="product.stock === 0"
+              :disabled="product.stock === 0 || adding"
+              :loading="adding"
               @click="onAddToCart"
             >
               加入购物车

@@ -1,6 +1,8 @@
 <script setup>
 // ==========================================================================
 // P08 订单详情 —— 阶段三真实化（契约 v1.0 §3.3~3.6，布局 §5 P08）
+// 阶段四打磨：三操作按钮提交期间 loading 禁用防重复（acting 标记；
+// 服务端幂等/409 兜底不变）。
 // 状态头卡（大号 OrderStatusTag + 说明 + 按状态操作按钮，**已支付后隐藏取消**硬验收点）；
 // 横向 steps 时间线（未发生灰字「—」；已取消改两节点）；地址快照卡 + 买家备注；
 // 商品快照清单（不受改价/下架影响）；金额汇总；三操作二次确认；409 刷新详情；越权 404 跳列表。
@@ -19,6 +21,8 @@ const order = ref(null)
 const loading = ref(false)
 const loadError = ref('')
 const imgFailed = ref({})
+// 阶段四：操作提交期间 loading 禁用防重复
+const acting = ref(false)
 
 // 状态说明文案
 const STATUS_DESC = {
@@ -76,8 +80,9 @@ async function load() {
   }
 }
 
-// ---------- 三操作（二次确认；成功/409 均刷新详情） ----------
+// ---------- 三操作（二次确认 + acting 防重复；成功/409 均刷新详情） ----------
 async function onPay() {
+  if (acting.value) return
   try {
     await ElMessageBox.confirm(
       `应付金额 ¥${order.value.totalAmount.toFixed(2)}，确认支付？`,
@@ -87,16 +92,19 @@ async function onPay() {
   } catch {
     return
   }
+  acting.value = true
   try {
     await payOrder(order.value.id)
     ElMessage.success('支付成功')
   } catch {
     // 409「订单状态已变化，请刷新后重试」：拦截器已提示
   }
-  load()
+  await load()
+  acting.value = false
 }
 
 async function onCancel() {
+  if (acting.value) return
   try {
     await ElMessageBox.confirm('取消后库存回补，不可恢复。确定取消该订单吗？', '取消订单', {
       confirmButtonText: '取消订单',
@@ -106,16 +114,19 @@ async function onCancel() {
   } catch {
     return
   }
+  acting.value = true
   try {
     await cancelOrder(order.value.id)
     ElMessage.success('订单已取消，库存已回补')
   } catch {
     // 拦截器已提示
   }
-  load()
+  await load()
+  acting.value = false
 }
 
 async function onConfirm() {
+  if (acting.value) return
   try {
     await ElMessageBox.confirm('请确认已收到商品，确认收货后订单完成。', '确认收货', {
       confirmButtonText: '确认收货',
@@ -125,13 +136,15 @@ async function onConfirm() {
   } catch {
     return
   }
+  acting.value = true
   try {
     await confirmOrder(order.value.id)
     ElMessage.success('已确认收货')
   } catch {
     // 拦截器已提示
   }
-  load()
+  await load()
+  acting.value = false
 }
 
 watch(
@@ -153,17 +166,26 @@ onMounted(load)
         <b>订单详情</b>
       </div>
 
-      <!-- ① 状态头卡：大号标签 + 说明 + 按状态操作（已支付后隐藏取消，硬验收点） -->
+      <!-- ① 状态头卡：大号标签 + 说明 + 按状态操作（已支付后隐藏取消，硬验收点）；
+           阶段四：提交期间 loading 禁用防重复 -->
       <div class="content-card">
         <div class="status-head">
           <OrderStatusTag :status="order.status" large />
           <span class="status-desc">{{ statusDesc }}</span>
           <div class="ops">
             <template v-if="order.status === 0">
-              <el-button type="primary" @click="onPay">立即支付</el-button>
-              <el-button @click="onCancel">取消订单</el-button>
+              <el-button type="primary" :loading="acting" :disabled="acting" @click="onPay">
+                立即支付
+              </el-button>
+              <el-button :loading="acting" :disabled="acting" @click="onCancel">取消订单</el-button>
             </template>
-            <el-button v-else-if="order.status === 20" type="primary" @click="onConfirm">
+            <el-button
+              v-else-if="order.status === 20"
+              type="primary"
+              :loading="acting"
+              :disabled="acting"
+              @click="onConfirm"
+            >
               确认收货
             </el-button>
           </div>

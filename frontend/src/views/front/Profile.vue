@@ -10,6 +10,7 @@
 import { ref, reactive, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import EmptyState from '@/components/EmptyState.vue'
 import AddressFormDialog from './AddressFormDialog.vue'
 import { getProfile, updateProfile, updatePassword } from '@/api/user'
 import { getAddresses, createAddress, updateAddress, deleteAddress, setDefaultAddress } from '@/api/address'
@@ -85,7 +86,7 @@ async function loadProfile() {
 
 // 保存：部分更新——未改字段不提交；phone/email 空串=清空；nickname 空串=不修改
 async function onSaveProfile() {
-  if (!profileFormRef.value) return
+  if (!profileFormRef.value || saving.value) return // loading 守卫：同步双击亦防重复
   try {
     await profileFormRef.value.validate()
   } catch {
@@ -162,7 +163,7 @@ watch(
 )
 
 async function onChangePassword() {
-  if (!pwdFormRef.value) return
+  if (!pwdFormRef.value || pwdSaving.value) return // loading 守卫：同步双击亦防重复
   try {
     await pwdFormRef.value.validate()
   } catch {
@@ -365,9 +366,10 @@ onMounted(loadProfile)
             收货地址
             <el-button type="primary" size="small" @click="openAddAddress">新增地址</el-button>
           </div>
-          <p v-if="!addresses.length && !addrLoading" class="note addr-empty">
-            还没有收货地址，点击右上角新增
-          </p>
+          <!-- 空态统一（阶段四）：EmptyState 内置线稿 + 引导文案 + 新增按钮 -->
+          <EmptyState v-if="!addresses.length && !addrLoading" description="还没有收货地址">
+            <el-button type="primary" size="small" @click="openAddAddress">新增地址</el-button>
+          </EmptyState>
           <div class="addr-grid">
             <div v-for="a in addresses" :key="a.id" class="addr-card">
               <div class="who">

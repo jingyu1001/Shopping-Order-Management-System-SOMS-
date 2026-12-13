@@ -90,6 +90,7 @@ async function onAddAddress(payload) {
 
 // 提交订单：七步事务由后端保证；失败整体回滚、停留本页
 async function onSubmit() {
+  if (submitting.value) return // loading 守卫：同步双击亦防重复
   if (!checkoutItems.value.length) {
     ElMessage.warning('没有可结算的商品')
     return

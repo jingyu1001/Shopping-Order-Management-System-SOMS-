@@ -14,25 +14,29 @@ import lombok.Getter;
 public enum OrderStatus {
 
     /** 待支付 */
-    PENDING_PAYMENT(0),
+    PENDING_PAYMENT(0, "待支付"),
 
     /** 已支付 */
-    PAID(10),
+    PAID(10, "已支付"),
 
     /** 已发货 */
-    SHIPPED(20),
+    SHIPPED(20, "已发货"),
 
     /** 已完成（终态） */
-    COMPLETED(30),
+    COMPLETED(30, "已完成"),
 
     /** 已取消（终态） */
-    CANCELLED(40);
+    CANCELLED(40, "已取消");
 
     /** DB 状态码 */
     private final int code;
 
-    OrderStatus(int code) {
+    /** 中文标签（统计分布 statusName，契约 §2.1 定稿） */
+    private final String label;
+
+    OrderStatus(int code, String label) {
         this.code = code;
+        this.label = label;
     }
 
     /** 状态码合法性（列表筛选参数校验用） */

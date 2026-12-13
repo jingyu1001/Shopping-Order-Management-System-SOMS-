@@ -59,7 +59,7 @@ watch(
 
 // 提交：校验通过 → 注册（含 confirmPassword）→ 成功提示并跳登录页（不发 token）
 async function onSubmit() {
-  if (!formRef.value) return
+  if (!formRef.value || loading.value) return // loading 守卫：同步双击亦防重复
   try {
     await formRef.value.validate()
   } catch {

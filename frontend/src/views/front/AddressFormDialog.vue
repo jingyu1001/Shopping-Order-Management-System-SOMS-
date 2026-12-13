@@ -74,7 +74,7 @@ watch(
 )
 
 async function onSubmit() {
-  if (!formRef.value) return
+  if (!formRef.value || props.loading) return // loading 守卫：同步双击亦防重复
   try {
     await formRef.value.validate()
   } catch {
