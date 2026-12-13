@@ -1,0 +1,82 @@
+# SOMS 项目状态存档（总监交接文档）
+
+> 本文件由总监（鲸鱼娘/lead）维护，记录项目关键决策与进度，供任何新会话接续工作。
+> 最后更新：2026-12-13 11:00（会话：阶段一启动，团队已组建）
+
+## 1. 项目概况
+- **项目**：软件工程实训项目二 —— 购物订单管理系统（SOMS, Shopping Order Management System）
+- **作业要求**（来自 text.jpg，OCR 文本见 `.tools/requirements-ocr.txt`）：
+  - 6 人小组形式完成实训项目
+  - 写出系统需求分析：有什么角色、需要实现什么功能、怎样实现这些功能
+  - 画出涉及的 UML，**必须包含：用例图、类图、顺序图、状态图、活动图**
+- **交付物**：可运行的系统 + 需求分析文档 + 五种 UML 图 + 实训报告（模板：`软件工程实训报告模板.docx`）
+- **GitHub 仓库**：https://github.com/jingyu1001/Shopping-Order-Management-System-SOMS-
+
+## 2. 技术栈与环境（已实测）
+| 项 | 版本/位置 | 备注 |
+|---|---|---|
+| Java（PATH 默认） | 1.8.0_503（JRE 8） | ⚠️ 只是 PATH 默认，**不是唯一 JDK** |
+| **JDK 21** | `C:\Users\ASUS\.jdks\ms-21.0.9`（OpenJDK 21.0.9 LTS） | ✅ 推荐后端用这个：Spring Boot 3.x 可用；构建时设 `JAVA_HOME` 指向它 |
+| Maven | 3.9.16，`C:\Users\ASUS\.maven\apache-maven-3.9.16\bin\mvn.cmd` | 已在 PATH |
+| Node.js | v24.21.0 | Vue3 前端构建（Vite） |
+| MySQL | 8.0.44，`C:\mysql\mysql-8.0.44\bin\mysql.exe` | 密码 `123456` |
+| Git | 2.52.0.windows.1 | 版本管理 |
+| 前端 | Vue3 + HTML/CSS/JS | 不限于此四种 |
+| 工作区 | `C:\Users\ASUS\Desktop\Shopping Order Management System（SOMS）` | 路径含中文与全角括号，脚本注意引号 |
+
+## 3. 智能体团队编制（主人指定）
+| 角色 | 职责 |
+|---|---|
+| 总监（lead/鲸鱼娘） | 总调度；接收架构与布局；给 3 名程序员分发任务；阶段完成后向主人汇报，**由主人决定下一阶段开始** |
+| 架构师 | 需求分析 + 架构设计 + 五种 UML（用例/类/顺序/状态/活动），架构下发给设计师 |
+| 设计师 | 网站布局设计；**配色简洁、不过度使用颜色（拒绝 AI 味）**；素材需求提交给美术；布局完成后上传总监 |
+| 美术 | 按设计师需求在互联网搜索下载**免费**素材，交回设计师；设计师告知架构素材使用位置 |
+| 程序员 ×3 | 按架构与布局实现代码；**启动调试前必须向资源管理员申请**；完成后交测试 |
+| 资源管理员 | 接收调试/测试启动请求，**按时间先后串行批准**：上一名完成后才准下一名，避免资源争夺 |
+| 测试 | 黑盒 + 白盒等测试技术验收；测试脚本写完后向资源管理员申请启动；无 bug 才向总监报告阶段完成 |
+
+## 4. 开发流程（阶段制）
+1. 架构师：需求分析 + UML + 架构 → 下发设计师
+2. 设计师：布局设计（素材走美术）→ 上传总监
+3. 总监：按布局与架构给 3 名程序员分发**当前阶段**任务（不要一次性全做）
+4. 程序员：实现 → 向资源管理员申请调试 → 批准后调试 → 交测试
+5. 测试：写测试脚本 → 向资源管理员申请 → 批准后测试 → 无 bug → 报告总监
+6. 总监：向主人汇报本阶段效果 → **主人点头后才开下一阶段**
+
+## 5. 模型与识图能力（重要）
+- 主模型：`soms/qwen4-max`（纯文本，不能读图）
+- 视觉模型：`soms/qwen3.8-omni-flash`（已注册并声明 `input: [text, image]`）
+- **宿主设置已完成**（2026-12-13 10:38，写入 cordis.patch.yml）：
+  `subagent-model-selection-settings` → `enabled: true`，allowedModels = [soms/qwen3.8-omni-flash, soms/qwen4-max]
+- **限制**：授权策略只在**新会话创建时**记录（"Applies only to new sessions"）；旧会话无法补记
+- **新会话开工流程**：总监先派视觉子代理（provider=soms, model=qwen3.8-omni-flash）read_image 实测 `text.jpg` → 向主人确认 → 组建团队
+- 视觉子代理用途：读作业图、验收 UML 渲染图、检查页面截图/布局效果
+- 备用识图方案：Windows OCR 脚本 `.tools/ocr.ps1`（powershell.exe 5.1 运行，zh-Hans-CN 引擎可用）
+
+## 6. 当前进度
+- [x] 作业要求 OCR 提取
+- [x] 开发环境核查（JDK8/JDK21/Maven/Node/MySQL/Git）
+- [x] 视觉模型注册 + input 声明修复
+- [x] 主人开启子代理模型选择设置（2026-12-13 10:38 已确认写入）
+- [x] **开新会话**验证识图（2026-12-13 vision-1 用 qwen3.8-omni-flash 实测成功，需求权威文本 `.tools/requirements-vision.md`；注意：旧 OCR 文件不存在，以识图版为准）
+- [x] git 仓库初始化 + 远端合并（远端仅 README，main 已跟踪 origin/main）
+- [x] 团队章程 + 任务板（docs/team/）；团队已组建：architect/designer/artist/dev-1/dev-2/dev-3/tester/resource-mgr/vision-1
+- [ ] 阶段一：架构 + UML + 布局设计（architect 进行中）
+- [ ] 阶段一：脚手架 + 测试 + 汇报（待架构/布局完成）
+- ⚠️ 作业图中无评分标准/截止时间，需主人向老师确认
+
+## 6.1 新会话总监开工清单（按序）
+1. 读本文件 + `.tools/requirements-ocr.txt`
+2. 派视觉子代理读 `text.jpg` 验证识图，向主人汇报
+3. git：克隆/初始化仓库（remote: https://github.com/jingyu1001/Shopping-Order-Management-System-SOMS-），建目录骨架（docs/uml、docs/design、backend、frontend、assets）
+4. 创建团队任务板 + 生成 goal（阶段一）
+5. 派架构师（需求分析+五种UML+架构，JDK21+SpringBoot3.x+Vue3+MySQL）→ 设计师（简洁布局）→ 美术（免费素材）
+6. 总监按布局+架构给 3 程序员分发阶段一任务；调试/测试一律走资源管理员串行审批
+7. 测试无 bug → 总监向主人汇报 → 主人批准后才进下一阶段
+
+## 7. 设计约束备忘
+- 页面风格：简洁清爽，少颜色、无渐变堆砌（主人明确反感 AI 味配色）
+- 数据库连接：root / 123456，库名建议 `soms`
+- 后端 JDK 21 + Spring Boot 3.x + MyBatis-Plus（JAVA_HOME 已指向 JDK21，弃用 JDK8 方案）
+- **IDE（主人指定）**：Java 后端用 IntelliJ IDEA（标准 Maven 工程直接 Open backend/）；前端 HTML/JS/CSS/Vue3 用 VSCode（frontend/ 附 .vscode 推荐配置）
+- 所有文档用简体中文

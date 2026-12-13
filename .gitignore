@@ -1,0 +1,31 @@
+# Java / Maven / IDEA
+target/
+*.class
+*.jar
+!docs/**/*.jar
+*.war
+.idea/
+*.iml
+*.iws
+out/
+logs/
+*.log
+
+# Node / Vue / VSCode
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+coverage/
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时与运行时产物
+.tmp/
+uploads/tmp/
+*.blend1
+__pycache__/
