@@ -1,0 +1,288 @@
+[
+  {
+    "id": "B1",
+    "name": "登录页渲染",
+    "pass": true,
+    "detail": {
+      "cardW": "400px",
+      "cardOuter": 400,
+      "radius": "8px",
+      "borderW": "1px",
+      "borderStyle": "solid",
+      "cardBg": "rgb(255, 255, 255)",
+      "pageBg": "rgb(245, 246, 248)",
+      "logoOk": true,
+      "logoH": "40px",
+      "title": "登录 SOMS",
+      "btnText": "登 录",
+      "btnBg": "rgb(61, 107, 153)",
+      "btnH": "40px",
+      "foot": "没有账号？去注册",
+      "shadow": "none"
+    }
+  },
+  {
+    "id": "B2",
+    "name": "登录空提交校验",
+    "pass": true,
+    "detail": {
+      "errs": [
+        "请输入用户名",
+        "请输入密码"
+      ],
+      "errColor": "rgb(192, 86, 79)",
+      "loginReqs": 0
+    }
+  },
+  {
+    "id": "B3",
+    "name": "登录失败友好提示",
+    "pass": true,
+    "detail": {
+      "msg": "网络异常，请确认后端服务已启动（8080）",
+      "isError": true,
+      "loading": false,
+      "path": "/login"
+    }
+  },
+  {
+    "id": "B4",
+    "name": "注册页即时校验",
+    "pass": false,
+    "detail": {
+      "e1": "4~20 位字母、数字、下划线",
+      "e2": [
+        "4~20 位字母、数字、下划线",
+        "密码长度 6~20 位"
+      ],
+      "e3": [
+        "4~20 位字母、数字、下划线",
+        "密码长度 6~20 位",
+        "两次输入的密码不一致"
+      ],
+      "e4count": 3,
+      "e5": [
+        "4~20 位字母、数字、下划线",
+        "密码长度 6~20 位",
+        "两次输入的密码不一致"
+      ],
+      "nickLabel": [
+        "用户名",
+        "密码",
+        "确认密码",
+        "昵称（可选）"
+      ]
+    }
+  },
+  {
+    "id": "B5",
+    "name": "首页外壳",
+    "pass": true,
+    "detail": {
+      "headerH": "64px",
+      "pos": "sticky",
+      "headerBg": "rgb(255, 255, 255)",
+      "borderBottom": "1px",
+      "containerMax": "1200px",
+      "logoOk": true,
+      "logoH": "28px",
+      "footer": "SOMS 购物订单管理系统 · 软件工程实训项目二 © 2026",
+      "loginLink": true,
+      "registerLink": true,
+      "badge": "0",
+      "badgeBg": "rgb(61, 107, 153)",
+      "searchW": "240px",
+      "navOn": "首页"
+    }
+  },
+  {
+    "id": "B6",
+    "name": "分类标签+商品栅格",
+    "pass": true,
+    "detail": {
+      "tags": [
+        "全部",
+        "数码电子",
+        "家居生活",
+        "图书文具",
+        "食品饮料"
+      ],
+      "tagOn": "全部",
+      "tagOnColor": "rgb(61, 107, 153)",
+      "tagOnBg": "rgb(238, 243, 248)",
+      "count": 8,
+      "cols": 4,
+      "gap": "16px",
+      "cardBg": "rgb(255, 255, 255)",
+      "cardBorder": "1px",
+      "cardRadius": "6px",
+      "cardShadow": "none",
+      "firstName": "无线蓝牙耳机",
+      "firstPrice": "199.00",
+      "priceColor": "rgb(61, 107, 153)",
+      "priceNumSize": "20px",
+      "priceSymSize": "12px",
+      "priceWeight": "600",
+      "nameOverflow": "ellipsis",
+      "nameNowrap": "nowrap",
+      "phAspect": "1 / 1",
+      "phBg": "rgb(241, 242, 244)",
+      "pager": true,
+      "firstHref": "/product/1"
+    }
+  },
+  {
+    "id": "B7",
+    "name": "分类过滤/搜索/叠加/空态",
+    "pass": true,
+    "detail": {
+      "u1": "/?categoryId=1",
+      "hint": "关键词「耳机」 · 共 1 件结果",
+      "emptyText": "换个关键词试试",
+      "emptyImg": "/assets/empty/search.svg",
+      "u2": "?keyword=键盘",
+      "n2": "机械键盘 87 键"
+    }
+  },
+  {
+    "id": "B8",
+    "name": "卡片hover一级阴影不上浮",
+    "pass": true,
+    "detail": {
+      "hover": {
+        "shadow": "rgba(31, 35, 41, 0.06) 0px 1px 3px 0px",
+        "transform": "none",
+        "border": "rgb(201, 216, 230)",
+        "bg": "rgb(255, 255, 255)"
+      },
+      "after": "none"
+    }
+  },
+  {
+    "id": "B13",
+    "name": "搜索按钮单行",
+    "pass": true,
+    "detail": {
+      "whiteSpace": "nowrap",
+      "h": 32,
+      "overflow": 0,
+      "inputFlex": "1",
+      "inputMinW": "0px",
+      "text": "搜索"
+    }
+  },
+  {
+    "id": "B14",
+    "name": "卡片276px/容器内容1152",
+    "pass": true,
+    "detail": {
+      "cardW": 276,
+      "gridW": 1152,
+      "boxSizing": "border-box",
+      "contMax": "1200px",
+      "padL": "24px",
+      "padR": "24px"
+    }
+  },
+  {
+    "id": "B10",
+    "name": "未登录守卫拦截",
+    "pass": true,
+    "detail": {
+      "/cart": "/login?redirect=/cart",
+      "/checkout": "/login?redirect=/checkout",
+      "/orders": "/login?redirect=/orders",
+      "/orders/1": "/login?redirect=/orders/1",
+      "/profile": "/login?redirect=/profile",
+      "/admin": "/login?redirect=/admin"
+    }
+  },
+  {
+    "id": "B9",
+    "name": "6占位视图+已登录外壳",
+    "pass": true,
+    "detail": {
+      "/product/1": {
+        "title": "商品详情",
+        "empty": "该页面将在后续阶段实现",
+        "header": true,
+        "footer": true,
+        "user": "演示顾客",
+        "avatar": true
+      },
+      "/cart": {
+        "title": "购物车",
+        "empty": "该页面将在后续阶段实现",
+        "header": true,
+        "footer": true,
+        "user": "演示顾客",
+        "avatar": true
+      },
+      "/checkout": {
+        "title": "确认订单",
+        "empty": "该页面将在后续阶段实现",
+        "header": true,
+        "footer": true,
+        "user": "演示顾客",
+        "avatar": true
+      },
+      "/orders": {
+        "title": "我的订单",
+        "empty": "该页面将在后续阶段实现",
+        "header": true,
+        "footer": true,
+        "user": "演示顾客",
+        "avatar": true
+      },
+      "/orders/1": {
+        "title": "订单详情",
+        "empty": "该页面将在后续阶段实现",
+        "header": true,
+        "footer": true,
+        "user": "演示顾客",
+        "avatar": true
+      },
+      "/profile": {
+        "title": "个人中心",
+        "empty": "该页面将在后续阶段实现",
+        "header": true,
+        "footer": true,
+        "user": "演示顾客",
+        "avatar": true
+      }
+    }
+  },
+  {
+    "id": "B11",
+    "name": "令牌底色/无渐变",
+    "pass": true,
+    "detail": {
+      "home": {
+        "gradCount": 0,
+        "gradSample": [],
+        "bodyBg": "rgb(245, 246, 248)"
+      },
+      "login": {
+        "gradCount": 0,
+        "gradSample": [],
+        "bodyBg": "rgb(245, 246, 248)"
+      }
+    }
+  },
+  {
+    "id": "B15",
+    "name": "运行时颜色纪律",
+    "pass": true,
+    "detail": {
+      "home": [],
+      "login": [],
+      "reg": []
+    }
+  },
+  {
+    "id": "B12",
+    "name": "登录注册互链",
+    "pass": true,
+    "detail": "/login→/register→/login OK"
+  }
+]

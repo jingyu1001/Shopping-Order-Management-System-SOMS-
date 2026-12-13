@@ -13,7 +13,7 @@
 | 2 | `frontend/src/views/front/Login.vue` | P01：浅灰底全屏居中 400px 白卡片（border-box 外宽恰 400、1px 边框 8px 圆角）；A1 Logo；非空校验；调 `api/auth.js login()`，失败由拦截器 ElMessage，不 mock 成功；`?redirect=` 回跳（仅站内路径，防开放重定向）；ADMIN→/admin |
 | 3 | `frontend/src/views/front/Register.vue` | P02：同构卡片；用户名 4~20 位字母数字下划线 / 密码 6~20 位 / 确认密码联动校验 / 昵称可选≤30；调 `register()` 成功跳 /login |
 | 4 | `frontend/src/views/front/Home.vue` | P03：分类标签行（全部+4 分类，本地过滤+URL query 同步）；搜索回显+结果数；4 列 gap16 商品卡片栅格（**卡片 276px**，方形灰占位图+名 14px 单行省略+价格主色 ¥12px/数字 20px/600）；hover 一级阴影不上浮；分页器静态 total=8；无结果 EmptyState+search.svg「换个关键词试试」；无 banner/轮播 |
-| 5 | `frontend/src/views/front/home-seeds.js` | 种子常量：4 分类 8 商品，名/价/分类与 schema.sql v1.0 种子一致；imageUrl 留空走占位块；TODO 阶段二接 API |
+| 5 | `frontend/src/views/front/home-seeds.js` | 种子常量：4 分类 8 商品，名/价/分类与 schema.sql v1.1 种子一致（CR-04 已同步）；imageUrl 留空走占位块；TODO 阶段二接 API |
 | 6 | `frontend/src/views/front/ProductDetail.vue` | P04 占位：标题「商品详情」+ EmptyState「该页面将在后续阶段实现」 |
 | 7 | `frontend/src/views/front/Cart.vue` | P05 占位：标题「购物车」+ EmptyState + cart.svg 插画 |
 | 8 | `frontend/src/views/front/Checkout.vue` | P06 占位：标题「确认订单」+ EmptyState |
@@ -59,8 +59,8 @@
 - 首跑失败原因有二，均为测试脚本问题：① 无头模式下 `el.focus(); el.blur()` 不保证触发 blur，改为直接派发 `FocusEvent('blur')`（与真实用户交互同一 Vue 监听路径）；② 断言 `e4count===0` 口径错误——当时用户名 'ab' 与未重新 blur 的密码错误**合理保留**，不应期望全清。
 - 定向复测证据（s1~s6）：s1 用户名格式错「4~20 位字母、数字、下划线」；s2 密码长度错「密码长度 6~20 位」；s3 两次不一致「两次输入的密码不一致」；s4 确认密码修好后**该项错误清除**（其余未修项合理保留）；s5 全部修好后错误全清（[]）；s6 改密码后确认密码**不 blur 自动联动重校验**出现不一致。结论：注册校验实现完全正确。
 
-截图证据：`docs/tasks/阶段一_dev-2_自测截图/login.png`、`register.png`、`home.png`（1440 视口整页）。
-原始结果 JSON：`C:\Users\ASUS\AppData\Local\Temp\soms-dev2-browser-results.json`（15 项明细）。
+截图证据：`docs/tasks/阶段一_dev-2_自测截图/login.png`、`register.png`、`home.png`（1440 视口整页；home.png 摄于 CR-04 前，id=4 显示旧文案属时间序差异）。
+原始结果 JSON：`docs/tasks/阶段一_dev-2_浏览器自测结果.json`（15 项明细，已从临时目录持久存档）。
 
 ## 4. 修正同步日志（2026-12-13，lead/designer/dev-3 通知）
 
@@ -68,6 +68,7 @@
 2. **卡片 276px 口径**：根因＝index.html 无全局 box-sizing reset，容器 content-box 会算成 288px；我边界内显式 border-box（容器/外壳/卡片/占位图/分类标签/auth 卡片），容器内容 1152 → (1152-48)/4=276。B14 验证通过。
 3. **颜色纪律**：静态 grep + 运行时全色板审计双保险，0 违规。B15 验证通过。designer 新增 --border-strong/--bg-subtle 令牌本阶段未用到，不依赖。
 4. **素材入位引用**（dev-3 通知）：A1 Logo（顶栏 28px/登录注册卡片 40px）、A4 空态（Home search.svg、Cart cart.svg、OrderList order.svg）、A5 默认头像（顶栏用户菜单 24px）。商品图 8 张未齐（缺 cup/organizer/pens），首页卡片按任务单继续灰占位不阻塞。
+5. **CR-04 种子文案同步**（architect 知会 schema v1.1，lead 裁定只改 name）：home-seeds.js id=4「简约保温杯 500ml」→「简约运动水壶 750ml」，price 59.9/图路径不变，不补 description（占位常量保持最小）。node --check 复验 OK，src 内旧文案零残留。注：home.png 截图摄于 CR-04 之前，id=4 卡片显示旧文案，属时间序差异非缺陷；未动库（重跑建库由 dev-1 在联合 DQ 窗口执行）。
 
 ## 5. 契约对齐记录（与 dev-3，send_message 确认 + 代码核对）
 

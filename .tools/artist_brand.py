@@ -34,8 +34,8 @@ with open(os.path.join(BRAND, "logo.svg"), "w", encoding="utf-8") as f:
     f.write(svg)
 
 
-def draw_mark(d, s):
-    """购物袋标记（64x64 坐标系），s 为缩放倍数"""
+def draw_mark(d, s, lines=2):
+    """购物袋标记（64x64 坐标系），s 为缩放倍数；lines=1 用于 16px 防糊"""
     w4, w35 = 4 * s, 3.5 * s
     d.arc([22 * s, 8 * s, 42 * s, 28 * s], 180, 360, fill=BLUE, width=int(w4))
     d.line([(22 * s, 18 * s), (22 * s, 22 * s)], fill=BLUE, width=int(w4))
@@ -43,7 +43,8 @@ def draw_mark(d, s):
     d.rounded_rectangle([10 * s, 22 * s, 54 * s, 56 * s], radius=6 * s,
                         outline=BLUE, width=int(w4))
     d.line([(20 * s, 34 * s), (44 * s, 34 * s)], fill=BLUE, width=int(w35))
-    d.line([(20 * s, 44 * s), (36 * s, 44 * s)], fill=BLUE, width=int(w35))
+    if lines >= 2:
+        d.line([(20 * s, 44 * s), (36 * s, 44 * s)], fill=BLUE, width=int(w35))
 
 
 # ---- logo.png（透明底，高 64）----
@@ -58,7 +59,9 @@ img.save(os.path.join(BRAND, "logo.png"))
 fav = Image.new("RGBA", (64 * S, 64 * S), (0, 0, 0, 0))
 draw_mark(ImageDraw.Draw(fav), S)
 fav.resize((32, 32), Image.LANCZOS).save(os.path.join(BRAND, "favicon.png"))
-fav.resize((16, 16), Image.LANCZOS).save(os.path.join(BRAND, "favicon-16.png"))
+fav16 = Image.new("RGBA", (64 * S, 64 * S), (0, 0, 0, 0))
+draw_mark(ImageDraw.Draw(fav16), S, lines=1)
+fav16.resize((16, 16), Image.LANCZOS).save(os.path.join(BRAND, "favicon-16.png"))
 
 print("BRAND_OK", W, "x", H,
       {n: os.path.getsize(os.path.join(BRAND, n)) for n in

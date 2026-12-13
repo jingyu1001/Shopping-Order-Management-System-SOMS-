@@ -1,8 +1,8 @@
 # 阶段一 · dev-3 自测记录（前端工程化与后台外壳）
 
 > 记录人：dev-3 ｜ 任务单：`docs/tasks/阶段一_任务单_dev-3_前端工程化.md`
-> 状态：**进行中**（骨架完成，待 dev-2 视图齐后统一构建 + DQ 浏览器验证）
-> 最后更新：2026-12-13
+> 状态：**自测完成，待 tester 验收**（统一 build 通过 + DQ-20261213-0003 浏览器验证四项全过，已释放）
+> 最后更新：2026-12-13 11:30（DQ 办结后）
 
 ## 1. 交付文件清单（dev-3 边界内）
 
@@ -55,13 +55,25 @@
 | 13 | 页面私自彩色值 | grep hex 色值（*.vue/*.css/*.js） | ✅ 49 处命中全部位于 tokens.css（令牌与状态色定义处），页面零私彩 |
 | 14 | Login.vue ↔ user store 契约 | 只读核对 | ✅ setLogin({token,userInfo}) 签名一致；redirect 回跳带防开放重定向；userInfo 兜底 data.user 为阶段二防御 |
 
-## 3. 待执行（依赖审批）
-- [ ] 【调试申请】resource-mgr（5173 dev server + 浏览器，与 dev-2 串行，≤15 分钟）→ 批准 DQ 后验证：
-  - /login 按令牌渲染（单主色 #3D6B99、无渐变）
-  - / 首页外壳 + 分类标签 + 商品卡片栅格（占位数据）
-  - /admin 未登录被守卫拦截跳 /login?redirect=/admin
-  - 令牌色值抽查（无渐变/无自定义彩色）
-- [ ] 结束发【释放】DQ-xxxx
+## 3. 浏览器验证（DQ-20261213-0003，已办结）
+
+审批时钟以 resource-mgr 调度日志实测为准：11:25 批准 → 11:28 释放（约 3 分钟，低于 10 分钟预计，无违规）；LOCK.json 已置 free。
+方法：Vite dev server（5173，后台 job）+ Edge headless=new 截图（1440×900，virtual-time-budget=8000）+ Python/Pillow/numpy 像素分析 + --dump-dom DOM 取证。不启动后端、不写库。
+证据文件：`docs/tasks/阶段一_dev-3_自测截图/{login,home,admin-guard,login-noautofill}.png`、`admin-dom.html`。
+
+| # | 验证项（任务单 §3.3 / 总览锚点 4） | 证据 | 结果 |
+|---|---|---|---|
+| 20 | /login 按令牌渲染 | 像素：#F5F6F8 页底主导（223212 采样）、白卡片 #FFFFFF、主按钮 #3D6B99 共 13651px（通栏）；top8 色全部为令牌色 | ✅ |
+| 21 | / 首页外壳+分类标签+商品卡片栅格 | y=250/300/350 扫描：4 列灰色占位图段 x=145-418/437-710/729-1002/1021-1294，各宽 274px（+2px 边框=276 口径），gap≈16，容器内容≈1152；#EEF3F8 激活分类标签底存在；占位数据 8 商品 | ✅ |
+| 22 | /admin 未登录守卫拦截跳登录 | admin-guard.png 与 login.png **MD5 完全一致**（EA4BA451C78A0DFD4A8B830DF097A6FF）；/admin 的 dump-dom 为纯登录页（auth-card×3、标题「登录 · SOMS」、无 AdminLayout 渲染；DOM 中 admin-sidebar 字样仅为 tokens.css 变量名 --admin-sidebar-w） | ✅ |
+| 23 | 令牌色值抽查（无渐变/无自定义彩色） | 静态：hex 色值 49 处全在 tokens.css，gradient 零命中；运行时：三图 top 色全为令牌色；唯一非令牌色 #FFFFE8 共 149px，**149/149 紧邻文字像素 2px 内**＝浏览器文字抗锯齿彩色边缘（禁 Autofill 重拍对照仍存在，排除自动填充），非页面样式 | ✅ |
+| 24 | 资源释放 | 5173 无监听（Get-NetTCPConnection 实测，resource-mgr 11:28 复查一致）、headless Edge 残留进程 0；【释放】已发并办结 | ✅ |
+
+备注：登录接口阶段二才有，本次未测真实登录（网络错误提示由 http.js 拦截器负责，静态已核）；/login?redirect= 回跳逻辑 dev-2 已自测（15/15）。vision-1 视觉复核已请求，结论回传后补记。
+
+## 3.1 待办
+
+- [ ] vision-1 视觉复核结论补记
 - [ ] 交 tester 验收，抄送 lead
 
 ## 2.3 素材入位（designer 核验 + lead 批准）

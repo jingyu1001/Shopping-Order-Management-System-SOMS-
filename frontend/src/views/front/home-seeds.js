@@ -1,6 +1,6 @@
 // ==========================================================================
 // 首页种子常量（阶段一占位数据，dev-2 边界）
-// 来源：backend/sql/schema.sql v1.0 种子数据，字段与 schema 一致（名/价/分类）。
+// 来源：backend/sql/schema.sql v1.1 种子数据（CR-04 已同步），字段与 schema 一致（名/价/分类）。
 // 纪律：阶段一不做真实业务数据流；本文件仅供首页静态渲染与本地过滤。
 // TODO 阶段二：分类改 GET /api/categories；商品改 GET /api/products?page=&size=&categoryId=&keyword=
 // 图片字段留空：素材 A3 未到位，一律走灰色占位块；到位后 imageUrl 对应 /assets/products/*.jpg

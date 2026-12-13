@@ -81,6 +81,9 @@ try {
   Assert (Test-Path $jacocoDir) 'PRE-04 JaCoCo exec 目录就绪' $jacocoDir
 
   # ---- 1. SM-D02 schema.sql 幂等复跑（写库，DQ 内） ----
+  # CR-04（schema v1.1）：产品 id=4 文案改「简约运动水壶 750ml」；本脚本仅断言行数/结构/哈希，不含商品名断言，无需改。
+  # 联合窗口协调：architect 知会 schema 重跑可由 dev-1 执行——若 dev-1 已在同一获批窗口复跑并启动过应用，
+  # 本段与 dev-1 协调后跳过重复写入（避免双重 DROP），改为只读核验后置状态；否则由 tester 按本脚本执行。
   cmd /c "`"$mysql`" --host=127.0.0.1 --user=root --password=123456 --default-character-set=utf8mb4 < `"$schema`""
   Assert ($LASTEXITCODE -eq 0) 'SM-D02a schema 复跑 exit=0' "cmd stdin 重定向执行，exit=$LASTEXITCODE"
   $c2 = Get-Counts
