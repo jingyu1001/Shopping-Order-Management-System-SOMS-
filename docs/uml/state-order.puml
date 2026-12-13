@@ -1,0 +1,32 @@
+@startuml state-order
+' SOMS 状态图：订单状态机（与架构设计 §6.3、需求 FR-07~11/16 一致）
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+
+[*] --> 待支付 : 顾客下单成功\n(FR-07，扣库存/清购物车)
+
+state "待支付 (0)" as 待支付
+state "已支付 (10)" as 已支付
+state "已发货 (20)" as 已发货
+state "已完成 (30)" as 已完成
+state "已取消 (40)" as 已取消
+
+待支付 --> 已支付 : 顾客模拟支付成功\n(FR-08) / 记 pay_time
+待支付 --> 已取消 : 顾客取消订单\n(FR-09) / 记 cancel_time，回补库存
+已支付 --> 已发货 : 管理员发货\n(FR-16) / 记 ship_time
+已发货 --> 已完成 : 顾客确认收货\n(FR-11) / 记 finish_time
+
+已完成 --> [*]
+已取消 --> [*]
+
+note right of 已支付
+  实训裁剪：已支付后不可取消/退款；
+  不做超时自动取消（仅手动取消）。
+end note
+
+note bottom of 待支付
+  守卫：所有迁移先校验当前状态，
+  UPDATE ... WHERE status=旧值，
+  影响行数=0 → 返回 409 状态冲突。
+end note
+@enduml

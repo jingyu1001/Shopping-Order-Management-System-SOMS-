@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P04 商品详情 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<header class="f-header">
+  <div class="container">
+    <div class="logo"><span class="mark">SOMS</span><span class="sub">购物订单管理系统</span></div>
+    <nav class="f-nav"><a href="home.html">首页</a><a href="#">分类 ▾</a></nav>
+    <div class="f-search"><input class="input" placeholder="搜索商品名称"><button class="btn">搜索</button></div>
+    <a class="f-cart" href="cart.html">购物车<span class="badge">3</span></a>
+    <span class="f-user">演示同学 ▾</span>
+  </div>
+</header>
+
+<div class="container page">
+  <div class="breadcrumb"><a href="home.html">首页</a> / 数码电子 / <b>无线蓝牙耳机</b></div>
+  <div class="detail">
+    <!-- 左：420px 方形大图 -->
+    <div class="gallery card" style="padding:0;overflow:hidden">
+      <div class="ph sq" style="border:none;border-radius:0">商品大图占位<br>earphone.jpg（1:1 白底）</div>
+    </div>
+    <!-- 右：信息区 -->
+    <div class="info">
+      <h1>无线蓝牙耳机</h1>
+      <div class="price-block price"><span class="sym">¥</span><span class="num">199.00</span></div>
+      <div class="meta-row"><span>分类：数码电子</span><span>库存：有货（剩余 100 件）</span></div>
+      <p class="desc">入耳式，续航 24 小时，蓝牙 5.3。商品描述段落，14px、1.7 行高、次要色。下架或不存在时本页显示 404 空态 + 返回首页链接。</p>
+      <div class="row">
+        <div class="qty"><span>−</span><input value="1"><span>＋</span></div>
+        <button class="btn btn-primary btn-lg">加入购物车</button>
+      </div>
+      <p class="note">交互：GET /api/products/{id}；数量上限=库存；游客点加购 → /login?redirect=/product/:id；已登录 POST /api/cart/items 成功后顶栏徽标 +1；缺货时按钮禁用。不做多图轮播/评价/推荐位。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="f-footer">SOMS 购物订单管理系统 · 软件工程实训项目二 © 2026</footer>
+</body>
+</html>

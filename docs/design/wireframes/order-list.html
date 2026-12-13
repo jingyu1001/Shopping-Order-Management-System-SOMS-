@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P07 订单列表 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<header class="f-header">
+  <div class="container">
+    <div class="logo"><span class="mark">SOMS</span><span class="sub">购物订单管理系统</span></div>
+    <nav class="f-nav"><a href="home.html">首页</a><a href="#">分类 ▾</a></nav>
+    <div class="f-search"><input class="input" placeholder="搜索商品名称"><button class="btn">搜索</button></div>
+    <a class="f-cart" href="cart.html">购物车<span class="badge">3</span></a>
+    <span class="f-user">演示同学 ▾</span>
+  </div>
+</header>
+
+<div class="container page">
+  <h1 class="page-title">我的订单</h1>
+  <!-- 状态标签页 -->
+  <div class="tabs">
+    <span class="on">全部</span><span>待支付</span><span>已支付</span><span>已发货</span><span>已完成</span><span>已取消</span>
+  </div>
+
+  <!-- 订单卡片：待支付 -->
+  <div class="order-card">
+    <div class="head"><span>订单号：202612131030001234</span><span>2026-12-13 10:30:00</span><span class="tag tag-pending">待支付</span></div>
+    <div class="items">
+      <div class="order-item"><div class="ph thumb">图</div><div class="name">无线蓝牙耳机</div><span class="muted">¥199.00 ×1</span></div>
+      <div class="order-item"><div class="ph thumb">图</div><div class="name">中性笔 0.5mm 十支装</div><span class="muted">¥15.00 ×2</span></div>
+    </div>
+    <div class="foot">
+      <span class="muted">共 3 件 合计 <span class="price"><span class="sym">¥</span><span class="num" style="font-size:16px">229.00</span></span></span>
+      <div class="row"><button class="btn">取消订单</button><a class="btn btn-primary" href="order-detail.html">立即支付</a></div>
+    </div>
+  </div>
+
+  <!-- 订单卡片：已发货 -->
+  <div class="order-card">
+    <div class="head"><span>订单号：202612120915005678</span><span>2026-12-12 09:15:00</span><span class="tag tag-shipped">已发货</span></div>
+    <div class="items">
+      <div class="order-item"><div class="ph thumb">图</div><div class="name">简约保温杯 500ml</div><span class="muted">¥59.90 ×1</span></div>
+    </div>
+    <div class="foot">
+      <span class="muted">共 1 件 合计 <span class="price"><span class="sym">¥</span><span class="num" style="font-size:16px">59.90</span></span></span>
+      <div class="row"><a class="btn" href="order-detail.html">查看详情</a><button class="btn btn-primary">确认收货</button></div>
+    </div>
+  </div>
+
+  <!-- 订单卡片：已完成（无操作按钮） -->
+  <div class="order-card">
+    <div class="head"><span>订单号：202612101400009012</span><span>2026-12-10 14:00:00</span><span class="tag tag-done">已完成</span></div>
+    <div class="items">
+      <div class="order-item"><div class="ph thumb">图</div><div class="name">挂耳咖啡 20 包混合装</div><span class="muted">¥45.00 ×2</span></div>
+    </div>
+    <div class="foot">
+      <span class="muted">共 2 件 合计 <span class="price"><span class="sym">¥</span><span class="num" style="font-size:16px">90.00</span></span></span>
+      <a class="btn" href="order-detail.html">查看详情</a>
+    </div>
+  </div>
+
+  <div class="pagination"><span>‹</span><span class="on">1</span><span>2</span><span>›</span></div>
+  <p class="note">状态→按钮映射：待支付=支付+取消；已支付=无操作（等待发货，已支付后不可取消）；已发货=确认收货；已完成/已取消=仅查看详情。GET /api/orders?status=&page=；空态插画 A4-2 +「去下单」。支付/取消/收货均二次确认。</p>
+</div>
+
+<footer class="f-footer">SOMS 购物订单管理系统 · 软件工程实训项目二 © 2026</footer>
+</body>
+</html>

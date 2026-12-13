@@ -1,0 +1,63 @@
+@startuml sequence-order
+' SOMS 顺序图：顾客下单全流程（FR-07，含库存不足分支）
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "顾客" as Customer
+participant "前端 Vue\n(结算页/axios)" as FE
+participant "JwtInterceptor" as JWT
+participant "OrderController" as Ctrl
+participant "OrderService\n(@Transactional)" as Svc
+participant "OrderMapper /\nProductMapper /\nCartItemMapper /\nAddressMapper" as Mapper
+database "MySQL(soms)" as DB
+
+Customer -> FE : 勾选购物车商品，选地址，\n点击「提交订单」
+FE -> Ctrl : POST /api/orders\n{addressId, cartItemIds}\nAuthorization: Bearer <JWT>
+Ctrl -> JWT : preHandle 拦截
+JWT -> JWT : 解析 token，校验有效期
+JWT --> Ctrl : UserContext(userId, role=CUSTOMER)
+Ctrl -> Ctrl : @Validated 参数校验
+Ctrl -> Svc : createOrder(userId, req)
+activate Svc
+
+Svc -> Mapper : 查收货地址（校验归属）
+Mapper -> DB : SELECT address WHERE id AND user_id
+DB --> Mapper : 地址记录
+Mapper --> Svc : Address
+
+Svc -> Mapper : 查勾选购物车项 + 联查商品
+Mapper -> DB : SELECT cart_item JOIN product
+DB --> Mapper : 商品现价 / 库存 / 上架状态
+Mapper --> Svc : List<CartItem + Product>
+
+alt 商品下架 或 库存不足
+  Svc --> Ctrl : 抛 BusinessException(400, "库存不足：xxx")
+  Ctrl --> FE : {code:400, msg:"库存不足：xxx"}
+  FE --> Customer : ElMessage 提示，停留在结算页
+else 校验通过
+  Svc -> Svc : 按当前价格计算总额，\n生成订单号，组装地址/商品快照
+  Svc -> Mapper : insert orders(status=待支付)
+  Mapper -> DB : INSERT orders
+  Svc -> Mapper : batch insert order_item(快照)
+  Mapper -> DB : INSERT order_item × N
+  loop 每个订单明细
+    Svc -> Mapper : 扣库存（条件更新防超卖）
+    Mapper -> DB : UPDATE product SET stock=stock-qty\nWHERE id AND stock>=qty
+    DB --> Mapper : 影响行数
+    alt 影响行数 = 0（并发抢空）
+      Svc -> Svc : 抛异常 → 事务整体回滚
+      Svc --> Ctrl : BusinessException(400)
+      Ctrl --> FE : {code:400, msg:"库存不足"}
+    end
+  end
+  Svc -> Mapper : 删除已下单购物车项
+  Mapper -> DB : DELETE cart_item WHERE id IN (...)
+  DB --> Svc : 事务提交
+  Svc --> Ctrl : OrderVO{orderId, orderNo, totalAmount}
+  deactivate Svc
+  Ctrl --> FE : {code:200, msg:"成功", data:OrderVO}
+  FE --> Customer : 跳转订单详情（待支付），\n引导「立即支付」（FR-08）
+end
+@enduml

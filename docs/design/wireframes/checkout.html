@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P06 结算页 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<header class="f-header">
+  <div class="container">
+    <div class="logo"><span class="mark">SOMS</span><span class="sub">购物订单管理系统</span></div>
+    <nav class="f-nav"><a href="home.html">首页</a><a href="#">分类 ▾</a></nav>
+    <div class="f-search"><input class="input" placeholder="搜索商品名称"><button class="btn">搜索</button></div>
+    <a class="f-cart" href="cart.html">购物车<span class="badge">3</span></a>
+    <span class="f-user">演示同学 ▾</span>
+  </div>
+</header>
+
+<div class="container page">
+  <h1 class="page-title">确认订单</h1>
+  <div class="split">
+    <div class="main">
+      <!-- ① 收货地址卡片组 -->
+      <div class="card">
+        <div class="card-title">收货地址</div>
+        <div class="addr-grid">
+          <div class="addr-card sel">
+            <div class="who">演示同学 <span class="muted">13800000000</span> <span class="tag tag-plain">默认</span> <span class="tag tag-primary">已选</span></div>
+            <div class="muted">广东省 广州市 天河区 示例路 1 号 实训大楼 606</div>
+          </div>
+          <div class="addr-card add">＋ 新增地址（弹对话框表单）</div>
+        </div>
+        <p class="note">GET /api/addresses；每人至多一个默认；无地址时引导新增后才能提交。</p>
+      </div>
+
+      <!-- ② 商品清单（数量只读，改数量回购物车） -->
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="tbl">
+          <thead><tr><th>商品</th><th style="width:110px">单价</th><th style="width:80px">数量</th><th style="width:110px" class="num">小计</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="row"><div class="ph thumb">图</div>无线蓝牙耳机</div></td>
+              <td>¥199.00</td><td>×1</td><td class="num">¥199.00</td>
+            </tr>
+            <tr>
+              <td><div class="row"><div class="ph thumb">图</div>中性笔 0.5mm 十支装</div></td>
+              <td>¥15.00</td><td>×2</td><td class="num">¥30.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ③ 买家备注 -->
+      <div class="card">
+        <div class="card-title">买家备注（可选）</div>
+        <textarea class="input" rows="2" placeholder="200 字以内，如：放前台即可"></textarea>
+      </div>
+    </div>
+
+    <!-- 右：金额汇总 320px sticky -->
+    <div class="side">
+      <div class="card">
+        <div class="card-title">金额汇总</div>
+        <div class="summary-line"><span>商品总额</span><span>¥229.00</span></div>
+        <div class="summary-line"><span>运费</span><span class="muted">免运费</span></div>
+        <div class="summary-total"><span>应付总额</span><span class="price"><span class="sym">¥</span><span class="num">229.00</span></span></div>
+        <button class="btn btn-primary btn-lg btn-block">提交订单</button>
+        <p class="note">POST /api/orders {addressId, cartItemIds}；成功 → /orders/:id（待支付）。库存不足（400）停留本页：ElMessage 提示缺货商品，清单对应行标「库存不足」（功能红字）。下单按当前价快照。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="f-footer">SOMS 购物订单管理系统 · 软件工程实训项目二 © 2026</footer>
+</body>
+</html>

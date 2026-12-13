@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P14 后台·用户管理 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<div class="a-wrap">
+  <aside class="a-side">
+    <div class="logo"><span class="mark">SOMS</span><span class="sub">管理后台</span></div>
+    <ul class="a-menu">
+      <li>仪表盘</li><li>分类管理</li><li>商品管理</li><li>订单管理</li><li class="on">用户管理</li>
+    </ul>
+  </aside>
+  <div class="a-main">
+    <div class="a-top"><span class="crumb">后台 / <b>用户管理</b></span><span class="f-user">系统管理员 ▾</span></div>
+    <div class="a-content">
+      <div class="card">
+        <div class="toolbar">
+          <input class="input" placeholder="用户名 / 昵称关键词">
+          <button class="btn btn-primary">查询</button><button class="btn">重置</button>
+        </div>
+        <table class="tbl">
+          <thead><tr><th style="width:60px">ID</th><th>用户名</th><th>昵称</th><th style="width:130px">手机号</th><th style="width:90px">角色</th><th style="width:80px">状态</th><th style="width:170px">注册时间</th><th style="width:90px">操作</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>1</td><td>admin</td><td>系统管理员</td><td class="muted">—</td>
+              <td><span class="tag tag-primary">管理员</span></td><td><span class="tag tag-primary">正常</span></td>
+              <td class="muted small">2026-12-13 09:00:00</td>
+              <td><span class="muted small">—</span></td>
+            </tr>
+            <tr>
+              <td>2</td><td>demo</td><td>演示同学</td><td class="muted">13800000000</td>
+              <td><span class="tag tag-plain">顾客</span></td><td><span class="tag tag-primary">正常</span></td>
+              <td class="muted small">2026-12-13 09:00:00</td>
+              <td><button class="btn-text gray">禁用</button></td>
+            </tr>
+            <tr>
+              <td>3</td><td>soms_test01</td><td>测试用户</td><td class="muted">—</td>
+              <td><span class="tag tag-plain">顾客</span></td><td><span class="tag tag-cancelled">禁用</span></td>
+              <td class="muted small">2026-12-13 10:00:00</td>
+              <td><button class="btn-text">启用</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination"><span>‹</span><span class="on">1</span><span>›</span></div>
+        <p class="note">管理员行不显示禁用按钮（防锁死）；不提供删除用户（保护订单外键）。禁用/启用二次确认，提示「禁用后该用户下次登录将被拒绝」（已签发 JWT 有效期内仍可用，实训裁剪如实注明）。PUT /api/admin/users/{id}/status。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

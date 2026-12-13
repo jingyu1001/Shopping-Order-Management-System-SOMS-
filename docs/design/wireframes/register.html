@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P02 注册 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<!-- P02 注册页：与登录页同构，400px 居中卡片 -->
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="mark">SOMS</div>
+      <div class="sub">购物订单管理系统（Logo 素材 A1 到位后替换）</div>
+    </div>
+    <h1>注册</h1>
+    <div class="form-item">
+      <label class="req">用户名</label>
+      <input class="input" placeholder="4~20 位字母、数字、下划线">
+    </div>
+    <div class="form-item">
+      <label class="req">密码</label>
+      <input class="input" type="password" placeholder="6~20 位">
+    </div>
+    <div class="form-item">
+      <label class="req">确认密码</label>
+      <input class="input" type="password" placeholder="再次输入密码">
+      <div class="err-text">校验示意：两次输入的密码不一致</div>
+    </div>
+    <div class="form-item">
+      <label>昵称（可选）</label>
+      <input class="input" placeholder="怎么称呼你？">
+    </div>
+    <button class="btn btn-primary btn-lg btn-block">注 册</button>
+    <div class="auth-foot">已有账号？<a href="login.html">去登录</a></div>
+    <p class="note">交互：POST /api/auth/register；成功 → 提示并跳登录页；用户名重复由后端 400 提示。不做验证码/第三方登录。</p>
+  </div>
+</div>
+</body>
+</html>

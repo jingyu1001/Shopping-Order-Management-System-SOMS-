@@ -1,0 +1,128 @@
+@startuml class
+' SOMS 类图：核心实体 + 分层关键类（含关系与重数）
+!pragma layout smetana
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+package "实体层 entity（对应数据库表）" {
+  class User {
+    - id : Long
+    - username : String
+    - passwordHash : String
+    - nickname : String
+    - role : int  «0顾客 1管理员»
+    - status : int «1正常 0禁用»
+    + login()
+    + register()
+  }
+  class Category {
+    - id : Long
+    - name : String
+    - sortOrder : int
+  }
+  class Product {
+    - id : Long
+    - categoryId : Long
+    - name : String
+    - price : BigDecimal
+    - stock : int
+    - imageUrl : String
+    - status : int «1上架 0下架»
+    + deductStock(qty) : boolean
+    + restoreStock(qty)
+  }
+  class CartItem {
+    - id : Long
+    - userId : Long
+    - productId : Long
+    - quantity : int
+  }
+  class Address {
+    - id : Long
+    - userId : Long
+    - receiverName : String
+    - receiverPhone : String
+    - detail : String
+    - isDefault : int
+  }
+  class Order {
+    - id : Long
+    - orderNo : String
+    - userId : Long
+    - status : OrderStatus
+    - totalAmount : BigDecimal
+    - addressSnapshot : String
+    - payTime / shipTime / finishTime / cancelTime
+    + pay()
+    + cancel()
+    + ship()
+    + confirm()
+  }
+  class OrderItem {
+    - id : Long
+    - orderId : Long
+    - productId : Long
+    - productName : String «快照»
+    - unitPrice : BigDecimal «快照»
+    - quantity : int
+    - subtotal : BigDecimal
+  }
+  enum OrderStatus {
+    待支付(0)
+    已支付(10)
+    已发货(20)
+    已完成(30)
+    已取消(40)
+  }
+}
+
+package "分层关键类（以下单链路为例）" {
+  class OrderController {
+    + create(req) : Result<OrderVO>
+    + pay(id) : Result<Void>
+    + cancel(id) : Result<Void>
+  }
+  class OrderService {
+    + createOrder(userId, req) : OrderVO
+    + pay(userId, orderId)
+    + cancel(userId, orderId)
+    + ship(orderId)
+    + confirm(userId, orderId)
+  }
+  interface OrderMapper {
+    + insert(order) : int
+    + updateStatusIf(id, from, to) : int
+  }
+  class Result<T> {
+    - code : int
+    - msg : String
+    - data : T
+    + ok(data) : Result
+    + fail(code, msg) : Result
+  }
+  class JwtInterceptor {
+    + preHandle() : boolean
+  }
+}
+
+' —— 实体关系与重数 ——
+User "1" -- "0..*" CartItem : 拥有 >
+User "1" -- "0..*" Address : 拥有 >
+User "1" -- "0..*" Order : 下单 >
+Category "1" -- "0..*" Product : 包含 >
+Product "1" -- "0..*" CartItem : 被加购 >
+Order "1" *-- "1..*" OrderItem : 组合 >
+OrderItem "0..*" --> "1" Product : 逻辑引用\n（快照保历史） >
+Order --> OrderStatus : 状态
+
+' —— 分层依赖 ——
+JwtInterceptor ..> OrderController : 认证/角色校验
+OrderController ..> OrderService : 调用
+OrderController ..> Result : 统一返回
+OrderService ..> OrderMapper : 数据访问
+OrderService ..> Product : 扣减/回补库存
+OrderService ..> CartItem : 清除已下单项
+OrderMapper ..> Order : 持久化
+@enduml

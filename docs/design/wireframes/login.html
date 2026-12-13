@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P01 登录 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<!-- P01 登录页：独立极简页，不套 FrontLayout；400px 居中卡片 -->
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="mark">SOMS</div>
+      <div class="sub">购物订单管理系统（Logo 素材 A1 到位后替换）</div>
+    </div>
+    <h1>登录</h1>
+    <div class="form-item">
+      <label class="req">用户名</label>
+      <input class="input" placeholder="请输入用户名" value="demo">
+    </div>
+    <div class="form-item">
+      <label class="req">密码</label>
+      <input class="input" type="password" placeholder="请输入密码" value="········">
+    </div>
+    <button class="btn btn-primary btn-lg btn-block">登 录</button>
+    <div class="auth-foot">没有账号？<a href="register.html">去注册</a></div>
+    <p class="note">交互：POST /api/auth/login；ADMIN → /admin，CUSTOMER → ?redirect= 回跳（默认首页）；禁用账号由后端拒绝并 ElMessage 提示。支持游客加购/下单引导登录回跳。</p>
+  </div>
+</div>
+</body>
+</html>

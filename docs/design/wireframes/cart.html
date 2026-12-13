@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P05 购物车 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<header class="f-header">
+  <div class="container">
+    <div class="logo"><span class="mark">SOMS</span><span class="sub">购物订单管理系统</span></div>
+    <nav class="f-nav"><a href="home.html">首页</a><a href="#">分类 ▾</a></nav>
+    <div class="f-search"><input class="input" placeholder="搜索商品名称"><button class="btn">搜索</button></div>
+    <a class="f-cart" href="cart.html">购物车<span class="badge">3</span></a>
+    <span class="f-user">演示同学 ▾</span>
+  </div>
+</header>
+
+<div class="container page">
+  <h1 class="page-title">购物车</h1>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th style="width:44px"><input type="checkbox" checked></th>
+          <th>商品</th><th style="width:110px">单价</th><th style="width:140px">数量</th>
+          <th style="width:110px" class="num">小计</th><th style="width:80px">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="checkbox" checked></td>
+          <td><div class="row"><div class="ph thumb">图</div><a href="product-detail.html">无线蓝牙耳机</a></div></td>
+          <td>¥199.00</td>
+          <td><div class="qty"><span>−</span><input value="1"><span>＋</span></div></td>
+          <td class="num">¥199.00</td>
+          <td><button class="btn-text gray">删除</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" checked></td>
+          <td><div class="row"><div class="ph thumb">图</div><a href="product-detail.html">中性笔 0.5mm 十支装</a></div></td>
+          <td>¥15.00</td>
+          <td><div class="qty"><span>−</span><input value="2"><span>＋</span></div></td>
+          <td class="num">¥30.00</td>
+          <td><button class="btn-text gray">删除</button></td>
+        </tr>
+        <!-- 失效商品行：下架/删除，置灰不可勾选 -->
+        <tr class="invalid">
+          <td><input type="checkbox" disabled></td>
+          <td><div class="row"><div class="ph thumb">图</div><span>已下架商品示例 <span class="tag tag-plain">已失效</span></span></div></td>
+          <td>¥—</td><td>—</td><td class="num">—</td>
+          <td><button class="btn-text gray">删除</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 结算条：sticky 底部 -->
+  <div class="checkout-bar">
+    <div class="row"><input type="checkbox" checked> <span class="muted">全选</span><span class="muted small">已选 2 件</span></div>
+    <div class="row">
+      <span>合计：<span class="price"><span class="sym">¥</span><span class="num">229.00</span></span></span>
+      <a class="btn btn-primary btn-lg" href="checkout.html">去结算</a>
+    </div>
+  </div>
+  <p class="note">交互：GET /api/cart/items；改数量 PUT（上限=库存）；删除 DELETE 二次确认；勾选前端维护、合计实时算；未勾选时「去结算」禁用。空购物车：空态插画 A4-1 +「去逛逛」。</p>
+</div>
+
+<footer class="f-footer">SOMS 购物订单管理系统 · 软件工程实训项目二 © 2026</footer>
+</body>
+</html>

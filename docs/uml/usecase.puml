@@ -1,0 +1,71 @@
+@startuml usecase
+' SOMS 用例图：三类角色与功能（对应需求分析 FR-01~FR-18）
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+left to right direction
+
+actor "游客" as Guest
+actor "顾客（注册用户）" as Customer
+actor "管理员" as Admin
+
+Customer -|> Guest : 继承浏览能力
+
+rectangle "SOMS 购物订单管理系统" {
+  package "前台 · 账户" {
+    usecase "注册\n(FR-01)" as UC_Reg
+    usecase "登录 / 退出\n(FR-02)" as UC_Login
+    usecase "个人中心\n(FR-13)" as UC_Profile
+  }
+  package "前台 · 商品浏览" {
+    usecase "商品浏览/分类筛选\n(FR-03)" as UC_Browse
+    usecase "商品搜索\n(FR-04)" as UC_Search
+    usecase "商品详情\n(FR-05)" as UC_Detail
+  }
+  package "前台 · 购物车与订单" {
+    usecase "购物车管理\n(FR-06)" as UC_Cart
+    usecase "下单结算\n(FR-07)" as UC_Checkout
+    usecase "订单支付（模拟）\n(FR-08)" as UC_Pay
+    usecase "取消订单\n(FR-09)" as UC_Cancel
+    usecase "订单查询\n(FR-10)" as UC_Orders
+    usecase "确认收货\n(FR-11)" as UC_Confirm
+    usecase "收货地址管理\n(FR-12)" as UC_Address
+  }
+  package "后台管理" {
+    usecase "分类管理\n(FR-14)" as UC_AdmCat
+    usecase "商品管理\n(FR-15)" as UC_AdmProd
+    usecase "订单管理/发货\n(FR-16)" as UC_AdmOrder
+    usecase "用户管理\n(FR-17)" as UC_AdmUser
+    usecase "简单统计\n(FR-18)" as UC_AdmStats
+  }
+}
+
+Guest --> UC_Reg
+Guest --> UC_Login
+Guest --> UC_Browse
+Guest --> UC_Search
+Guest --> UC_Detail
+
+Customer --> UC_Profile
+Customer --> UC_Cart
+Customer --> UC_Checkout
+Customer --> UC_Pay
+Customer --> UC_Cancel
+Customer --> UC_Orders
+Customer --> UC_Confirm
+Customer --> UC_Address
+
+Admin --> UC_Login
+Admin --> UC_AdmCat
+Admin --> UC_AdmProd
+Admin --> UC_AdmOrder
+Admin --> UC_AdmUser
+Admin --> UC_AdmStats
+
+UC_Checkout ..> UC_Address : <<include>>\n选用收货地址
+UC_Checkout ..> UC_Cart : <<include>>\n勾选购物车项
+UC_Pay ..> UC_Orders : <<extend>>\n从订单列表发起
+UC_Cancel ..> UC_Orders : <<extend>>\n仅待支付可取消
+UC_Search ..> UC_Browse : <<extend>>\n关键词过滤
+@enduml

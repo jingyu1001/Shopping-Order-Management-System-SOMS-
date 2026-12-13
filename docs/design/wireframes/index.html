@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>SOMS 线框稿索引</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<div class="wf-index">
+  <h1>SOMS 布局线框稿 <span class="tag tag-primary">v1.0</span></h1>
+  <p class="muted">静态 HTML+CSS 线框，仅表达布局与设计令牌，不含业务逻辑。商品图为灰色占位块，素材到位后替换。依据：<a href="../布局设计.md">布局设计.md</a>。建议视口 ≥1280px。</p>
+
+  <h2>前台（FrontLayout：顶栏 + 底栏）</h2>
+  <div class="wf-list">
+    <a href="login.html">P01 登录<small>/login · 独立居中卡片</small></a>
+    <a href="register.html">P02 注册<small>/register · 独立居中卡片</small></a>
+    <a href="home.html">P03 首页·商品列表<small>/ · 分类标签 + 4 列卡片栅格 + 分页</small></a>
+    <a href="product-detail.html">P04 商品详情<small>/product/:id · 左图右信息 + 加购</small></a>
+    <a href="cart.html">P05 购物车<small>/cart · 表格 + 步进 + 勾选合计</small></a>
+    <a href="checkout.html">P06 结算页<small>/checkout · 地址卡片 + 清单 + 汇总</small></a>
+    <a href="order-list.html">P07 订单列表<small>/orders · 状态标签页 + 订单卡片</small></a>
+    <a href="order-detail.html">P08 订单详情<small>/orders/:id · 时间线 + 快照 + 状态按钮</small></a>
+    <a href="profile.html">P09 个人中心<small>/profile · 资料 / 改密 / 地址</small></a>
+  </div>
+
+  <h2>后台（AdminLayout：侧栏 + 面包屑顶栏）</h2>
+  <div class="wf-list">
+    <a href="admin-dashboard.html">P10 仪表盘<small>/admin · 6 数字卡片 + CSS 条形图</small></a>
+    <a href="admin-category.html">P11 分类管理<small>/admin/categories · 表格 + 对话框</small></a>
+    <a href="admin-product.html">P12 商品管理<small>/admin/products · 筛选 + 表格 + 上下架</small></a>
+    <a href="admin-order.html">P13 订单管理<small>/admin/orders · 筛选 + 详情抽屉 + 发货</small></a>
+    <a href="admin-user.html">P14 用户管理<small>/admin/users · 列表 + 禁用/启用</small></a>
+  </div>
+
+  <h2>设计令牌速览（详见布局设计.md §2）</h2>
+  <div class="swatches">
+    <div class="swatch"><i style="background:#3D6B99"></i>主色 #3D6B99</div>
+    <div class="swatch"><i style="background:#EEF3F8"></i>主色浅底 #EEF3F8</div>
+    <div class="swatch"><i style="background:#F5F6F8"></i>页面底 #F5F6F8</div>
+    <div class="swatch"><i style="background:#FFFFFF"></i>卡片白 #FFFFFF</div>
+    <div class="swatch"><i style="background:#1F2329"></i>主文字 #1F2329</div>
+    <div class="swatch"><i style="background:#5A6472"></i>次文字 #5A6472</div>
+    <div class="swatch"><i style="background:#E3E6EB"></i>边框 #E3E6EB</div>
+  </div>
+  <h2>订单状态色（仅状态标签使用）</h2>
+  <p>
+    <span class="tag tag-pending">待支付</span>
+    <span class="tag tag-paid">已支付</span>
+    <span class="tag tag-shipped">已发货</span>
+    <span class="tag tag-done">已完成</span>
+    <span class="tag tag-cancelled">已取消</span>
+  </p>
+  <p class="note">纪律：白/浅灰底 + 单一主色点缀；无渐变、无花哨多色、无大面积装饰插画。</p>
+</div>
+</body>
+</html>

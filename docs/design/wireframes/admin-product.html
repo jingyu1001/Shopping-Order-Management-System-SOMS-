@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P12 后台·商品管理 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<div class="a-wrap">
+  <aside class="a-side">
+    <div class="logo"><span class="mark">SOMS</span><span class="sub">管理后台</span></div>
+    <ul class="a-menu">
+      <li>仪表盘</li><li>分类管理</li><li class="on">商品管理</li><li>订单管理</li><li>用户管理</li>
+    </ul>
+  </aside>
+  <div class="a-main">
+    <div class="a-top"><span class="crumb">后台 / <b>商品管理</b></span><span class="f-user">系统管理员 ▾</span></div>
+    <div class="a-content">
+      <div class="card">
+        <!-- 筛选条 + 新增 -->
+        <div class="toolbar">
+          <input class="input" placeholder="商品名关键词">
+          <select class="input"><option>全部分类</option><option>数码电子</option><option>家居生活</option><option>图书文具</option><option>食品饮料</option></select>
+          <button class="btn btn-primary">查询</button><button class="btn">重置</button>
+          <div class="grow"></div>
+          <button class="btn btn-primary">＋ 新增商品</button>
+        </div>
+        <table class="tbl">
+          <thead><tr><th style="width:64px">图</th><th>商品名</th><th style="width:100px">分类</th><th style="width:100px" class="num">价格</th><th style="width:80px" class="num">库存</th><th style="width:90px">上架</th><th style="width:170px">创建时间</th><th style="width:120px">操作</th></tr></thead>
+          <tbody>
+            <tr><td><div class="ph thumb48">图</div></td><td>无线蓝牙耳机</td><td>数码电子</td><td class="num">¥199.00</td><td class="num">100</td><td><span class="switch"></span></td><td class="muted small">2026-12-13 09:00:00</td><td><button class="btn-text">编辑</button> <button class="btn-text gray">删除</button></td></tr>
+            <tr><td><div class="ph thumb48">图</div></td><td>机械键盘 87 键</td><td>数码电子</td><td class="num">¥329.00</td><td class="num">50</td><td><span class="switch"></span></td><td class="muted small">2026-12-13 09:00:00</td><td><button class="btn-text">编辑</button> <button class="btn-text gray">删除</button></td></tr>
+            <tr><td><div class="ph thumb48">图</div></td><td>简约保温杯 500ml</td><td>家居生活</td><td class="num">¥59.90</td><td class="num">300</td><td><span class="switch"></span></td><td class="muted small">2026-12-13 09:00:00</td><td><button class="btn-text">编辑</button> <button class="btn-text gray">删除</button></td></tr>
+            <tr><td><div class="ph thumb48">图</div></td><td>挂耳咖啡 20 包混合装</td><td>食品饮料</td><td class="num">¥45.00</td><td class="num">120</td><td><span class="switch off"></span></td><td class="muted small">2026-12-13 09:00:00</td><td><button class="btn-text">编辑</button> <button class="btn-text gray">删除</button></td></tr>
+          </tbody>
+        </table>
+        <div class="pagination"><span>‹</span><span class="on">1</span><span>2</span><span>›</span></div>
+        <p class="note">上下架 Switch 即时 PUT /api/admin/products/{id}/status；删除有订单引用时后端拒绝 → 提示「存在订单引用，建议下架」。后台分页 size 默认 10。</p>
+      </div>
+
+      <!-- 对话框示意（新增/编辑共用） -->
+      <div class="mock-label mt24">▼ 对话框示意：新增 / 编辑商品（ElDialog，宽 560px）</div>
+      <div class="mock-layer dialog-demo" style="max-width:560px">
+        <div class="card-title">新增商品</div>
+        <div class="form-item"><label class="req">商品名</label><input class="input" placeholder="100 字以内"></div>
+        <div class="row">
+          <div class="form-item grow"><label class="req">分类</label><select class="input"><option>数码电子</option></select></div>
+          <div class="form-item grow"><label class="req">价格（>0）</label><input class="input" placeholder="0.00"></div>
+          <div class="form-item grow"><label class="req">库存（≥0）</label><input class="input" placeholder="0"></div>
+        </div>
+        <div class="form-item"><label class="req">图片 URL</label><input class="input" value="/assets/products/earphone.jpg"><p class="note">素材约定：/assets/products/*.jpg（artist 提供，免费可商用）；加载失败显示占位块。</p></div>
+        <div class="form-item"><label>描述</label><textarea class="input" rows="3"></textarea></div>
+        <div class="form-item"><label>上架状态</label><span class="switch"></span> <span class="muted small">上架</span></div>
+        <div class="row" style="justify-content:flex-end"><button class="btn">取消</button><button class="btn btn-primary">确定</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P11 后台·分类管理 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<div class="a-wrap">
+  <aside class="a-side">
+    <div class="logo"><span class="mark">SOMS</span><span class="sub">管理后台</span></div>
+    <ul class="a-menu">
+      <li>仪表盘</li><li class="on">分类管理</li><li>商品管理</li><li>订单管理</li><li>用户管理</li>
+    </ul>
+  </aside>
+  <div class="a-main">
+    <div class="a-top"><span class="crumb">后台 / <b>分类管理</b></span><span class="f-user">系统管理员 ▾</span></div>
+    <div class="a-content">
+      <div class="card">
+        <div class="toolbar">
+          <div class="card-title" style="margin:0">分类管理</div>
+          <div class="grow"></div>
+          <button class="btn btn-primary">＋ 新增分类</button>
+        </div>
+        <table class="tbl">
+          <thead><tr><th style="width:70px">ID</th><th>分类名</th><th style="width:100px">排序值</th><th style="width:180px">创建时间</th><th style="width:140px">操作</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>数码电子</td><td>1</td><td class="muted small">2026-12-13 09:00:00</td><td><button class="btn-text">编辑</button> <button class="btn-text gray">删除</button></td></tr>
+            <tr><td>2</td><td>家居生活</td><td>2</td><td class="muted small">2026-12-13 09:00:00</td><td><button class="btn-text">编辑</button> <button class="btn-text gray">删除</button></td></tr>
+            <tr><td>3</td><td>图书文具</td><td>3</td><td class="muted small">2026-12-13 09:00:00</td><td><button class="btn-text">编辑</button> <button class="btn-text gray">删除</button></td></tr>
+            <tr><td>4</td><td>食品饮料</td><td>4</td><td class="muted small">2026-12-13 09:00:00</td><td><button class="btn-text">编辑</button> <button class="btn-text gray">删除</button></td></tr>
+          </tbody>
+        </table>
+        <p class="note">分类少可不分页。删除二次确认；分类下有商品后端拒绝（400）→ 提示「请先移除该分类下的商品」。</p>
+      </div>
+
+      <!-- 对话框示意（新增/编辑共用） -->
+      <div class="mock-label mt24">▼ 对话框示意：新增 / 编辑分类（ElDialog，宽 420px，二级阴影）</div>
+      <div class="mock-layer dialog-demo" style="max-width:420px">
+        <div class="card-title">新增分类</div>
+        <div class="form-item"><label class="req">分类名</label><input class="input" placeholder="30 字以内，唯一"></div>
+        <div class="form-item"><label class="req">排序值</label><input class="input" value="5" placeholder="整数，越小越靠前"></div>
+        <div class="row" style="justify-content:flex-end"><button class="btn">取消</button><button class="btn btn-primary">确定</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

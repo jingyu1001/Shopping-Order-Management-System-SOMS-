@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P08 订单详情 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<header class="f-header">
+  <div class="container">
+    <div class="logo"><span class="mark">SOMS</span><span class="sub">购物订单管理系统</span></div>
+    <nav class="f-nav"><a href="home.html">首页</a><a href="#">分类 ▾</a></nav>
+    <div class="f-search"><input class="input" placeholder="搜索商品名称"><button class="btn">搜索</button></div>
+    <a class="f-cart" href="cart.html">购物车<span class="badge">3</span></a>
+    <span class="f-user">演示同学 ▾</span>
+  </div>
+</header>
+
+<div class="container page">
+  <div class="breadcrumb"><a href="order-list.html">我的订单</a> / <b>订单详情</b></div>
+
+  <!-- ① 状态头 + 按状态显示操作（本例：待支付） -->
+  <div class="card">
+    <div class="status-head">
+      <span class="tag tag-pending">待支付</span>
+      <span class="muted">订单已提交，请在关闭前完成支付（模拟支付：确认对话框即成功）</span>
+      <div class="row" style="margin-left:auto">
+        <button class="btn">取消订单</button>
+        <button class="btn btn-primary">立即支付</button>
+      </div>
+    </div>
+    <!-- ② 状态时间线（横向 steps） -->
+    <div class="steps mt24">
+      <div class="step cur"><div class="dot"></div>提交订单<div class="t">2026-12-13 10:30:00</div></div>
+      <div class="step"><div class="dot"></div>支付<div class="t">—</div></div>
+      <div class="step"><div class="dot"></div>发货<div class="t">—</div></div>
+      <div class="step"><div class="dot"></div>完成<div class="t">—</div></div>
+    </div>
+    <p class="note">已支付后隐藏「取消订单」；已发货显示「确认收货」；已取消订单时间线改为「提交订单 → 已取消」两节点 + 取消时间。非法流转后端 409 → ElMessage 提示并刷新。</p>
+  </div>
+
+  <!-- ③ 收货信息（地址快照，不随地址管理变化） -->
+  <div class="card">
+    <div class="card-title">收货信息</div>
+    <div class="row"><b>演示同学</b><span class="muted">13800000000</span></div>
+    <p class="muted mt8">广东省 广州市 天河区 示例路 1 号 实训大楼 606</p>
+    <p class="muted small mt8">买家备注：放前台即可</p>
+  </div>
+
+  <!-- ④ 商品清单（快照价，不随改价变化） -->
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="tbl">
+      <thead><tr><th>商品（下单快照）</th><th style="width:110px">单价</th><th style="width:80px">数量</th><th style="width:110px" class="num">小计</th></tr></thead>
+      <tbody>
+        <tr><td><div class="row"><div class="ph thumb">图</div>无线蓝牙耳机</div></td><td>¥199.00</td><td>×1</td><td class="num">¥199.00</td></tr>
+        <tr><td><div class="row"><div class="ph thumb">图</div>中性笔 0.5mm 十支装</div></td><td>¥15.00</td><td>×2</td><td class="num">¥30.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ⑤ 金额汇总 + 元信息 -->
+  <div class="card">
+    <div class="summary-line"><span>商品总额</span><span>¥229.00</span></div>
+    <div class="summary-line"><span>运费</span><span class="muted">免运费</span></div>
+    <div class="summary-total"><span>实付金额</span><span class="price"><span class="sym">¥</span><span class="num">229.00</span></span></div>
+    <p class="small muted">订单号：202612131030001234 ｜ 下单时间：2026-12-13 10:30:00</p>
+    <p class="note">支付/取消/收货均二次确认对话框（取消提示「库存回补，不可恢复」；收货提示「请确认已收到商品」）。GET /api/orders/{id}，越权 403 → 提示并跳列表。</p>
+  </div>
+</div>
+
+<footer class="f-footer">SOMS 购物订单管理系统 · 软件工程实训项目二 © 2026</footer>
+</body>
+</html>

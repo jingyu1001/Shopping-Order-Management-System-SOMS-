@@ -1,0 +1,60 @@
+@startuml sequence-pay-ship
+' SOMS 顺序图·场景二：支付→发货→确认收货（FR-08 / FR-16 / FR-11，覆盖订单状态机后半程）
+' 对应报告模板 5.3 图 5-4（场景一为 sequence-order.puml 下单流程）
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "顾客" as Customer
+actor "管理员" as Admin
+participant "前端 Vue" as FE
+participant "OrderController /\nAdminOrderController" as Ctrl
+participant "OrderService" as Svc
+participant "OrderMapper" as Mapper
+database "MySQL(soms)" as DB
+
+== 阶段一：模拟支付（FR-08，待支付→已支付） ==
+Customer -> FE : 订单详情页点击「立即支付」
+FE -> Ctrl : POST /api/orders/{id}/pay\nBearer <JWT>
+Ctrl -> Svc : pay(userId, orderId)
+Svc -> Mapper : 查订单（校验归属）
+Mapper -> DB : SELECT orders WHERE id AND user_id
+DB --> Svc : 订单(status=待支付)
+Svc -> Mapper : 状态守卫更新
+Mapper -> DB : UPDATE orders SET status=10,\npay_time=NOW() WHERE id AND status=0
+alt 影响行数 = 0（状态已变化/重复支付）
+  Svc --> Ctrl : BusinessException(409, "订单状态已变化")
+  Ctrl --> FE : {code:409, msg:...}
+else 更新成功
+  DB --> Svc : 1 行
+  Svc --> Ctrl : 成功
+  Ctrl --> FE : {code:200, msg:"支付成功"}
+  FE --> Customer : 订单显示「已支付」，等待发货
+end
+
+== 阶段二：管理员发货（FR-16，已支付→已发货） ==
+Admin -> FE : 后台订单列表筛选「已支付」，\n点击「发货」
+FE -> Ctrl : POST /api/admin/orders/{id}/ship\nBearer <JWT, role=ADMIN>
+Ctrl -> Ctrl : JwtInterceptor 校验 ADMIN 角色
+Ctrl -> Svc : ship(orderId)
+Svc -> Mapper : 状态守卫更新
+Mapper -> DB : UPDATE orders SET status=20,\nship_time=NOW() WHERE id AND status=10
+DB --> Svc : 1 行
+Svc --> Ctrl : 成功
+Ctrl --> FE : {code:200, msg:"已发货"}
+FE --> Admin : 列表刷新为「已发货」
+
+== 阶段三：顾客确认收货（FR-11，已发货→已完成） ==
+Customer -> FE : 订单详情页点击「确认收货」，\n二次确认对话框
+FE -> Ctrl : POST /api/orders/{id}/confirm\nBearer <JWT>
+Ctrl -> Svc : confirm(userId, orderId)
+Svc -> Mapper : 查订单（校验归属 + 状态=已发货）
+Mapper -> DB : SELECT orders WHERE id AND user_id
+Svc -> Mapper : 状态守卫更新
+Mapper -> DB : UPDATE orders SET status=30,\nfinish_time=NOW() WHERE id AND status=20
+DB --> Svc : 1 行
+Svc --> Ctrl : 成功
+Ctrl --> FE : {code:200, msg:"已完成"}
+FE --> Customer : 订单进入「已完成」终态
+@enduml

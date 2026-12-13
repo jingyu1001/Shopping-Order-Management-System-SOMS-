@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P10 后台·仪表盘 · SOMS 线框</title>
+<link rel="stylesheet" href="wf.css">
+</head>
+<body>
+<div class="a-wrap">
+  <!-- AdminLayout 侧栏 -->
+  <aside class="a-side">
+    <div class="logo"><span class="mark">SOMS</span><span class="sub">管理后台</span></div>
+    <ul class="a-menu">
+      <li class="on">仪表盘</li><li>分类管理</li><li>商品管理</li><li>订单管理</li><li>用户管理</li>
+    </ul>
+  </aside>
+  <div class="a-main">
+    <div class="a-top"><span class="crumb">后台 / <b>仪表盘</b></span><span class="f-user">系统管理员 ▾</span></div>
+    <div class="a-content">
+      <!-- ① 6 数字卡片（GET /api/admin/stats/overview 一次拉全） -->
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">今日订单</div><div class="value">12</div></div>
+        <div class="stat-card"><div class="label">今日销售额</div><div class="value primary">¥1,286.00</div></div>
+        <div class="stat-card"><div class="label">累计订单</div><div class="value">348</div></div>
+        <div class="stat-card"><div class="label">累计销售额</div><div class="value primary">¥42,105.50</div></div>
+        <div class="stat-card"><div class="label">商品总数</div><div class="value">8</div></div>
+        <div class="stat-card"><div class="label">用户总数</div><div class="value">26</div></div>
+      </div>
+
+      <!-- ② 订单状态分布：纯 CSS 横向条形图，不引重型图表库 -->
+      <div class="card">
+        <div class="card-title">订单状态分布</div>
+        <div class="bar-row"><span class="name"><span class="tag tag-pending">待支付</span></span><div class="track"><div class="fill" style="width:20%"></div></div><span class="val">18</span></div>
+        <div class="bar-row"><span class="name"><span class="tag tag-paid">已支付</span></span><div class="track"><div class="fill" style="width:35%"></div></div><span class="val">32</span></div>
+        <div class="bar-row"><span class="name"><span class="tag tag-shipped">已发货</span></span><div class="track"><div class="fill" style="width:15%"></div></div><span class="val">14</span></div>
+        <div class="bar-row"><span class="name"><span class="tag tag-done">已完成</span></span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">260</span></div>
+        <div class="bar-row"><span class="name"><span class="tag tag-cancelled">已取消</span></span><div class="track"><div class="fill" style="width:10%"></div></div><span class="val">24</span></div>
+        <p class="note">条形统一主色；仅状态标签用状态色。销售额口径=状态∈{已支付,已发货,已完成} 的 total_amount 之和。</p>
+      </div>
+
+      <!-- ③ 可选：最近订单简表 -->
+      <div class="card">
+        <div class="card-title">最近订单（最新 5 单，可选区块）</div>
+        <table class="tbl">
+          <thead><tr><th>订单号</th><th>用户</th><th class="num">金额</th><th>状态</th><th>下单时间</th></tr></thead>
+          <tbody>
+            <tr><td>202612131030001234</td><td>demo</td><td class="num">¥229.00</td><td><span class="tag tag-pending">待支付</span></td><td class="muted small">2026-12-13 10:30:00</td></tr>
+            <tr><td>202612120915005678</td><td>demo</td><td class="num">¥59.90</td><td><span class="tag tag-shipped">已发货</span></td><td class="muted small">2026-12-12 09:15:00</td></tr>
+            <tr><td>202612101400009012</td><td>demo</td><td class="num">¥90.00</td><td><span class="tag tag-done">已完成</span></td><td class="muted small">2026-12-10 14:00:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
